@@ -331,6 +331,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .scu{color:#8a7b6c;font-size:12px}
  .reveal button.okb{background:#2e7d32;border-color:#2e7d32;color:#fff;}
  .reveal button.nob{background:#b23b3b;border-color:#b23b3b;color:#fff;}
+ .pnote{margin:8px 0 2px;padding:7px 12px;background:#fdf4f3;border:1px solid #e8c6c1;
+        border-left:3px solid #a8332a;border-radius:8px;color:#8a2f24;font-size:13px}
+ .pnote b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+          background:#a8332a;color:#fff;font-size:12px;font-weight:600}
  .scorer{margin:6px 0 2px;font-size:13px;}
  .prow{display:flex;gap:6px;align-items:center;margin:3px 0;}
  .pl{min-width:52px;color:#6d3a24;font-weight:600;}
@@ -444,20 +448,20 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
   <div class="stem">如图，两相干平面光波 <i>k</i><sub>1</sub>、<i>k</i><sub>2</sub> 在 <i>xz</i> 平面内传播、对称入射到 <i>z</i> = 0 平面，与 <i>z</i> 轴夹角均为 θ = 30°，波长 λ = 632.8 nm；两波<b>振动方向均在 <i>xoz</i> 面内</b>，光强相同。（1）求 <i>z</i> = 0 平面上的干涉条纹形状与条纹间距；（2）求条纹对比度。</div>
     <details class="figbox" open><summary>图</summary><figure><img src="img/d947ab982f68.png" alt="两相干平面光波在 xz 平面内对称入射" style="max-width:100%;height:auto"><figcaption>原卷插图：两束波都在 <i>xz</i> 平面内，与 <i>z</i> 轴成 θ<sub>1</sub>、θ<sub>2</sub>；本题取对称情形 θ<sub>1</sub> = θ<sub>2</sub> = 30°。</figcaption></figure></details>
     <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">（1）5 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div><div class="prow"><span class="pl">（2）5 分</span><span class="scin"><button class="scb" type="button" data-p="1" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="1" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="1" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="1" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div></div><div class="ans">
-    <div class="step"><b class="n">1</b>两波都在 <i>xz</i> 平面内传播 ⇒ 光程差只随 <b><i>y</i></b>（垂直于该平面的方向）变化：
-      <div class="eqb">Δφ = <i>k</i>(<i>r</i><sub>2</sub>−<i>r</i><sub>1</sub>) = <i>k</i>·2<i>y</i>·sinθ = <i>k y</i>（θ = 30°，2sin30° = 1）</div>
-      <p style="margin:4px 0 0">Δφ 与 <i>x</i> 无关 ⇒ 条纹是<b>平行于 <i>x</i> 轴的直条纹</b>（等间距、间距由 θ 定）。</p>
+    <div class="step"><b class="n">1</b>两波都在 <i>xz</i> 平面内传播 ⇒ 光程差只随 <b><i>x</i></b>（两波矢差 Δ<b>k</b> 的方向）变化：
+      <div class="eqb">Δφ = <i>k</i>(<i>r</i><sub>2</sub>−<i>r</i><sub>1</sub>) = <i>k</i>·2<i>x</i>·sinθ = <i>k x</i>（θ = 30°，2sin30° = 1）</div>
+      <p style="margin:4px 0 0">Δφ 与 <i>y</i> 无关 ⇒ 条纹是<b>平行于 <i>y</i> 轴的直条纹</b>，在 z=0 的 <i>xy</i> 平面内沿 <i>x</i> 方向周期变化（等间距、间距由 θ 定）。</p>
     </div>
     <div class="step"><b class="n">2</b>条纹间距：令 Δφ = 2π
-      <div class="eqb"><i>y</i> 方向间距　Δ<i>y</i> = <span class="frac"><span class="num">λ</span><span class="den">2 sin θ</span></span> = <span class="frac"><span class="num">632.8 nm</span><span class="den">2 × 0.5</span></span> = <b>632.8 nm</b></div>
-      <p style="margin:4px 0 0">通式 Δ<i>y</i> = λ/(sinθ<sub>1</sub>+sinθ<sub>2</sub>)；θ<sub>1</sub> = θ<sub>2</sub> = 30° 时退化为 λ。</p>
+      <div class="eqb"><i>x</i> 方向间距　Δ<i>x</i> = <span class="frac"><span class="num">λ</span><span class="den">2 sin θ</span></span> = <span class="frac"><span class="num">632.8 nm</span><span class="den">2 × 0.5</span></span> = <b>632.8 nm</b></div>
+      <p style="margin:4px 0 0">通式 Δ<i>x</i> = λ/(sinθ<sub>1</sub>+sinθ<sub>2</sub>)；θ<sub>1</sub> = θ<sub>2</sub> = 30° 时退化为 λ。</p>
     </div>
     <div class="step"><b class="n">3</b>对比度：两波振动方向都在 <i>xoz</i> 面内，两振动方向<b>夹角 = 2θ = 60°</b>，所以干涉项要乘 cos60° = 1/2
       <div class="eqb"><i>I</i> = 2<i>I</i><sub>0</sub> + 2<i>I</i><sub>0</sub>cos60°·cosΔφ = 2<i>I</i><sub>0</sub> + <i>I</i><sub>0</sub>cosΔφ</div>
       <div class="eqb"><i>I</i><sub>max</sub> = 3<i>I</i><sub>0</sub>，<i>I</i><sub>min</sub> = <i>I</i><sub>0</sub> ⇒ <i>V</i> = <span class="frac"><span class="num"><i>I</i><sub>max</sub>−<i>I</i><sub>min</sub></span><span class="den"><i>I</i><sub>max</sub>+<i>I</i><sub>min</sub></span></span> = <span class="frac"><span class="num">2<i>I</i><sub>0</sub></span><span class="den">4<i>I</i><sub>0</sub></span></span> = <b>0.5</b></div>
     </div>
-    <div class="res">（1）条纹为<b>平行于 <i>x</i> 轴的直条纹</b>，间距 Δ<i>y</i> = λ/(2sin30°) = <b>632.8 nm</b>；（2）两振动方向夹角 60° ⇒ <b><i>V</i> = 0.5</b>。</div>
-    <div class="warn"><b>易错三处</b>：① 两波<b>同平面</b>传播 ⇒ 条纹<b>垂直于该平面</b>排开（沿 <i>y</i>），别画成沿 <i>x</i>；② 振动方向<b>夹角</b>是 2θ = 60°，不是 θ = 30°，所以干涉项系数是 cos60° = 1/2 而不是 cos30°；③ 对比度公式是 <b>(<i>I</i><sub>max</sub>−<i>I</i><sub>min</sub>)/(<i>I</i><sub>max</sub>+<i>I</i><sub>min</sub>)</b> —— 若误用 <i>I</i><sub>min</sub>/<i>I</i><sub>max</sub> 会得 1/3（有的答案册就是这么错的，正确是 <b>0.5</b>）。<br><b>若两波振动方向相互垂直</b>（正交偏振）则完全不干涉，<i>I</i> = <i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>、屏上均匀 —— 这是本题的旁支概念，一句话带过即可。</div>
+    <div class="res">（1）条纹为<b>平行于 <i>y</i> 轴的直条纹</b>（在 z=0 的 <i>xy</i> 平面内沿 <i>x</i> 方向周期变化），间距 Δ<i>x</i> = λ/(2sin30°) = <b>632.8 nm</b>；（2）两振动方向夹角 60° ⇒ <b><i>V</i> = 0.5</b>。</div>
+    <div class="warn"><b>易错三处</b>：① 两波矢都在 <i>xz</i> 面内 ⇒ <b>波矢差沿 <i>x</i></b> ⇒ 条纹<b>平行于 <i>y</i> 轴</b>、在 <i>xz</i> 面内沿 <i>x</i> 排开；别答成「条纹沿 <i>y</i> 排开」或「平行 <i>x</i> 轴」；② 振动方向<b>夹角</b>是 2θ = 60°，不是 θ = 30°，所以干涉项系数是 cos60° = 1/2 而不是 cos30°；③ 对比度公式是 <b>(<i>I</i><sub>max</sub>−<i>I</i><sub>min</sub>)/(<i>I</i><sub>max</sub>+<i>I</i><sub>min</sub>)</b> —— 若误用 <i>I</i><sub>min</sub>/<i>I</i><sub>max</sub> 会得 1/3（有的答案册就是这么错的，正确是 <b>0.5</b>）。<br><b>若两波振动方向相互垂直</b>（正交偏振）则完全不干涉，<i>I</i> = <i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>、屏上均匀 —— 这是本题的旁支概念，一句话带过即可。</div>
     <div class="warn">（答案册把对比度写成 1/3 是把 <i>I</i><sub>min</sub>/<i>I</i><sub>max</sub> 当成 V；正确 0.5。）</div>
     <span class="src">【真题 + 答案册 + 自算】</span>
   </div>
@@ -1100,6 +1104,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

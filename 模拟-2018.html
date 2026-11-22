@@ -331,6 +331,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .scu{color:#8a7b6c;font-size:12px}
  .reveal button.okb{background:#2e7d32;border-color:#2e7d32;color:#fff;}
  .reveal button.nob{background:#b23b3b;border-color:#b23b3b;color:#fff;}
+ .pnote{margin:8px 0 2px;padding:7px 12px;background:#fdf4f3;border:1px solid #e8c6c1;
+        border-left:3px solid #a8332a;border-radius:8px;color:#8a2f24;font-size:13px}
+ .pnote b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+          background:#a8332a;color:#fff;font-size:12px;font-weight:600}
  .scorer{margin:6px 0 2px;font-size:13px;}
  .prow{display:flex;gap:6px;align-items:center;margin:3px 0;}
  .pl{min-width:52px;color:#6d3a24;font-weight:600;}
@@ -458,8 +462,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eq">Δφ = 2π(n<sub>e</sub> − n<sub>o</sub>)d/λ</div>
     </div>
     <div class="res">
-      出射光<b>仍是同方向传播，不发生双折射分离</b>，但偏振态改变：一般为<b>椭圆偏振光</b>；当 Δφ = 2kπ 时恢复原线偏振，Δφ = (2k+1)π 时振动面转过 90°。<br>
-      这正是<b>电光调制 / 电光开关</b>的工作原理（KDP 普克尔斯盒）。
+      出射光<b>仍是同方向传播，不发生双折射分离</b>；偏振态由「入射振动与感应主轴（x₁′、x₂′）的夹角 α」和两分量相位差 Δφ = 2π(<i>n</i><sub>e</sub>−<i>n</i><sub>o</sub>)<i>d</i>/λ 共同决定：<br>
+      ① <b>纯本征偏振入射</b>（α = 0° 或 90°，只激发 o 或只激发 e）：出射仍是<b>同一方向</b>的线偏振，与所加电压无关；<br>
+      ② <b>一般 α</b>（≠ 0°、90°）：两分量都激发 ⇒ 一般为<b>椭圆偏振光</b>；Δφ = 2kπ 时恢复原线偏振；Δφ = (2k+1)π 时仍是线偏振，但振动面相对入射方向<b>转过 2α</b>（<b>不是普遍转 90°</b>）；<br>
+      ③ 只有 <b>α = 45°</b>（两分量等幅）且 Δφ = (2k+1)π 时，才转过 <b>90°</b> —— 这就是<b>电光调制 / 电光开关</b>的工作原理（KDP 普克尔斯盒）。
     </div>
     <span class="src">【真题 + 自算】</span>
   </div>
@@ -1103,6 +1109,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

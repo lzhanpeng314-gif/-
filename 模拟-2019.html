@@ -331,6 +331,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .scu{color:#8a7b6c;font-size:12px}
  .reveal button.okb{background:#2e7d32;border-color:#2e7d32;color:#fff;}
  .reveal button.nob{background:#b23b3b;border-color:#b23b3b;color:#fff;}
+ .pnote{margin:8px 0 2px;padding:7px 12px;background:#fdf4f3;border:1px solid #e8c6c1;
+        border-left:3px solid #a8332a;border-radius:8px;color:#8a2f24;font-size:13px}
+ .pnote b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+          background:#a8332a;color:#fff;font-size:12px;font-weight:600}
  .scorer{margin:6px 0 2px;font-size:13px;}
  .prow{display:flex;gap:6px;align-items:center;margin:3px 0;}
  .pl{min-width:52px;color:#6d3a24;font-weight:600;}
@@ -480,7 +484,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     </div>
     <p><b>（3）</b></p>
     <div class="step"><b class="n">4</b>入射为<b>正椭圆</b>——椭圆主轴恰沿 o、e 振动方向，这要求 <b>δ<sub>in</sub> = ±90°</b>。叠加该片 46.9°：<b>δ<sub>out</sub> = δ<sub>in</sub> + 46.9°</b>。<br>左旋 ⇒ δ<sub>in</sub> = −90°，δ<sub>out</sub> = <b>−43.1°</b>，符号未变 ⇒ <b>旋向不变，仍是左旋</b>。<br>因 δ<sub>out</sub> ≠ ±90°，<b>主轴不再沿 o/e</b>，转过一个角度、轴比也变；具体取决于入射椭圆轴比（题未给），只能定性。<br><b>通用规律</b>：加波片后 δ → δ+Δ，<b>只有越过 0 或 ±180° 才翻转旋向</b>。</div>
-    <div class="res">（1）<i>δ</i><sub>1</sub> = <b>90°</b>（<i>d</i> = 549.1 nm）；（2）对 λ<sub>2</sub> 它不是 1/4 波片，只是一块 <i>δ</i> ≈ <b>46.9°</b> 的任意波片（光程差 0.13λ）；（3）出射仍为<b>左旋椭圆偏振光</b>（δ<sub>out</sub> = −43.1°，符号未变），主轴方向不变、轴比改变。"正椭圆"指主轴沿晶体两主轴的椭圆。入射是正椭圆 ⇒ 出射仍是正椭圆，<b>主轴方向不变</b>，只有轴比随 δ<sub>out</sub> 改变、旋向不变（δ<sub>out</sub> = −43.1°，符号未变）。若入射其实是圆偏振（轴比 1），则总相位差 90°+47° = 137°、轴比 |tan(137°/2)|<sup>−1</sup> ≈ 0.39、长轴与 <i>x</i> 成 45°。</div>
+    <div class="res">（1）<i>δ</i><sub>1</sub> = <b>90°</b>（<i>d</i> = 549.1 nm）；（2）对 λ<sub>2</sub> 它不是 1/4 波片，只是一块 <i>δ</i> ≈ <b>46.9°</b> 的任意波片（光程差 0.13λ）；（3）出射仍为<b>左旋椭圆偏振光</b>（δ<sub>out</sub> = −43.1°，未越过 0/±180° ⇒ 旋向不变），但<b>主轴方向一般不再沿晶体 o/e 方向</b> —— 相位差一变，椭圆的方位就由两分量的<b>振幅与相位共同</b>决定：<b>tan2ψ = 2ab·cosδ<sub>out</sub>/(a² − b²)</b>（a、b 为入射椭圆两半轴）。题面只给"正椭圆"、没给轴比 ⇒ 只能给判据与结论：<b>一般 a ≠ b 且 δ<sub>out</sub> ≠ ±90° ⇒ 主轴转过一个角度、轴比也变</b>；仅当 δ<sub>out</sub> = ±90°（该片恰好相当于 1/4 或 3/4 波片）时主轴才不变。（<b>圆偏振本身没有确定的长轴方向</b>；它经该片后一般变成有确定主轴的椭圆 —— 若本题入射为圆偏振，则总相位差 −43.1°，长轴与 o 轴成 45°、轴比 |tan(−43.1°/2)|<sup>−1</sup> ≈ 2.6。）</div>
     <div class="warn"><b>符号到底怎么定？（容易绕晕的地方）</b><br>① <b>δ 的定义随你便，但要一次定死</b>：取“迎着光看、右为 <i>x</i>、上为 <i>y</i>”，δ = φ<sub>y</sub>−φ<sub>x</sub>。若你把两轴对调，δ 反号、左/右旋的标签也同时反号，<b>物理结论不变</b>——所以“谁减谁”本身不需要猜。<br>② <b>“正椭圆”给出的只有大小</b>：主轴沿 o、e ⇒ |δ<sub>in</sub>| = 90°，具体是 +90° 还是 −90°，由“左旋/右旋”这句话决定（左旋 ⇒ δ<sub>in</sub> = −90°）。<br>③ <b>波片加的是“慢轴落后 Δ”</b>：Δ = 2π|<i>n</i><sub>慢</sub>−<i>n</i><sub>快</sub>|<i>d</i>/λ。写成 δ 时要按你选的轴决定是 +Δ 还是 −Δ，但——<br>④ <b>本题不需要这个符号</b>：|δ<sub>in</sub>| = 90°，|Δ| = 46.9° &lt; 90°，无论加还是减，δ<sub>out</sub> 都落在 (−180°, 0°) 内，<b>符号不可能翻</b>。这就是“旋向不变”的依据。<br>⑤ <b>会翻的情况</b>：|Δ| ≥ |δ<sub>in</sub>| 且方向使 δ 越过 0（如 λ/4 片遇上 ±90° 入射 → δ=0 变线偏振；λ/2 片 Δ=180° → 必翻）。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
@@ -1159,6 +1163,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

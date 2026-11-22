@@ -331,6 +331,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .scu{color:#8a7b6c;font-size:12px}
  .reveal button.okb{background:#2e7d32;border-color:#2e7d32;color:#fff;}
  .reveal button.nob{background:#b23b3b;border-color:#b23b3b;color:#fff;}
+ .pnote{margin:8px 0 2px;padding:7px 12px;background:#fdf4f3;border:1px solid #e8c6c1;
+        border-left:3px solid #a8332a;border-radius:8px;color:#8a2f24;font-size:13px}
+ .pnote b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+          background:#a8332a;color:#fff;font-size:12px;font-weight:600}
  .scorer{margin:6px 0 2px;font-size:13px;}
  .prow{display:flex;gap:6px;align-items:center;margin:3px 0;}
  .pl{min-width:52px;color:#6d3a24;font-weight:600;}
@@ -601,7 +605,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 <div class="qact"><button class="qstar" type="button" data-tag="2023-三-3" aria-pressed="false">&#9734; 收藏</button><button class="g851-ai-btn qai" type="button" data-ai-tag="2023-三-3" title="交卷后可问 AI">AI 讲解</button><a class="qlink" href="851-应用光学-简答与画图-p49-56.html#q006" title="回到题库原题">原题 &#8599;</a></div></div><div id="m2023三4" data-parts="5" data-full="5"><div class="q">
   <div class="hd"><span class="tag">2023-三-4</span><span class="ttl">施密特棱镜：过 A 的光路与 A<span class="pr">′</span>B<span class="pr">′</span> 方向</span></div>
   <div class="stem">施密特棱镜的入射面前面有一个物体 AB，画出图中经过物点 A 的入射光线的光路及其在出射光线上像 A<span class="pr">′</span>B<span class="pr">′</span> 的方向。</div>
-  <details class="figbox" open><summary>图</summary><figure><img src="img/c18429e68de1.png" alt="顶角 45° 的施密特棱镜与两条入射光线、内部虚线光路" style="max-width:100%;height:auto"><figcaption>原卷 p55：棱镜顶角 45°，图中已给出两条入射光线与内部虚线光路。</figcaption></figure></details>
+  <details class="figbox" open><summary>图</summary><figure><img src="img/138954813daa.png" alt="施密特棱镜（顶角 45°）与入射面前方的物体 AB：A 在下、B 在上，虚线示意由 A 射向入射面的光线" style="max-width:100%;height:auto"><figcaption>原卷 p55 原图 + 补标物体 <b>AB</b>（A 在下、B 在上，位于入射面前方；虚线示意由 A 射向入射面的一条光线）。作图时按题干要求：画出 A 的入射光线 → 三次反射 → 出射，并在出射光束上定 A′B′。</figcaption></figure></details>
   <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">5 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div></div><div class="ans">
     <p><b>画法</b>（照题图已有的光路走，<b>共 3 次反射</b>）：</p>
     <ol style="margin:4px 0 0 1.2em;padding:0">
@@ -1155,6 +1159,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

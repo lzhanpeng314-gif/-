@@ -331,6 +331,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .scu{color:#8a7b6c;font-size:12px}
  .reveal button.okb{background:#2e7d32;border-color:#2e7d32;color:#fff;}
  .reveal button.nob{background:#b23b3b;border-color:#b23b3b;color:#fff;}
+ .pnote{margin:8px 0 2px;padding:7px 12px;background:#fdf4f3;border:1px solid #e8c6c1;
+        border-left:3px solid #a8332a;border-radius:8px;color:#8a2f24;font-size:13px}
+ .pnote b{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:10px;
+          background:#a8332a;color:#fff;font-size:12px;font-weight:600}
  .scorer{margin:6px 0 2px;font-size:13px;}
  .prow{display:flex;gap:6px;align-items:center;margin:3px 0;}
  .pl{min-width:52px;color:#6d3a24;font-weight:600;}
@@ -682,11 +686,10 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb"><span class="frac"><span class="num">1</span><span class="den"><i>l</i><span class="pr">′</span></span></span> = <span class="frac"><span class="num">1</span><span class="den">20</span></span> − <span class="frac"><span class="num">1</span><span class="den">140</span></span> = 0.05 − 0.00714 = 0.04286　⇒　<i>l</i><span class="pr">′</span> = <b>23.3 mm</b>（<i>L</i><sub>2</sub> 之后）</div>
       <div class="eqb">β = <span class="frac"><span class="num">23.33</span><span class="den">−140</span></span> = −<span class="frac"><span class="num">1</span><span class="den">6</span></span>　⇒　<i>D</i><sub>出瞳</sub> = 18 × <span class="frac"><span class="num">1</span><span class="den">6</span></span> = <b>3.0 mm</b></div>
     </div>
-    <div class="step"><b class="n">6</b>视场光阑：3 mm 光阑正坐在中间像面（公共焦面）上，轴外点这里直接切光。与第二透镜框比一下角大小——光阑经 <i>L</i><sub>1</sub> 成像（虚物在 +120 mm）
-      <div class="eqb">光阑（虚物 <i>l</i> = +120）经 <i>L</i><sub>1</sub>：<span class="frac"><span class="num">1</span><span class="den"><i>l</i><span class="pr">′</span></span></span> = <span class="frac"><span class="num">1</span><span class="den">120</span></span> + <span class="frac"><span class="num">1</span><span class="den">120</span></span> = <span class="frac"><span class="num">1</span><span class="den">60</span></span> ⇒ <i>l</i><span class="pr">′</span> = 60 mm</div>
-      <div class="eqb">β = 60/120 = 0.5 ⇒ 像径 1.5 mm，对视场角 = <span class="frac"><span class="num">1.5</span><span class="den">60</span></span> = 0.025 rad</div>
-      <div class="eqb"><i>L</i><sub>2</sub> 框（4 mm @ +140）经 <i>L</i><sub>1</sub>：<i>l</i><span class="pr">′</span> = 64.6 mm，β = 0.4615 ⇒ 1.85 mm，角 = <span class="frac"><span class="num">1.85</span><span class="den">64.6</span></span> = 0.0286 rad</div>
-      <p style="margin:4px 0 0">0.025 &lt; 0.0286 ⇒ <b>3 mm 光阑是视场光阑</b>（物方视场角 2ω = 2 arctan(0.75/60) ≈ 1.43°）。</p>
+    <div class="step"><b class="n">6</b>视场光阑：3 mm 光阑坐在公共焦面（中间像面）上。<b>不要把焦面光阑再成像去求入窗</b> —— 它在 <i>L</i><sub>1</sub> 的像方焦面上，入窗就在物方无穷远，成像计算没有意义。正确做法：<b>直接比较轴外主光线（物方无穷远、与轴成 θ 的平行光，过孔径光阑中心）在两个候选面上的高度</b>
+      <div class="eqb">焦面 3 mm 光阑：主光线过 <i>L</i><sub>1</sub> 中心，在焦面处高度 = 120·θ ≤ 1.5 mm ⇒ |θ| ≤ 1.5/120 = <b>0.0125 rad</b></div>
+      <div class="eqb">第二透镜 4 mm 框：主光线在 <i>L</i><sub>2</sub> 处高度 = 140·θ ≤ 2 mm ⇒ |θ| ≤ 2/140 ≈ <b>0.0143 rad</b></div>
+      <p style="margin:4px 0 0">0.0125 &lt; 0.0143 ⇒ <b>3 mm 光阑是视场光阑</b>（物方视场角 2ω = 2×0.0125 = 0.025 rad ≈ 1.43°）。</p>
     </div>
     <div class="res"><b>孔径光阑</b> = 第一个薄透镜（口径 18 mm，入瞳与它重合）；<b>视场光阑</b> = 焦面上的 3 mm 光阑；<b>出瞳</b> 位于第二透镜后 <b>23.3 mm</b>，直径 <b>3.0 mm</b>。</div>
     <span class="src">【真题 + 自算】</span>
@@ -1112,6 +1115,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

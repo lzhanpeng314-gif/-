@@ -188,7 +188,8 @@
   }
   function promptFollow(summary, doubt) {
     return '【上一轮结论摘要】' + summary + '\n【追问】' + doubt + '\n'
-      + '只回答追问本身，不超过 120 字；需要算式就给关键那一步。';
+      + '只回答追问本身，不超过 120 字；需要算式就给关键那一步。'
+      + '不要复述上一轮，不要重讲整题；如果追问是在问方法，就给步骤与适用条件。';
   }
 
   /* ── 调用（流式） ────────────────────────────────────────── */
@@ -333,6 +334,9 @@
     + '#gai .ctxwarn{margin:6px 0 0;font-size:12.5px;color:#a8332a;line-height:1.6}'
     + '#gai .savedtip{position:absolute;left:50%;bottom:56px;transform:translate(-50%,8px);background:#2b241d;color:#f4ede2;border-radius:9px;padding:7px 13px;font-size:12.5px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap;z-index:2}'
     + '#gai .savedtip.on{opacity:1;transform:translate(-50%,0)}'
+    + '@media(max-width:460px){#gai .hd .m{order:3;flex:1 1 100%;margin-left:0;font-size:11.5px}'
+    + '#gai .hd button.ai-x{padding:2px 9px}'
+    + '#gai .hd b{font-size:14px}}'
     + '@media print{#gai{display:none!important}}';
 
   var S = null;   /* 当前会话：{ tag, title, lost, sub, doubt, mode, ctx, text, summary, kept } */

@@ -260,6 +260,7 @@ function catOf(k) {
   if (/mastered$/.test(k) || k === "g851-zhenti-2526" || k === "g851-appo-qa-p4956") return "已掌握";
   if (k === "g851-star") return "收藏";
   if (k === "g851-notes") return "笔记";
+  if (k === "g851-noteimgs") return "笔记图片";
   if (k === "g851-seen") return "抽背记录";
   if (k === "g851-daily") return "每日一题";
   if (k === "g851-formula") return "公式自评";
@@ -444,6 +445,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}

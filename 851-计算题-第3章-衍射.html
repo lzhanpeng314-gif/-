@@ -770,6 +770,21 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
        padding:10px 12px;font:14px/1.7 inherit;background:transparent;color:#1b1b1b;}
   .notebox .hint{font-size:11.5px;color:#9a948a;padding:0 12px 8px;}
   @media print{ .notebox{display:none !important;} details.figbox{break-inside:avoid;} }
+  /* 每题笔记 · 贴图 */
+  .notebox .nbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 12px 8px;}
+  .notebox .nb-btn{border:1px dashed #d0c2b1;background:#fffaf2;color:#8c4a2f;border-radius:6px;
+       padding:3px 9px;font:12.5px inherit;cursor:pointer;}
+  .notebox .nb-btn:disabled{opacity:.45;cursor:default;}
+  .notebox .nb-tip{font-size:11.5px;color:#9a948a;}
+  .notebox .nthumbs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px;}
+  .notebox .nthumb{position:relative;width:64px;height:64px;border:1px solid #e3dfd7;border-radius:6px;
+       overflow:hidden;background:#fff;}
+  .notebox .nthumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;}
+  .notebox .nthumb b{position:absolute;top:0;right:0;width:17px;height:17px;line-height:16px;text-align:center;
+       background:rgba(140,74,47,.88);color:#fff;font-size:12px;border-bottom-left-radius:6px;cursor:pointer;}
+  .noteov{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:center;
+       justify-content:center;z-index:9999;cursor:zoom-out;}
+  .noteov img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);}
   /* 手机不横向溢出 */
   html{overflow-x:hidden;}
   body{overflow-x:hidden;max-width:100%;}
@@ -1067,12 +1082,52 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 })();
 </script>
 <script>
-/* 每题笔记：自动保存到本机浏览器 */
+/* 每题笔记：文字 + 贴图（图片压缩后只存本机浏览器） */
 (function(){
   if (window.__noteInit) return; window.__noteInit = 1;
-  var KEY = 'g851-notes', notes = {};
+  var KEY = 'g851-notes', IKEY = 'g851-noteimgs';
+  var notes = {}, imgs = {};
   try { notes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { notes = {}; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} }
+  try { imgs = JSON.parse(localStorage.getItem(IKEY) || '{}'); } catch (e) { imgs = {}; }
+  var MAXN = 3, MAXSIDE = 760, Q = 0.72, BUDGET = 3.6e6;
+  function saveText(){ try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} }
+  function saveImgs(){
+    try { localStorage.setItem(IKEY, JSON.stringify(imgs)); return true; }
+    catch (e) {
+      alert('本机存储满了（图片占空间）。\n先删掉几张旧笔记图，或用顶部「导出记录」备份后清理。');
+      return false;
+    }
+  }
+  function usedBytes(){ var s = 0; for (var k in imgs) { (imgs[k] || []).forEach(function(u){ s += u.length; }); } return s; }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var w = im.width, h = im.height, m = Math.max(w, h), k = m > MAXSIDE ? MAXSIDE / m : 1;
+        w = Math.round(w * k); h = Math.round(h * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        var out = c.toDataURL('image/jpeg', Q);
+        if (out.length > 260000) {                       // 还是太大，再压一档
+          c.width = Math.round(w * 0.75); c.height = Math.round(h * 0.75);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          out = c.toDataURL('image/jpeg', 0.6);
+        }
+        cb(out);
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  function overlay(src){
+    var ov = document.createElement('div');
+    ov.className = 'noteov';
+    ov.innerHTML = '<img alt="笔记图片">';
+    ov.querySelector('img').src = src;
+    ov.addEventListener('click', function(){ ov.remove(); });
+    document.body.appendChild(ov);
+  }
   var qs = [].slice.call(document.querySelectorAll('.q'));
   qs.forEach(function(q){
     var tag = q.querySelector('.tag');
@@ -1081,24 +1136,105 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     var hd = q.querySelector('.hd');
     if (!hd) return;
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'notebtn'; b.title = '写笔记'; b.textContent = '\u270e';
-    if (notes[id]) b.classList.add('has');
+    b.type = 'button'; b.className = 'notebtn'; b.title = '写笔记 / 贴图';
+    b.textContent = String.fromCharCode(9998);           /* ✎ */
+    function markHas(){
+      var has = !!(notes[id] && notes[id].trim()) || (imgs[id] && imgs[id].length);
+      b.classList.toggle('has', !!has);
+    }
+    markHas();
     var box = document.createElement('div');
     box.className = 'notebox';
-    box.innerHTML = '<textarea placeholder="记下这道题的坑、易错点、和哪道题像…（自动保存）"></textarea>'
-                  + '<div class="hint">只存在这台设备的浏览器里；换设备不会同步。</div>';
+    box.innerHTML = '<textarea placeholder="记下这道题的坑、易错点、和哪道题像…（自动保存；可直接 Ctrl+V 贴图）"></textarea>'
+                  + '<div class="nbar">'
+                  +   '<button type="button" class="nb-btn nb-pick">+ 贴图 / 选图</button>'
+                  +   '<span class="nb-tip">最多 3 张，自动压缩；只存本机浏览器</span>'
+                  + '</div>'
+                  + '<div class="nthumbs"></div>';
     var ta = box.querySelector('textarea');
+    var thumbs = box.querySelector('.nthumbs');
+    var pick = box.querySelector('.nb-pick');
+    var fileIn = document.createElement('input');
+    fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.multiple = true; fileIn.style.display = 'none';
+    box.appendChild(fileIn);
+
     ta.value = notes[id] || '';
     ta.addEventListener('input', function(){
       var v = ta.value.trim();
-      if (v) { notes[id] = ta.value; b.classList.add('has'); }
-      else { delete notes[id]; b.classList.remove('has'); }
-      save();
+      if (v) notes[id] = ta.value; else delete notes[id];
+      saveText(); markHas();
     });
+
+    function render(){
+      thumbs.innerHTML = '';
+      var arr = imgs[id] || [];
+      arr.forEach(function(src, i){
+        var d = document.createElement('span');
+        d.className = 'nthumb';
+        var im = document.createElement('img');
+        im.src = src; im.alt = '笔记图 ' + (i + 1);
+        im.addEventListener('click', function(){ overlay(src); });
+        var x = document.createElement('b');
+        x.textContent = '\u00d7';
+        x.title = '删掉这张';
+        x.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          imgs[id].splice(i, 1);
+          if (!imgs[id].length) delete imgs[id];
+          saveImgs(); render(); markHas();
+        });
+        d.appendChild(im); d.appendChild(x); thumbs.appendChild(d);
+      });
+      var n = (imgs[id] || []).length;
+      pick.textContent = n ? ('+ 贴图 / 选图（' + n + '/' + MAXN + '）') : '+ 贴图 / 选图';
+      pick.disabled = n >= MAXN;
+    }
+
+    function addFiles(files){
+      var arr = [].slice.call(files || []).filter(function(f){ return f && /^image\//.test(f.type); });
+      if (!arr.length) return;
+      var room = MAXN - ((imgs[id] || []).length);
+      if (room <= 0) { alert('这题已有 ' + MAXN + ' 张图，先删一张再加。'); return; }
+      arr = arr.slice(0, room);
+      var pending = arr.length;
+      arr.forEach(function(f){
+        shrink(f, function(dataURL){
+          if (usedBytes() + dataURL.length > BUDGET) {
+            alert('图片总量快到浏览器上限了（约 3.6MB）。\n先删几张旧图，或先「导出记录」备份。');
+          } else if ((imgs[id] || []).length < MAXN) {
+            (imgs[id] = imgs[id] || []).push(dataURL);
+            saveImgs(); render(); markHas();
+          }
+          if (--pending === 0) render();
+        });
+      });
+    }
+
+    ta.addEventListener('paste', function(ev){
+      var cd = ev.clipboardData || window.clipboardData;
+      if (!cd) return;
+      var files = [];
+      if (cd.items) {
+        for (var i = 0; i < cd.items.length; i++) {
+          var it = cd.items[i];
+          if (it.kind === 'file' && /^image\//.test(it.type)) { var f = it.getAsFile(); if (f) files.push(f); }
+        }
+      }
+      if (files.length) { ev.preventDefault(); addFiles(files); }
+    });
+    box.addEventListener('dragover', function(ev){ ev.preventDefault(); });
+    box.addEventListener('drop', function(ev){
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        ev.preventDefault(); addFiles(ev.dataTransfer.files);
+      }
+    });
+    pick.addEventListener('click', function(ev){ ev.preventDefault(); fileIn.click(); });
+    fileIn.addEventListener('change', function(){ addFiles(fileIn.files); fileIn.value = ''; });
+
     b.addEventListener('click', function(ev){
       ev.preventDefault();
       var on = box.classList.toggle('open');
-      if (on) ta.focus();
+      if (on) { render(); ta.focus(); }
     });
     hd.appendChild(b);
     var anchor = q.querySelector('.ans') || q.querySelector('.stem');
@@ -1378,6 +1514,7 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
  box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
 #g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
 @media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
 @media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
 @media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}
