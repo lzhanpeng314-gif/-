@@ -343,7 +343,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .score b{color:#6d3a24;font-size:15px;}
  @media print{.tbar,.qindex,.reveal,.score,.qact,.scorer{display:none;} .q:not(.show) .ans{display:block !important;}}
  /* 每题底部的「收藏 / 回原题」小操作条 */
- .qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
+ .hdsrc{font-size:11.5px;color:#8a7a6a;border:1px solid #e6ded2;background:#fbf8f3;border-radius:9px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
  .qact .qstar{border:1px solid #e0d3c6;background:#fff;color:#8c4a2f;border-radius:999px;
               padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:inherit;line-height:1.5}
  .qact .qstar:hover{background:#fdf4ea;border-color:#cfae95}
@@ -374,13 +375,15 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 <div class="qact"><button class="qstar" type="button" data-tag="2016-1(1)" aria-pressed="false">&#9734; 收藏</button><button class="g851-ai-btn qai" type="button" data-ai-tag="2016-1(1)" title="交卷后可问 AI">AI 讲解</button><a class="qlink" href="851-简答题-按章节.html#q001" title="回到题库原题">原题 &#8599;</a></div></div><div id="m201612" data-parts="5" data-full="5"><div class="q">
   <div class="hd"><span class="tag">2016-1(2)</span><span class="ttl">牛顿环与等倾条纹"形状相同、光程差相同"，是否同类</span></div>
   <div class="stem">有人说牛顿环的条纹形状与等倾干涉圆条纹相同，产生干涉的两束光之间的光程差表示式也相同，因此也属于等倾干涉，这种说法正确吗？为什么？</div>
-  <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">5 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div></div><div class="ans">
-    <p><b>不正确。</b>两者只是"条纹形状都是同心圆"这一点巧合。</p>
-    <ul>
-      <li><b>牛顿环是等厚干涉</b>：由平凸透镜下表面与平板玻璃上表面之间的<b>空气楔</b>形成，光程差 Δ = 2nh + λ/2 随<b>膜厚 h</b> 变化，同一厚度同一级 → 中心 h=0 处只有半波损失，故<b>中心是暗斑</b>，级次由中心向外递增（内疏外密）。</li>
-      <li><b>等倾干涉</b>：平行平板上不同<b>入射倾角 i</b> 的光光程差 Δ = 2nh·cos i 不同，同一倾角同一级 → <b>中心级次最高</b>，由中心向外级次递减。</li>
-    </ul>
-    <p>判据：看"同一级条纹对应的是<b>等厚</b>还是<b>等倾角</b>"。牛顿环对应等厚，不是等倾。</p>
+  <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">5 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div></div><div class="ans"><p><b>说法不正确</b>，两者只是"条纹都是同心圆"这一点巧合。</p>
+    <p><b>牛顿环</b>：平凸透镜凸面与平板玻璃之间的<b>轴对称变厚的空气薄膜</b>（不是普通楔形膜，膜厚只随半径变）。<b>等厚干涉</b>：光程差</p>
+    <div class="eq">Δ = 2<i>n</i><i>h</i> + δ<sub>反</sub>（<i>h</i> 为该处膜厚；<i>n</i> = 1 时 Δ = 2<i>h</i> + δ<sub>反</sub>）</div>
+    <p>同一厚度同一级；中心 <i>h</i> → 0，<b>反射光</b>在该处只余两界面反射的相位差（空气膜：上表面空→玻璃有半波损失，下表面玻璃→空无，净附加 π）⇒ <b>中心暗斑</b>，级次由中心向外递增、内疏外密。</p>
+    <p><b>等倾干涉</b>：厚度均匀的平行平板上，不同入射倾角 <i>i</i> 的光程差不同：</p>
+    <div class="eq">Δ = 2<i>n</i><i>h</i>·cos<i>i</i><sub>2</sub> + δ<sub>反</sub>　（<i>i</i><sub>2</sub> 为<b>膜内</b>折射角，不是入射角）</div>
+    <p>同一倾角 <i>i</i><sub>2</sub> 同一级 ⇒ 中心（<i>i</i><sub>2</sub> ≈ 0）级次最高，向外递减。</p>
+    <p><b>判据</b>：看"同一级条纹对应的是<b>等厚</b>还是<b>等倾角</b>"——牛顿环对应等厚，故不属于等倾干涉。另外两式的 Δ 形式虽像，但一个含 <i>h</i>（位置相关）、一个含 <i>i</i><sub>2</sub>（倾角相关），物理含义不同；反射光的附加相位 δ<sub>反</sub>要按界面两侧折射率高低逐面判断（透射光无此附加相位）。</p>
+    
     <span class="src">【原答 + 教材】</span>
   </div>
 </div>
@@ -832,7 +835,7 @@ document.getElementById("treset").onclick = function(){
 show();
 
 /* ===== 答题卡着色 + 交卷报告 ===== */
-var SUBKEY = KEY.replace("mock2-", "submit-");
+var SUBKEY = KEY.replace(/g851-mock\d*-/, "g851-submit-");   /* 前缀无关：mock2 / mock4 都指向 g851-submit- */
 
 function labelMap(){
   var m = {};
@@ -1110,6 +1113,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -1415,6 +1425,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

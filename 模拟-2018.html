@@ -343,7 +343,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .score b{color:#6d3a24;font-size:15px;}
  @media print{.tbar,.qindex,.reveal,.score,.qact,.scorer{display:none;} .q:not(.show) .ans{display:block !important;}}
  /* 每题底部的「收藏 / 回原题」小操作条 */
- .qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
+ .hdsrc{font-size:11.5px;color:#8a7a6a;border:1px solid #e6ded2;background:#fbf8f3;border-radius:9px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
  .qact .qstar{border:1px solid #e0d3c6;background:#fff;color:#8c4a2f;border-radius:999px;
               padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:inherit;line-height:1.5}
  .qact .qstar:hover{background:#fdf4ea;border-color:#cfae95}
@@ -583,6 +584,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <li><b>色差 2 种</b>：位置色差（轴向色差）、倍率色差（垂轴色差）。</li>
     </ul>
     <div class="res"><b>背</b>：单色五种“球彗像场畸”，色差两种“位置、倍率”。</div>
+    <div class="knote"><b>表述注意</b>：不能把所有像差都等同于"某一单色出射波面偏离球面"——球差、彗差、像散、场曲可用波面变形描述，<b>畸变</b>是放大率随视场变（点仍清晰、位置偏离），<b>色差</b>则是不同波长成像位置/倍率不同，性质不同。</div>
     <span class="src">【真题 + 教材】</span>
   </div>
 </div>
@@ -613,7 +615,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
   <div class="stem">作实物 ABC 的像 A<span class="pr">′</span>B<span class="pr">′</span>C<span class="pr">′</span>。</div>
   <details class="figbox" open><summary>图</summary><figure><img src="img/0a87720eac98.png" alt="光轴上的 A、正上方的 B、B 右后方的 C，以及 F、H、H′、F′" style="max-width:100%;height:auto"><figcaption>原卷 p50：<i>A</i> 在轴上、<i>B</i> 在 <i>A</i> 正上方、<i>C</i> 在 <i>B</i> 的右后方（离透镜更近），三者不在同一物平面。</figcaption></figure></details>
   <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">5 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="5" data-step="0.5" min="0" max="5" step="0.5" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;5</span></span></div></div><div class="ans">
-    <details class="figbox" open><summary>图 · 点开看作图答案（2018 答案册 p118）</summary><figure><img src="img/e2a5b097e89f.jpg" alt="实物 ABC 经光组成像的作图" loading="lazy" style="max-width:100%;height:auto"><figcaption><b>规范作图（答案册原图）</b>：<i>A</i>（轴上）、<i>B</i>、<i>C</i> 三点分别用「平行光轴 ⇒ 出射过 <i>F</i>′」和「过 <i>F</i> ⇒ 出射平行光轴」两条特殊光线定像点；<i>A</i>′ 落在 <i>F</i>′ 左侧 ⇒ <b>虚像、正立</b>（<i>A</i>′B′ 与 AB 同侧且同向），系统为<b>负（发散）光组</b>；<i>C</i> 在 <i>F</i> 与 <i>H</i> 之间，其像 <i>C</i>′ 在右下方（延长线交点），作图时注意 C 的两条特殊光线方向。</figcaption></figure></details>
+    <details class="figbox" open><summary>图 · 点开看作图答案（2018 答案册 p118）</summary><figure><img src="img/e2a5b097e89f.jpg" alt="实物 ABC 经光组成像的作图" loading="lazy" style="max-width:100%;height:auto"><figcaption><b>规范作图（答案册原图）</b>：<i>A</i>（轴上）、<i>B</i>、<i>C</i> 三点分别用「平行光轴 ⇒ 出射过 <i>F</i>′」和「过 <i>F</i> ⇒ 出射平行光轴」两条特殊光线定像点；系统为正光组（<i>F</i> 在 <i>H</i> 左、<i>F</i>′ 在 <i>H</i>′ 右）；物 <i>AB</i> 在物方焦点 <i>F</i> 之外 ⇒ <i>A</i>′<i>B</i>′ 为<b>实像、倒立</b>：<i>A</i>′ 落在 <i>F</i>′ 以右的轴上，<i>B</i>′ 在轴下方；<i>C</i> 比 <i>B</i> 更靠近透镜、放大率更大 ⇒ <i>C</i>′ 更远更靠下，三个像点不再与物相似。</figcaption></figure></details>
     <p><b>作图步骤</b>：</p>
     <ol style="margin:4px 0 0 1.2em;padding:0">
       <li>先定 <i>B</i><span class="pr">′</span>：由 <i>B</i> 作平行于光轴的光线（在 <i>H</i> 处高度 <i>h</i>，出射后过 <i>F</i><span class="pr">′</span>），再由 <i>B</i> 作过 <i>F</i> 的光线（出射后平行于光轴），两出射光线交点即 <i>B</i><span class="pr">′</span>；</li>
@@ -622,7 +624,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     </ol>
     <p><b>结果</b>：物在 <i>F</i> 外 → <b>倒立实像</b>；因 <i>B</i>、<i>C</i> 深度不同、放大率不同，<i>B</i><span class="pr">′</span><i>C</i><span class="pr">′</span> 不再与 <i>BC</i> 平行，像的 ABC 发生“倾斜”（空间物体各点放大率不同）。</p>
     <div class="res"><b>答</b>：A<span class="pr">′</span>B<span class="pr">′</span>C<span class="pr">′</span> 为倒立实像；B<span class="pr">′</span>C<span class="pr">′</span> 因两点的物距不同而倾斜 —— 这正是“平面物成像后不再是相似形”的图示。</div>
-        <div class="warn"><b>考场速答（3 句，背这个）</b>：① <i>B</i>、<i>C</i> 各取两条特殊光线：「平行光轴 ⇒ 出射过 <i>F</i>′」＋「过 <i>F</i> ⇒ 出射平行光轴」；② 两出射光线（或其反向延长线）交点即 <i>B</i>′、<i>C</i>′，<i>A</i>′ 落在轴上；③ 本题 <i>A</i>′ 在 <i>F</i>′ 左侧 ⇒ <b>虚像、正立、缩小</b>（负光组）。</div>
+        
     <span class="src">【真题 + 教材】</span>
   </div>
 </div>
@@ -826,7 +828,7 @@ document.getElementById("treset").onclick = function(){
 show();
 
 /* ===== 答题卡着色 + 交卷报告 ===== */
-var SUBKEY = KEY.replace("mock2-", "submit-");
+var SUBKEY = KEY.replace(/g851-mock\d*-/, "g851-submit-");   /* 前缀无关：mock2 / mock4 都指向 g851-submit- */
 
 function labelMap(){
   var m = {};
@@ -1104,6 +1106,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -1409,6 +1418,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

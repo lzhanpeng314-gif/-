@@ -343,7 +343,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .score b{color:#6d3a24;font-size:15px;}
  @media print{.tbar,.qindex,.reveal,.score,.qact,.scorer{display:none;} .q:not(.show) .ans{display:block !important;}}
  /* 每题底部的「收藏 / 回原题」小操作条 */
- .qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
+ .hdsrc{font-size:11.5px;color:#8a7a6a;border:1px solid #e6ded2;background:#fbf8f3;border-radius:9px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
  .qact .qstar{border:1px solid #e0d3c6;background:#fff;color:#8c4a2f;border-radius:999px;
               padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:inherit;line-height:1.5}
  .qact .qstar:hover{background:#fdf4ea;border-color:#cfae95}
@@ -445,6 +446,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     </div>
     <div class="res">（1）Δ<i>x</i> = <b>1 mm</b>；（2）条纹向光源移动的<b>反方向</b>平移 <b>6.7 mm</b>；（3）最大干涉级次 <b>k<sub>max</sub> = 100</b>。</div>
     <div class="warn">题面"500±2.5 nm"的 ±2.5 nm 是<b>半宽</b>，谱线宽度（全宽）<b>Δλ = 5 nm</b> ⇒ <i>k</i><sub>max</sub> = λ/Δλ = <b>100</b>。<br>只有把 2.5 nm 误当全宽才会得 200 —— 谱线宽度的标准定义是全宽（FWHM）。答题写一句"由 500±2.5 nm 得 Δλ = 5 nm"即可。</div>
+    <div class="knote"><b>表述口径</b>：① 点光源横移时<b>整个条纹图样（含零级）一起平移</b>，零级仍是最亮那条，不要写成"中央亮纹不再是零级"。② ±2.5 nm 是半宽，谱线宽度按<b>全宽</b> Δλ = 5 nm 取；谱形未知，不称 FWHM。③ 更严格地说可见度随级次单调下降，最大级次由相干长度约定给出；本解按"首个可见度零点" <i>k</i> = λ/Δλ 计，属常见约定。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -467,6 +469,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb"><i>I</i> = 0（任意 <i>α</i>）</div>
     </div>
     <div class="res">（1）转一周见 <b>4 个极大</b>（α = 45°、135°、225°、315°，<i>I</i> = <i>I</i><sub>0</sub>）与 <b>4 个极小</b>（α = 0°、90°、180°、270°，<i>I</i> = 0）；（2）换全波片后<b>视场始终全暗、无极大极小</b> —— 全波片不改变偏振态，正交偏振器下必然消光。</div>
+    <div class="knote"><b>关于 <i>I</i><sub>0</sub></b>：式中 <i>I</i><sub>0</sub> 指<b>经第一偏振器后</b>进入系统的光强；若用第一偏振器之前的入射光强表示，则对自然光才可再乘 1/2，对一般偏振态须按投影分量计算。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -510,7 +513,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb">β<sub>1</sub> = <span class="frac"><span class="num"><i>n</i><sub>1</sub><i>l</i><sub>1</sub><span class="pr">′</span></span><span class="den"><i>n</i><sub>1</sub><span class="pr">′</span><i>l</i><sub>1</sub></span></span> = <span class="frac"><span class="num">1×36</span><span class="den">1.5×(−120)</span></span> = −0.200，　β<sub>2</sub> = <span class="frac"><span class="num">1.5×17.1</span><span class="den">1×31</span></span> = 0.828</div>
       <div class="eqb">β = β<sub>1</sub>β<sub>2</sub> = −0.166，　<i>y</i><span class="pr">′</span> = β<i>y</i> = −0.166×5 = <b>−0.83 mm</b></div>
     </div>
-    <div class="step"><b class="n">5</b>验算（光焦度法）：Φ = Φ<sub>1</sub>+Φ<sub>2</sub>−(d/n)Φ<sub>1</sub>Φ<sub>2</sub> = 0.05+0.01−0.00167 = 0.05833 ⇒ <i>f</i><span class="pr">′</span> = 17.1 mm，与 <i>l</i><sub>2</sub><span class="pr">′</span> 自洽
+    <div class="step"><b class="n">5</b><sub>1</sub>+Φ<sub>2</sub>−(d/n)Φ<sub>1</sub>Φ<sub>2</sub> = 0.05+0.01−0.00167 = 0.05833 ⇒ <i>f</i><span class="pr">′</span> = 17.1 mm，与 <i>l</i><sub>2</sub><span class="pr">′</span> 自洽
     </div>
     <div class="res">像在<b>第二面后 17.1 mm</b>（即距第一面 22.1 mm），是<b>倒立、缩小的实像</b>，像高 <b>|y<span class="pr">′</span>| ≈ 0.83 mm</b>（β ≈ −0.166）。</div>
     <span class="src">【真题 + 自算】</span>
@@ -751,7 +754,7 @@ document.getElementById("treset").onclick = function(){
 show();
 
 /* ===== 答题卡着色 + 交卷报告 ===== */
-var SUBKEY = KEY.replace("mock2-", "submit-");
+var SUBKEY = KEY.replace(/g851-mock\d*-/, "g851-submit-");   /* 前缀无关：mock2 / mock4 都指向 g851-submit- */
 
 function labelMap(){
   var m = {};
@@ -1029,6 +1032,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -1334,6 +1344,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

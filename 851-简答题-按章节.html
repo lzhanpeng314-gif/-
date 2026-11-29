@@ -429,13 +429,15 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 <div class="q" id="q008">
   <div class="hd"><span class="tag">2016-1(2)</span><span class="ttl">牛顿环与等倾条纹"形状相同、光程差相同"，是否同类</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2016-1(2)" data-ai-title="牛顿环与等倾条纹&quot;形状相同、光程差相同&quot;，是否同类" title="AI 讲这题">AI</button></div>
   <div class="stem">有人说牛顿环的条纹形状与等倾干涉圆条纹相同，产生干涉的两束光之间的光程差表示式也相同，因此也属于等倾干涉，这种说法正确吗？为什么？</div>
-  <div class="ans">
-    <p><b>不正确。</b>两者只是"条纹形状都是同心圆"这一点巧合。</p>
-    <ul>
-      <li><b>牛顿环是等厚干涉</b>：由平凸透镜下表面与平板玻璃上表面之间的<b>空气楔</b>形成，光程差 Δ = 2nh + λ/2 随<b>膜厚 h</b> 变化，同一厚度同一级 → 中心 h=0 处只有半波损失，故<b>中心是暗斑</b>，级次由中心向外递增（内疏外密）。</li>
-      <li><b>等倾干涉</b>：平行平板上不同<b>入射倾角 i</b> 的光光程差 Δ = 2nh·cos i 不同，同一倾角同一级 → <b>中心级次最高</b>，由中心向外级次递减。</li>
-    </ul>
-    <p>判据：看"同一级条纹对应的是<b>等厚</b>还是<b>等倾角</b>"。牛顿环对应等厚，不是等倾。</p>
+  <div class="ans"><p><b>说法不正确</b>，两者只是"条纹都是同心圆"这一点巧合。</p>
+    <p><b>牛顿环</b>：平凸透镜凸面与平板玻璃之间的<b>轴对称变厚的空气薄膜</b>（不是普通楔形膜，膜厚只随半径变）。<b>等厚干涉</b>：光程差</p>
+    <div class="eq">Δ = 2<i>n</i><i>h</i> + δ<sub>反</sub>（<i>h</i> 为该处膜厚；<i>n</i> = 1 时 Δ = 2<i>h</i> + δ<sub>反</sub>）</div>
+    <p>同一厚度同一级；中心 <i>h</i> → 0，<b>反射光</b>在该处只余两界面反射的相位差（空气膜：上表面空→玻璃有半波损失，下表面玻璃→空无，净附加 π）⇒ <b>中心暗斑</b>，级次由中心向外递增、内疏外密。</p>
+    <p><b>等倾干涉</b>：厚度均匀的平行平板上，不同入射倾角 <i>i</i> 的光程差不同：</p>
+    <div class="eq">Δ = 2<i>n</i><i>h</i>·cos<i>i</i><sub>2</sub> + δ<sub>反</sub>　（<i>i</i><sub>2</sub> 为<b>膜内</b>折射角，不是入射角）</div>
+    <p>同一倾角 <i>i</i><sub>2</sub> 同一级 ⇒ 中心（<i>i</i><sub>2</sub> ≈ 0）级次最高，向外递减。</p>
+    <p><b>判据</b>：看"同一级条纹对应的是<b>等厚</b>还是<b>等倾角</b>"——牛顿环对应等厚，故不属于等倾干涉。另外两式的 Δ 形式虽像，但一个含 <i>h</i>（位置相关）、一个含 <i>i</i><sub>2</sub>（倾角相关），物理含义不同；反射光的附加相位 δ<sub>反</sub>要按界面两侧折射率高低逐面判断（透射光无此附加相位）。</p>
+    
     <span class="src">【原答 + 教材】</span>
   </div>
 </div>
@@ -872,12 +874,14 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     <img src="img/c71414118a85.png" alt="KDP 纵向电光开关" style="max-width:100%;height:auto">
     <figcaption>P<sub>1</sub>、P<sub>2</sub> 正交，KDP 晶体长度 l，纵向加电压</figcaption>
   </figure></details>
-  <div class="ans">
-    <p>不加电场时 P<sub>1</sub>、P<sub>2</sub> 正交，出射消光。要透射最强，须让 KDP 把光的振动面<b>旋转 90°</b>，使从 P<sub>1</sub> 出来的线偏振光变为与 P<sub>2</sub> 平行。</p>
-    <p>条件（相位差为 π）：</p>
-    <div class="eqb">Δφ = <span class="frac"><span class="num">2π (<i>n</i><sub>e</sub><span class="pr">′</span> − <i>n</i><sub>o</sub>) <i>l</i></span><span class="den">λ</span></span> = π</div>
-    <p>即所加电压为<b>半波电压</b> U<sub>λ/2</sub>，且 KDP 的感应主轴与 P<sub>1</sub> 透光轴成 <b>45°</b>（使两分量等幅）。</p>
-    <p>此时 KDP 相当于一块<b>半波片</b>。</p>
+  <div class="ans"><p><b>纵向运用</b>（电场沿光轴 x<sub>3</sub>，光也沿光轴传播）：KDP 由单轴变双轴，感应主轴 x<sub>1</sub>′、x<sub>2</sub>′ 绕光轴转 45°，两本征模的折射率差为</p>
+    <div class="eq">Δ<i>n</i> = <i>n</i><sub>2</sub>′ − <i>n</i><sub>1</sub>′ = <i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>E</i><sub>3</sub>　（符号随主轴编号；纵向运用中 <i>l</i> 被约掉）</div>
+    <p>两分量累积的相位差 <b>Δφ = 2π<i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>U</i>/λ</b>，<b>只由电压决定、与晶体长度无关</b>。</p>
+    <p>不加电场时 P<sub>1</sub> ⊥ P<sub>2</sub> ⇒ 出射消光。要让 P<sub>2</sub> 透射最强，须让从 P<sub>1</sub> 出来的线偏振经晶体后振动面转 90°，即 <b>Δφ = (2k+1)π</b>；最小正电压就是<b>半波电压</b></p>
+    <div class="eq"><i>U</i><sub>λ/2</sub> = <span class="frac"><span class="num">λ</span><span class="den">2<i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub></span></span>　（实际可加其奇数倍）</div>
+    <p>同时要求入射振动方向与<b>感应主轴成 45°</b>（两本征模等幅激发）。满足这两条时，KDP 相当于一块<b>半波片</b>（奇数倍电压时仍等效半波片）。</p>
+    <div class="warn"><b>易错</b>：① 纵向运用的相位差里没有 <i>l</i>，写成 2π<i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>U</i><i>l</i>/λ 就错；② 折射率差是 n<sub>2</sub>′−n<sub>1</sub>′ = n<sub>0</sub><sup>3</sup>γ<sub>63</sub>E<sub>3</sub>，不是 n<sub>e</sub>′−n<sub>o</sub>；③ 只说"加半波电压"还不够，必须同时说"与感应主轴成 45°"。</div>
+    
     <span class="src">【教材】</span>
   </div>
 </div>
@@ -1045,14 +1049,17 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
   <div class="hd"><span class="tag">2023-四-3</span><span class="ttl">双凸透镜一定是正透镜、双凹一定是负透镜吗</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2023-四-3" data-ai-title="双凸透镜一定是正透镜、双凹一定是负透镜吗" title="AI 讲这题">AI</button></div>
   <div class="stem">空气中由玻璃构成的透镜，有人说双凸透镜一定是正透镜，双凹透镜一定是负透镜，试分析其对错。</div>
   <div class="ans">
-    <p><b>不一定对：对"薄透镜"成立，对"厚透镜"不成立。</b></p>
-    <p>正负由光焦度定。厚透镜（两折射球面 + 厚度 <i>d</i>）：</p>
-    <div class="eq">Φ = (<i>n</i> − 1)[1/<i>r</i><sub>1</sub> − 1/<i>r</i><sub>2</sub> + (<i>n</i> − 1)<i>d</i>/(<i>n r</i><sub>1</sub><i>r</i><sub>2</sub>)]</div>
-    <p>双凸是 <i>r</i><sub>1</sub> &gt; 0、<i>r</i><sub>2</sub> &lt; 0；双凹是 <i>r</i><sub>1</sub> &lt; 0、<i>r</i><sub>2</sub> &gt; 0。令 Φ = 0 得<b>临界厚度</b></p>
-    <div class="eq"><i>d</i><sub>0</sub> = <i>n</i>(<i>r</i><sub>1</sub> − <i>r</i><sub>2</sub>)/(<i>n</i> − 1)</div>
-    <p><b>双凸</b>：<i>d</i> &lt; <i>d</i><sub>0</sub> 时 <i>f</i><span class="pr">′</span> &gt; 0（正透镜）；<i>d</i> &gt; <i>d</i><sub>0</sub> 时 <i>f</i><span class="pr">′</span> &lt; 0，<b>双凸变成负透镜</b>。<b>双凹</b>反之（<i>d</i> &gt; <i>d</i><sub>0</sub> 时变正）。所以形状不能定正负，<b>厚度</b>也能改变光焦度符号（课件 8-3 厚透镜表：双凸 <i>d</i> &gt; <i>d</i><sub>0</sub> ⇒ <i>f</i><span class="pr">′</span> &lt; 0）。</p>
-    <p>再补一句介质：以上默认透镜在空气中、<i>n</i> &gt; 1；若透镜材料折射率小于周围介质（如水中的空气泡），双凸双凹的正负直接反过来。</p>
-    <div class="warn"><b>考场三句</b>：不一定 → 厚透镜 Φ 里还有 <i>d</i> 项，<i>d</i> &gt; <i>d</i><sub>0</sub> = <i>n</i>(<i>r</i><sub>1</sub>−<i>r</i><sub>2</sub>)/(<i>n</i>−1) 时双凸变负 → 形状只是外形，Φ 才是判据。</div>
+    <p><b>结论：前半句错、后半句对 —— 双凸不一定，双凹一定。</b>薄透镜（<i>d</i> → 0）时确实是双凸正、双凹负；但厚透镜的光焦度里还有厚度项。</p>
+    <p>厚透镜（两个折射球面 + 厚度 <i>d</i>，空气中）：</p>
+    <div class="eq">Φ = Φ<sub>1</sub> + Φ<sub>2</sub> − (<i>d</i>/<i>n</i>)Φ<sub>1</sub>Φ<sub>2</sub>，　Φ<sub>1</sub> = (<i>n</i>−1)/<i>r</i><sub>1</sub>，　Φ<sub>2</sub> = (1−<i>n</i>)/<i>r</i><sub>2</sub></div>
+    <p><b>双凸</b>（<i>r</i><sub>1</sub>&gt;0、<i>r</i><sub>2</sub>&lt;0）：Φ<sub>1</sub>&gt;0、Φ<sub>2</sub>&gt;0，而交叉项 −(<i>d</i>/<i>n</i>)Φ<sub>1</sub>Φ<sub>2</sub> &lt; 0 ⇒ Φ 随 <i>d</i> 线性减小，存在临界厚度</p>
+    <div class="eq"><i>d</i><sub>0</sub> = <i>n</i>(Φ<sub>1</sub>+Φ<sub>2</sub>)/(Φ<sub>1</sub>Φ<sub>2</sub>) = <i>n</i>(<i>r</i><sub>1</sub> − <i>r</i><sub>2</sub>)/(<i>n</i> − 1)</div>
+    <p><i>d</i> &lt; <i>d</i><sub>0</sub> 时 Φ&gt;0（正透镜）；<i>d</i> &gt; <i>d</i><sub>0</sub> 时 Φ&lt;0 ⇒ <b>双凸可以变成负透镜</b>，所以「双凸一定正」<b>不成立</b>。</p>
+    <p><b>双凹</b>（<i>r</i><sub>1</sub>&lt;0、<i>r</i><sub>2</sub>&gt;0）：Φ<sub>1</sub>&lt;0、Φ<sub>2</sub>&lt;0，交叉项 −(<i>d</i>/<i>n</i>)Φ<sub>1</sub>Φ<sub>2</sub> 也 &lt; 0 ⇒ <b>三项全负</b></p>
+    <div class="eq">Φ = Φ<sub>1</sub> + Φ<sub>2</sub> − (<i>d</i>/<i>n</i>)Φ<sub>1</sub>Φ<sub>2</sub> &lt; 0　（对任意 <i>d</i> &gt; 0）</div>
+    <p>⇒ <b>双凹无论多厚都是负透镜，不会变正</b>。用 <i>d</i><sub>0</sub> 式也能看出：双凹时 <i>r</i><sub>1</sub> − <i>r</i><sub>2</sub> &lt; 0 ⇒ <i>d</i><sub>0</sub> &lt; 0，根本没有物理的临界厚度。所以「双凹一定是负透镜」这句话<b>本身是对的</b>。</p>
+    <p>两点补充：① 以上默认 <i>n</i>&gt;1 的玻璃在空气中；若透镜材料折射率小于周围介质（如水中的空气泡），正负整体反过来（双凸变负、双凹变正）；② <i>d</i> &gt; <i>d</i><sub>0</sub> 是「厚透镜模型」下的数学结论（<i>n</i> = 1.5、<i>r</i><sub>1</sub> = |<i>r</i><sub>2</sub>| = <i>R</i> 时 <i>d</i><sub>0</sub> = 6<i>R</i>，比一般镜片厚得多），真题真正考的是「形状不能定正负、要看 Φ 的符号」这个判据。</p>
+    <div class="warn"><b>考场三句</b>：双凸不一定（<i>d</i> &gt; <i>d</i><sub>0</sub> 变负）、双凹一定负（三项全负、无临界厚度）→ <i>d</i><sub>0</sub> = <i>n</i>(<i>r</i><sub>1</sub>−<i>r</i><sub>2</sub>)/(<i>n</i>−1) 只对双凸有意义 → 判据是 Φ 的符号，不是外形。</div>
     <span class="src">【真题 + 教材核对】</span>
   </div>
 </div>
@@ -1268,14 +1275,13 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 <div class="q" id="q068">
   <div class="hd"><span class="tag">2023-1(4)</span><span class="ttl">显微镜放大率给定，物镜与人眼分辨率应满足什么条件</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2023-1(4)" data-ai-title="显微镜放大率给定，物镜与人眼分辨率应满足什么条件" title="AI 讲这题">AI</button></div>
   <div class="stem">显微镜的放大率给定，为了充分利用物镜分辨率，说明物镜分辨率和人眼分辨率率满足的条件。</div>
-  <div class="ans">
-    <p>需满足<b>有用放大率</b>条件：物镜能分辨的最小距离 δ 经显微镜放大后，应<b>恰好等于人眼的分辨极限</b>。</p>
-    <p>人眼分辨极限（明视距离 250 mm 处）约 0.073 mm，故</p>
-    <div class="eq">Γ = 0.073 mm / δ ≈ (250 mm / 0.61λ) · NA</div>
-    <ul>
-      <li>Γ <b>小于</b>该值 → 物镜分辨出的细节人眼看不见（<b>浪费物镜</b>）；</li>
-      <li>Γ <b>大于</b>该值 → <b>无效放大</b>（空放大），像变大但更模糊。</li>
-    </ul>
+  <div class="ans"><p><b>条件：Γ ≥ Γ<sub>min</sub>（最低有效倍率）</b>，等于 Γ<sub>min</sub> 时恰好把物镜的分辨本领用足。</p>
+    <p>物镜可分辨的最小距离：<b>δ = 0.61λ/NA</b>（NA 为数值孔径）。人眼的分辨极限用分辨角 ε ≈ 1′ ≈ 1/3438 rad ≈ 2.9×10<sup>−4</sup> rad；在明视距离 D = 250 mm 处，眼睛能分辨的最小线距离为 <b>D·ε ≈ 0.073 mm</b>。</p>
+    <p>显微镜把 δ 放大成 Γδ。要让这条细节被人眼分辨，须 <b>Γδ ≥ D·ε</b>，于是</p>
+    <div class="eq">Γ<sub>min</sub> = D·ε/δ = <span class="frac"><span class="num">0.073 mm</span><span class="den">0.61λ/NA</span></span> ≈ <span class="frac"><span class="num">0.073 mm·NA</span><span class="den">0.61λ</span></span></div>
+    <p><b>Γ = Γ<sub>min</sub></b>：物镜刚能分辨的两点经放大后人眼刚能分开，是<b>最低有效倍率</b>；<b>Γ &lt; Γ<sub>min</sub></b>：物镜分辨出的细节人眼看不见，浪费物镜分辨本领；<b>Γ 再增大不提高物方分辨本领</b>（属空放大，只是把像放大，不增加信息，也不必然更模糊）。</p>
+    <div class="warn"><b>易错</b>：① 不能写成"Γ 必须恰好等于某值"，条件是不等式 Γ ≥ Γ<sub>min</sub>；② 0.073 mm 是 D·ε（明视距离乘人眼分辨角），不是别处取来的常数；③ δ 用 0.61λ/NA，别把 1.22λ/D 的望远镜公式搬过来。</div>
+    
     <span class="src">【教材】</span>
   </div>
 </div>
@@ -2156,6 +2162,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -2461,6 +2474,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

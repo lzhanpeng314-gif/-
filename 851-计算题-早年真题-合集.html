@@ -558,6 +558,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     </div>
     <div class="res">（1）Δ<i>x</i> = <b>1 mm</b>；（2）条纹向光源移动的<b>反方向</b>平移 <b>6.7 mm</b>；（3）最大干涉级次 <b>k<sub>max</sub> = 100</b>。</div>
     <div class="warn">题面"500±2.5 nm"的 ±2.5 nm 是<b>半宽</b>，谱线宽度（全宽）<b>Δλ = 5 nm</b> ⇒ <i>k</i><sub>max</sub> = λ/Δλ = <b>100</b>。<br>只有把 2.5 nm 误当全宽才会得 200 —— 谱线宽度的标准定义是全宽（FWHM）。答题写一句"由 500±2.5 nm 得 Δλ = 5 nm"即可。</div>
+    <div class="knote"><b>表述口径</b>：① 点光源横移时<b>整个条纹图样（含零级）一起平移</b>，零级仍是最亮那条，不要写成"中央亮纹不再是零级"。② ±2.5 nm 是半宽，谱线宽度按<b>全宽</b> Δλ = 5 nm 取；谱形未知，不称 FWHM。③ 更严格地说可见度随级次单调下降，最大级次由相干长度约定给出；本解按"首个可见度零点" <i>k</i> = λ/Δλ 计，属常见约定。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -580,6 +581,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb"><i>I</i> = 0（任意 <i>α</i>）</div>
     </div>
     <div class="res">（1）转一周见 <b>4 个极大</b>（α = 45°、135°、225°、315°，<i>I</i> = <i>I</i><sub>0</sub>）与 <b>4 个极小</b>（α = 0°、90°、180°、270°，<i>I</i> = 0）；（2）换全波片后<b>视场始终全暗、无极大极小</b> —— 全波片不改变偏振态，正交偏振器下必然消光。</div>
+    <div class="knote"><b>关于 <i>I</i><sub>0</sub></b>：式中 <i>I</i><sub>0</sub> 指<b>经第一偏振器后</b>进入系统的光强；若用第一偏振器之前的入射光强表示，则对自然光才可再乘 1/2，对一般偏振态须按投影分量计算。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -683,11 +685,11 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     <div class="step"><b class="n">2</b>P<sub>0</sub> 光强最大 ⇔ δ 是 λ 的整数倍（同相叠加）
       <div class="eqb">(<i>n</i> − 1)<i>t</i> = <i>k</i>λ　(<i>k</i> = 0, 1, 2, …)　⇒　<i>t</i> = <span class="frac"><span class="num"><i>k</i>λ</span><span class="den"><i>n</i>−1</span></span></div>
     </div>
-    <div class="step"><b class="n">3</b>第（2）问：一条缝宽加倍 ⇒ 该缝透光面积加倍 ⇒ 振幅加倍。设原两缝振幅 <i>A</i><sub>1</sub>、<i>A</i><sub>2</sub> = <i>A</i><sub>1</sub> = <i>A</i>，加宽后 <i>A</i><sub>2</sub> = 2<i>A</i>
-      <div class="eqb"><i>V</i> = <span class="frac"><span class="num">2<i>A</i><sub>1</sub><i>A</i><sub>2</sub></span><span class="den"><i>A</i><sub>1</sub><sup>2</sup>+<i>A</i><sub>2</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">2·1·2</span><span class="den">1+4</span></span> = <b>0.8</b></div>
-      <p style="margin:4px 0 0">（也可用强度：<i>I</i><sub>2</sub> = 4<i>I</i><sub>1</sub>，<i>V</i> = 2√(<i>I</i><sub>1</sub><i>I</i><sub>2</sub>)/(<i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>) = 2×2/5 = 0.8。）</p>
+    <div class="step"><b class="n">3</b>第（2）问：一条缝宽加倍 ⇒ 透过该缝的<b>光强</b>加倍（面积加倍）⇒ 振幅变 √2 倍。设原两缝等振幅 <i>A</i><sub>1</sub> = <i>A</i><sub>2</sub> = <i>A</i>，加宽后 <i>A</i><sub>2</sub> = √2<i>A</i>
+      <div class="eqb"><i>V</i> = <span class="frac"><span class="num">2<i>A</i><sub>1</sub><i>A</i><sub>2</sub></span><span class="den"><i>A</i><sub>1</sub><sup>2</sup>+<i>A</i><sub>2</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">2√2</span><span class="den">1+2</span></span> = <span class="frac"><span class="num">2√2</span><span class="den">3</span></span> ≈ <b>0.943</b></div>
+      <p style="margin:4px 0 0">（等价用强度：<i>I</i><sub>2</sub> = 2<i>I</i><sub>1</sub>，<i>V</i> = 2√(<i>I</i><sub>1</sub><i>I</i><sub>2</sub>)/(<i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>) = 2√2/3 ≈ 0.943。）</p>
     </div>
-    <div class="res">（1）(n−1)t = kλ（k = 0,1,2,…）时 P<sub>0</sub> 处光强最大（k = 0 即 t = 0，无薄片）；（2）一条缝加宽一倍 ⇒ 该缝振幅变 √2 倍、光强 I<sub>2</sub> = 2I<sub>1</sub>，故可见度 V = 2√(I<sub>1</sub>I<sub>2</sub>)/(I<sub>1</sub>+I<sub>2</sub>) = 2√2/3 ≈ <b>0.943</b>。（注：早先本页误按 I<sub>2</sub> = 4I<sub>1</sub> 得 0.8，已更正。）</div>
+    <div class="res">（1）(n−1)t = kλ（k = 0,1,2,…）时 P<sub>0</sub> 处光强最大（k = 0 即 t = 0，无薄片）；（2）一条缝加宽一倍 ⇒ 该缝振幅变 √2 倍、光强 I<sub>2</sub> = 2I<sub>1</sub>，故可见度 V = 2√(I<sub>1</sub>I<sub>2</sub>)/(I<sub>1</sub>+I<sub>2</sub>) = 2√2/3 ≈ <b>0.943</b>。</div>
     <details class="fold"><summary>延伸 · 点开</summary><div class="check"><b>旁注</b>：一条缝加宽一倍后，两缝的衍射中央峰宽度也不同（严格算还要乘各自的单缝衍射因子），但本题明确"不讨论衍射效应"，只按振幅比算可见度。</div></details>
     <span class="src">【真题 + 自算】</span>
   </div>
@@ -874,6 +876,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     </div>
     <div class="res">（1）一级角色散率 <b>1.25×10<sup>6</sup> rad/m</b>；（2）光栅 <b>R = 5×10<sup>4</sup></b>（δλ = 0.012 nm），F-P <b>R = 5×10<sup>6</sup></b>（δλ = 1.2×10<sup>−4</sup> nm），<b>F-P 的分辨本领约为光栅的 100 倍</b>。</div>
     <details class="fold"><summary>延伸 · 点开</summary><div class="check"><b>差别在哪</b>：光栅的 R 靠"刻线总数 N"（受尺寸限制，最多几万）；F-P 的 R 靠"级次 k = 2h/λ"（h = 5 cm 就给出 10<sup>5</sup> 级）再乘细度 F。所以高分辨光谱都用 F-P 而不用光栅。</div></details>
+    <div class="knote"><b>口径说明</b>：① 按指定指导书（印刷第 37 页）F-P 分辨判据取 <i>A</i> ≈ 0.97<i>mN</i>（<i>N</i> 为精细度）⇒ 本题 <i>A</i> ≈ 0.97×1.67×10⁵×29.8 ≈ 4.8×10⁶；用常见半高宽近似 <i>mN</i> 得 5.0×10⁶。两者在手算精度内基本相同，<b>4.8×10⁶ 与 5.0×10⁶ 都给分</b>。② 本题默认光栅正入射、全宽度照明。③ 不要由此推出「高分辨光谱都不用光栅」——光栅与 F-P 各有适用场合，本题只比较同一波长下的分辨本领。</div>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -896,24 +899,18 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 </div>
 <h2 id="ch4">第四章 · 光在各向异性介质中的传播特性<span class="cnt">7 题</span></h2>
 <div class="q" id="q032">
-  <div class="hd"><span class="tag">2009-5</span><span class="ttl">0.081 mm 方解石波片（θ = 26.57°）出射光的偏振状态</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2009-5" data-ai-title="0.081 mm 方解石波片（θ = 26.57°）出射光的偏振状态" title="AI 讲这题">AI</button></div>
+  <div class="hd"><span class="tag">2009-5</span><span class="ttl">晶片（θ = 26.57°）出射光的偏振态</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2009-5" data-ai-title="晶片（θ = 26.57°）出射光的偏振态" title="AI 讲这题">AI</button></div>
   <div class="stem">如图所示，一入射线偏振光的振动方向与晶片光轴方向的夹角为 θ = 26.57°，试问该光经过厚度为 0.081 mm 的晶片后，其偏振状态如何？（入射光波长 λ = 589 nm，n<sub>o</sub> = 1.5442，n<sub>e</sub> = 1.5533）</div>
     <details class="figbox" open><summary>图</summary><figure><img src="img/104caf7a6c14.png" alt="原卷插图" style="max-width:100%;height:auto"><figcaption>原卷 p24 插图</figcaption></figure></details>
-    <div class="ans">
-    <div class="step"><b class="n">1</b>光垂直入射，e 光（振动沿光轴）与 o 光（振动垂直光轴）传播方向相同，只有相位差累积
-      <div class="eqb">Δ = (<i>n</i><sub>e</sub> − <i>n</i><sub>o</sub>)<i>d</i> = (1.5533 − 1.5442) × 0.081 mm = 9.1×10<sup>−3</sup> × 81 μm = <b>0.737 μm</b></div>
-    </div>
-    <div class="step"><b class="n">2</b>折合成波长数
-      <div class="eqb"><span class="frac"><span class="num">Δ</span><span class="den">λ</span></span> = <span class="frac"><span class="num">0.737</span><span class="den">0.589</span></span> = 1.25 ⇒ Δφ = 2π×1.25 = 2.5π ≡ <span class="frac"><span class="num">π</span><span class="den">2</span></span>（450°）</div>
-      <p style="margin:4px 0 0">这片 0.081 mm 的方解石<b>相当于一块 λ/4 波片</b>（多出一个整波长的附加延迟）。</p>
-    </div>
-    <div class="step"><b class="n">3</b>两分量的振幅（tanθ = tan26.57° = 0.5）
-      <div class="eqb"><i>A</i><sub>e</sub> = <i>A</i>cosθ = 0.894<i>A</i>，　<i>A</i><sub>o</sub> = <i>A</i>sinθ = 0.447<i>A</i> ⇒ <i>A</i><sub>e</sub> : <i>A</i><sub>o</sub> = <b>2 : 1</b></div>
-    </div>
-    <div class="step"><b class="n">4</b>振幅不等 + 相位差 π/2 ⇒ 出射为<b>正椭圆偏振光</b>，椭圆两轴正好沿光轴方向与垂直光轴方向，长短轴比 2 : 1
-    </div>
-    <div class="res">出射光为<b>椭圆偏振光</b>（既不是圆偏振也不是线偏振）：椭圆长轴沿<b>光轴（e 光振动）方向</b>，长短轴比 <b>2 : 1</b>，相位差 ≈ π/2（因 Δ = 1.25λ，相当于 λ/4 波片）。</div>
-    <div class="warn"><b>旋向已定</b>：本题<b>光沿 x 轴传播、光轴为 z 轴</b>，两振动方向是 y（o 光）与 z（e 光）。n<sub>e</sub> &gt; n<sub>o</sub> ⇒ e 光（z）慢、落后 90°。迎着光看：<b>y 向右、z 向上</b>，δ = φ<sub>z</sub> − φ<sub>y</sub> = −90°。按"δ∈(−π,0) 为左旋"⇒ <b>左旋</b>；等价于原答案的"旋向由 y 到 z"（y→z 是逆时针）。结论：<b>左旋正椭圆偏振光</b>，长轴沿光轴，长短轴比 2:1。</div>
+    <div class="ans"><p><b>题目只给"晶片"及其两个主折射率</b>（n<sub>o</sub> = 1.5442、n<sub>e</sub> = 1.5533，正晶体），不推断材质；以下按给出数据计算。</p>
+    <p><b>① 相位差</b>：光垂直入射，e 光（振动沿光轴）与 o 光（振动垂直光轴）传播方向相同，只累积相位差</p>
+    <div class="eq">Δ = (<i>n</i><sub>e</sub> − <i>n</i><sub>o</sub>)<i>d</i> = 9.1×10<sup>−3</sup> × 0.081 mm ≈ 0.737 μm</div>
+    <p><b>② 相当于什么波片</b>：Δ/λ = 0.737/0.589 ≈ 1.25 ⇒ δ = 2π×1.25 = 2.5π，等效 π/2（即 4.5 个 π/2）⇒ 相当于一块 <b>λ/4 波片</b>（严格值 1.2515 个波长，δ ≈ 450.5°，与 90° 差约 0.5°，手算允许此近似）。</p>
+    <p><b>③ 两分量振幅</b>：入射振动与光轴成 θ = 26.57°，tanθ = 0.5 ⇒ A<sub>e</sub> = A cosθ、A<sub>o</sub> = A sinθ ⇒ <b>A<sub>e</sub> : A<sub>o</sub> = 2 : 1</b>。</p>
+    <p><b>④ 出射偏振态</b>：两分量<b>不等幅</b> + 相位差 ≈ π/2 ⇒ 出射为<b>正椭圆偏振光</b>；椭圆两轴沿光轴方向与垂直光轴方向，<b>长轴沿光轴</b>（e 光振动方向），长短轴比约 <b>2 : 1</b>。</p>
+    <p><b>⑤ 旋向</b>：题图只给出振动方向与光轴的夹角，<b>未标明偏离哪一侧、也未规定观察方向</b>，所以左/右旋不能唯一确定；按题给振动方向与观察约定作答、给出自洽结论即可，本卷不把旋向作为唯一答案。</p>
+    <div class="warn"><b>易错</b>：① 只有振幅相等才是圆偏振，2:1 不等幅 ⇒ 椭圆；② 题目没给材质，别擅自写"方解石"；③ 旋向未给约定时不要硬判左/右旋。</div>
+    
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -1093,7 +1090,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb"><i>n</i><sub>1</sub><span class="pr">′</span> = <i>n</i><sub>0</sub> + <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>E</i>，　<i>n</i><sub>2</sub><span class="pr">′</span> = <i>n</i><sub>0</sub> − <span class="frac"><span class="num">1</span><span class="den">2</span></span><i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>E</i></div>
     </div>
     <div class="step"><b class="n">2</b>两块棱镜光轴相反 ⇒ 同一振动方向 <i>x</i><sub>1</sub><span class="pr">′</span> 在棱镜 1 中看到 <i>n</i><sub>0</sub>+Δ/2、在棱镜 2 中看到 <i>n</i><sub>0</sub>−Δ/2，其中
-      <div class="eqb">Δ = <i>n</i><sub>1</sub><span class="pr">′</span> − <i>n</i><sub>1</sub>″ = <i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>E</i> = <i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><span class="frac"><span class="num"><i>U</i></span><span class="den"><i>h</i></span></span></div>
+      <div class="eqb">Δ = <i>n</i><sub>1</sub><span class="pr">′</span>(棱镜1) − <i>n</i><sub>2</sub><span class="pr">′</span>(棱镜2) = <i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><i>E</i> = <i>n</i><sub>0</sub><sup>3</sup><i>γ</i><sub>63</sub><span class="frac"><span class="num"><i>U</i></span><span class="den"><i>h</i></span></span></div>
     </div>
     <div class="step"><b class="n">3</b>几何：光束在横向（沿 <i>x</i><sub>3</sub>，全宽 <i>D</i>）移动 <i>y</i>，在棱镜 1 中的路程就改变 (<i>l</i>/<i>D</i>)<i>y</i>，全程光程随横向位置线性变化
       <div class="eqb">d(OPD)/d<i>y</i> = Δ · <span class="frac"><span class="num"><i>l</i></span><span class="den"><i>D</i></span></span></div>
@@ -1300,6 +1297,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <p style="margin:2px 0 0">换回原坐标：67.5 + 30 = 97.5 cm（第一透镜右方），即<b>第二透镜右方 37.5 cm</b>；<i>β</i> = 67.5/(−135) = −0.5。</p>
     </div>
     <div class="res">（1）<i>f</i><span class="pr">′</span> = <b>45 cm</b>；F<span class="pr">′</span> 在第二透镜右 15 cm，F 在第一透镜右 45 cm；H 在第一透镜右 90 cm，H<span class="pr">′</span> 在第一透镜右 30 cm（H 在 H<span class="pr">′</span> 右侧，属"负间隔"型基点排列）。<br>（2）像在<b>第二透镜右方 37.5 cm</b>，实像，倒立，<i>β</i> = −0.5。</div>
+    
+    <details class="figbox" open><summary>图 · 基点与两透镜的相对位置</summary><figure><img src="img/1f67bb639967.png" alt="基点相对位置：L1=0、H′=30、F=45、L2=60、F′=75、H=90 (cm)" style="max-width:100%;height:auto"><figcaption>答案图：以第一透镜为 0、第二透镜为 60 cm；<b>H′ = 30、F = 45、F′ = 75、H = 90</b>（cm）。作图题给 1 分图示分。</figcaption></figure></details>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -1414,7 +1413,7 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <div class="eqb">β<sub>1</sub> = <span class="frac"><span class="num"><i>n</i><sub>1</sub><i>l</i><sub>1</sub><span class="pr">′</span></span><span class="den"><i>n</i><sub>1</sub><span class="pr">′</span><i>l</i><sub>1</sub></span></span> = <span class="frac"><span class="num">1×36</span><span class="den">1.5×(−120)</span></span> = −0.200，　β<sub>2</sub> = <span class="frac"><span class="num">1.5×17.1</span><span class="den">1×31</span></span> = 0.828</div>
       <div class="eqb">β = β<sub>1</sub>β<sub>2</sub> = −0.166，　<i>y</i><span class="pr">′</span> = β<i>y</i> = −0.166×5 = <b>−0.83 mm</b></div>
     </div>
-    <div class="step"><b class="n">5</b>验算（光焦度法）：Φ = Φ<sub>1</sub>+Φ<sub>2</sub>−(d/n)Φ<sub>1</sub>Φ<sub>2</sub> = 0.05+0.01−0.00167 = 0.05833 ⇒ <i>f</i><span class="pr">′</span> = 17.1 mm，与 <i>l</i><sub>2</sub><span class="pr">′</span> 自洽
+    <div class="step"><b class="n">5</b><sub>1</sub>+Φ<sub>2</sub>−(d/n)Φ<sub>1</sub>Φ<sub>2</sub> = 0.05+0.01−0.00167 = 0.05833 ⇒ <i>f</i><span class="pr">′</span> = 17.1 mm，与 <i>l</i><sub>2</sub><span class="pr">′</span> 自洽
     </div>
     <div class="res">像在<b>第二面后 17.1 mm</b>（即距第一面 22.1 mm），是<b>倒立、缩小的实像</b>，像高 <b>|y<span class="pr">′</span>| ≈ 0.83 mm</b>（β ≈ −0.166）。</div>
     <span class="src">【真题 + 自算】</span>
@@ -1628,26 +1627,18 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
 <div class="q" id="q064" data-marks="7">
   <div class="hd"><span class="tag">2012-12</span><span class="ttl">f<span class="pr">′</span> = 75 mm、F = 16，远景到无穷远时的对准平面与近景面</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2012-12" data-ai-title="" title="AI 讲这题">AI</button></div>
   <div class="stem">如果照相物镜的对准平面以后的整个空间都能在景像平面上成清晰像，物镜的焦距 <i>f</i><span class="pr">′</span> = 75 mm，所用光圈数 <i>F</i> = 16。求对准平面位置和近景面的位置。如果调焦于无限远处，即 <i>p</i> = ∞，求近景位置。</div>
-  <div class="ans">
-    <div class="step"><b class="n">1</b>取容许弥散圆 <i>z</i> = 0.03 mm，则孔径 <i>D</i> = <i>f</i><span class="pr">′</span>/<i>F</i> = 75/16 = 4.69 mm，判据为
-      <div class="eqb"><span class="frac"><span class="num"><i>z</i></span><span class="den"><i>D</i></span></span> = <span class="frac"><span class="num"><i>z F</i></span><span class="den"><i>f</i><span class="pr">′</span></span></span> = <span class="frac"><span class="num">0.03 × 16</span><span class="den">75</span></span> = 0.0064</div>
-    </div>
-    <div class="step"><b class="n">2</b>"对准平面以后全部清晰" ⇒ 远景 <i>p</i><sub>1</sub> = ∞，其像正好落在景像平面上，即像距
-      <div class="eqb"><i>p</i><span class="pr">′</span> = <i>f</i><span class="pr">′</span> + <i>zF</i> = 75 + 0.48 = 75.48 mm</div>
-    </div>
-    <div class="step"><b class="n">3</b>由像距反求对准平面
-      <div class="eqb"><span class="frac"><span class="num">1</span><span class="den"><i>p</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">75</span></span> − <span class="frac"><span class="num">1</span><span class="den">75.48</span></span> = 8.479×10<sup>−5</sup>　⇒　<i>p</i> = <b>11.8 m</b></div>
-      <p style="margin:2px 0 0">等价写法：<i>p</i> = <i>f</i><span class="pr">′</span><sup>2</sup>/(<i>zF</i>) + <i>f</i><span class="pr">′</span> = 5625/0.48 + 75 = 11794 mm。</p>
-    </div>
-    <div class="step"><b class="n">4</b>近景面：弥散斑同样为 <i>z</i> 时，近物的像距 <i>p</i><sub>2</sub><span class="pr">′</span> = <i>p</i><span class="pr">′</span>/(1 − 0.0064) = 75.966 mm
-      <div class="eqb"><span class="frac"><span class="num">1</span><span class="den"><i>p</i><sub>2</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">75</span></span> − <span class="frac"><span class="num">1</span><span class="den">75.966</span></span> = 1.696×10<sup>−4</sup>　⇒　<i>p</i><sub>2</sub> = <b>5.9 m</b></div>
-      <p style="margin:2px 0 0">"远景到 ∞"时恒有 <i>p</i> = 2<i>p</i><sub>2</sub> 这一好用的结论，可用来秒验。</p>
-    </div>
-    <div class="step"><b class="n">5</b>调焦于无穷远（<i>p</i> = ∞，<i>p</i><span class="pr">′</span> = <i>f</i><span class="pr">′</span> = 75 mm）：近景像距 75.483 mm
-      <div class="eqb"><span class="frac"><span class="num">1</span><span class="den"><i>p</i><sub>2</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">75</span></span> − <span class="frac"><span class="num">1</span><span class="den">75.483</span></span> = 8.55×10<sup>−5</sup>　⇒　<i>p</i><sub>2</sub> = <b>11.7 m</b></div>
-    </div>
-    <div class="res">对准平面 <b>11.8 m</b>，近景面 <b>5.9 m</b>（景深 5.9 m → ∞）；调焦无穷远时近景 <b>11.7 m</b>。</div>
-    <div class="warn">题面未给容许弥散圆，<b>取 z = 0.03 mm</b>（与本库 2026-四-3、851 答案册口径一致）。若课程取 z = 0.05 mm：zF = 0.8，p = 5625/0.8 + 75 = 7.1 m，p₂ = 3.5 m，p₂(∞) = 7.0 m。答题时把 z 写在第一行。</div>
+  <div class="ans"><p>按指定教材口径（第 430–431 页，式 9.2-9～9.2-11）：用<b>正确透视距离</b> D = <i>f</i>′/<i>F</i> 与人眼极限分辨角 ε ≈ 1′ ≈ 1/3438 rad ≈ 2.909×10<sup>−4</sup> rad，而不是自设弥散圆。</p>
+    <div class="eq">D = <span class="frac"><span class="num"><i>f</i>′</span><span class="den"><i>F</i></span></span> = 75/16 = <b>4.6875 mm</b></div>
+    <p><b>（1）对准平面</b>（远景恰在无穷远、其像落在景像平面上）：</p>
+    <div class="eq"><i>p</i> = <span class="frac"><span class="num">D</span><span class="den">ε</span></span> = <span class="frac"><span class="num">4.6875 mm</span><span class="den">2.909×10<sup>−4</sup></span></span> ≈ 1.61×10<sup>4</sup> mm ≈ <b>16.1 m</b></div>
+    <p><b>（2）近景面</b>：</p>
+    <div class="eq"><i>p</i><sub>2</sub> = <span class="frac"><span class="num">D</span><span class="den">2ε</span></span> ≈ <b>8.06 m</b></div>
+    <p><b>（3）调焦于无穷远（<i>p</i> = ∞）</b>时的近景：</p>
+    <div class="eq"><i>p</i><sub>2</sub> = <span class="frac"><span class="num">D</span><span class="den">ε</span></span> ≈ <b>16.1 m</b></div>
+    <p>（以上距离从入瞳/物镜起算，按教材"物在镜前"的写法取正值；教材原式是带符号的 −D/ε 等，方向含义相同。）</p>
+    <div class="warn"><b>关于另一种算法</b>：若额外假定"容许弥散圆 z = 0.03 mm"，用 <i>p</i> = <i>f</i>′²/(<i>zF</i>) + <i>f</i>′ 会得到 p ≈ 11.8 m、p₂ ≈ 5.9 m。<b>那需要额外假设 z，不是教材默认口径</b>，只能作为另解注明；本卷以教材口径为主答案。另：固定弥散圆模型下"调焦无穷远"的近景应取 z 的同一判据，不能把两种口径混用。</div>
+    <div class="warn"><b>易错</b>：① D 是正确透视距离（=f′/F），不是光圈直径；② ε 用 1′≈1/3438 rad，别与 0.0003 混用；③ p₂ 在"远景→∞"时要除以 2ε（不是 ε）。</div>
+    
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -2633,6 +2624,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -2938,6 +2936,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

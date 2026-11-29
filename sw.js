@@ -1,4 +1,4 @@
-const CACHE = 'g851-inline-6f68a4fa';
+const CACHE = 'g851-inline-0bbc3380';
 const CORE = [
  "./",
  "index.html",

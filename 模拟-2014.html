@@ -343,7 +343,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .score b{color:#6d3a24;font-size:15px;}
  @media print{.tbar,.qindex,.reveal,.score,.qact,.scorer{display:none;} .q:not(.show) .ans{display:block !important;}}
  /* 每题底部的「收藏 / 回原题」小操作条 */
- .qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
+ .hdsrc{font-size:11.5px;color:#8a7a6a;border:1px solid #e6ded2;background:#fbf8f3;border-radius:9px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
  .qact .qstar{border:1px solid #e0d3c6;background:#fff;color:#8c4a2f;border-radius:999px;
               padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:inherit;line-height:1.5}
  .qact .qstar:hover{background:#fdf4ea;border-color:#cfae95}
@@ -472,11 +473,11 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
     <div class="step"><b class="n">2</b>P<sub>0</sub> 光强最大 ⇔ δ 是 λ 的整数倍（同相叠加）
       <div class="eqb">(<i>n</i> − 1)<i>t</i> = <i>k</i>λ　(<i>k</i> = 0, 1, 2, …)　⇒　<i>t</i> = <span class="frac"><span class="num"><i>k</i>λ</span><span class="den"><i>n</i>−1</span></span></div>
     </div>
-    <div class="step"><b class="n">3</b>第（2）问：一条缝宽加倍 ⇒ 该缝透光面积加倍 ⇒ 振幅加倍。设原两缝振幅 <i>A</i><sub>1</sub>、<i>A</i><sub>2</sub> = <i>A</i><sub>1</sub> = <i>A</i>，加宽后 <i>A</i><sub>2</sub> = 2<i>A</i>
-      <div class="eqb"><i>V</i> = <span class="frac"><span class="num">2<i>A</i><sub>1</sub><i>A</i><sub>2</sub></span><span class="den"><i>A</i><sub>1</sub><sup>2</sup>+<i>A</i><sub>2</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">2·1·2</span><span class="den">1+4</span></span> = <b>0.8</b></div>
-      <p style="margin:4px 0 0">（也可用强度：<i>I</i><sub>2</sub> = 4<i>I</i><sub>1</sub>，<i>V</i> = 2√(<i>I</i><sub>1</sub><i>I</i><sub>2</sub>)/(<i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>) = 2×2/5 = 0.8。）</p>
+    <div class="step"><b class="n">3</b>第（2）问：一条缝宽加倍 ⇒ 透过该缝的<b>光强</b>加倍（面积加倍）⇒ 振幅变 √2 倍。设原两缝等振幅 <i>A</i><sub>1</sub> = <i>A</i><sub>2</sub> = <i>A</i>，加宽后 <i>A</i><sub>2</sub> = √2<i>A</i>
+      <div class="eqb"><i>V</i> = <span class="frac"><span class="num">2<i>A</i><sub>1</sub><i>A</i><sub>2</sub></span><span class="den"><i>A</i><sub>1</sub><sup>2</sup>+<i>A</i><sub>2</sub><sup>2</sup></span></span> = <span class="frac"><span class="num">2√2</span><span class="den">1+2</span></span> = <span class="frac"><span class="num">2√2</span><span class="den">3</span></span> ≈ <b>0.943</b></div>
+      <p style="margin:4px 0 0">（等价用强度：<i>I</i><sub>2</sub> = 2<i>I</i><sub>1</sub>，<i>V</i> = 2√(<i>I</i><sub>1</sub><i>I</i><sub>2</sub>)/(<i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>) = 2√2/3 ≈ 0.943。）</p>
     </div>
-    <div class="res">（1）(n−1)t = kλ（k = 0,1,2,…）时 P<sub>0</sub> 处光强最大（k = 0 即 t = 0，无薄片）；（2）一条缝加宽一倍 ⇒ 该缝振幅变 √2 倍、光强 I<sub>2</sub> = 2I<sub>1</sub>，故可见度 V = 2√(I<sub>1</sub>I<sub>2</sub>)/(I<sub>1</sub>+I<sub>2</sub>) = 2√2/3 ≈ <b>0.943</b>。（注：早先本页误按 I<sub>2</sub> = 4I<sub>1</sub> 得 0.8，已更正。）</div>
+    <div class="res">（1）(n−1)t = kλ（k = 0,1,2,…）时 P<sub>0</sub> 处光强最大（k = 0 即 t = 0，无薄片）；（2）一条缝加宽一倍 ⇒ 该缝振幅变 √2 倍、光强 I<sub>2</sub> = 2I<sub>1</sub>，故可见度 V = 2√(I<sub>1</sub>I<sub>2</sub>)/(I<sub>1</sub>+I<sub>2</sub>) = 2√2/3 ≈ <b>0.943</b>。</div>
     <details class="fold"><summary>延伸 · 点开</summary><div class="check"><b>旁注</b>：一条缝加宽一倍后，两缝的衍射中央峰宽度也不同（严格算还要乘各自的单缝衍射因子），但本题明确"不讨论衍射效应"，只按振幅比算可见度。</div></details>
     <span class="src">【真题 + 自算】</span>
   </div>
@@ -760,7 +761,7 @@ document.getElementById("treset").onclick = function(){
 show();
 
 /* ===== 答题卡着色 + 交卷报告 ===== */
-var SUBKEY = KEY.replace("mock2-", "submit-");
+var SUBKEY = KEY.replace(/g851-mock\d*-/, "g851-submit-");   /* 前缀无关：mock2 / mock4 都指向 g851-submit- */
 
 function labelMap(){
   var m = {};
@@ -1038,6 +1039,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -1343,6 +1351,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */

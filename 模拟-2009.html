@@ -343,7 +343,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
  .score b{color:#6d3a24;font-size:15px;}
  @media print{.tbar,.qindex,.reveal,.score,.qact,.scorer{display:none;} .q:not(.show) .ans{display:block !important;}}
  /* 每题底部的「收藏 / 回原题」小操作条 */
- .qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
+ .hdsrc{font-size:11.5px;color:#8a7a6a;border:1px solid #e6ded2;background:#fbf8f3;border-radius:9px;padding:0 7px;margin-left:2px;white-space:nowrap}
+.qact{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin:8px 0 2px;font-size:12.5px}
  .qact .qstar{border:1px solid #e0d3c6;background:#fff;color:#8c4a2f;border-radius:999px;
               padding:3px 11px;cursor:pointer;font-size:12.5px;font-family:inherit;line-height:1.5}
  .qact .qstar:hover{background:#fdf4ea;border-color:#cfae95}
@@ -436,24 +437,18 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
   </div>
 </div>
 <div class="qact"><button class="qstar" type="button" data-tag="2009-4" aria-pressed="false">&#9734; 收藏</button><button class="g851-ai-btn qai" type="button" data-ai-tag="2009-4" title="交卷后可问 AI">AI 讲解</button><a class="qlink" href="851-计算题-早年真题-合集.html#q022" title="回到题库原题">原题 &#8599;</a></div></div><div id="m20095" data-parts="10" data-full="10"><div class="q">
-  <div class="hd"><span class="tag">2009-5</span><span class="ttl">0.081 mm 方解石波片（θ = 26.57°）出射光的偏振状态</span></div>
+  <div class="hd"><span class="tag">2009-5</span><span class="ttl">晶片（θ = 26.57°）出射光的偏振态</span></div>
   <div class="stem">如图所示，一入射线偏振光的振动方向与晶片光轴方向的夹角为 θ = 26.57°，试问该光经过厚度为 0.081 mm 的晶片后，其偏振状态如何？（入射光波长 λ = 589 nm，n<sub>o</sub> = 1.5442，n<sub>e</sub> = 1.5533）</div>
     <details class="figbox" open><summary>图</summary><figure><img src="img/104caf7a6c14.png" alt="原卷插图" style="max-width:100%;height:auto"><figcaption>原卷 p24 插图</figcaption></figure></details>
-    <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">10 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="10" data-step="1" min="0" max="10" step="1" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;10</span></span></div></div><div class="ans">
-    <div class="step"><b class="n">1</b>光垂直入射，e 光（振动沿光轴）与 o 光（振动垂直光轴）传播方向相同，只有相位差累积
-      <div class="eqb">Δ = (<i>n</i><sub>e</sub> − <i>n</i><sub>o</sub>)<i>d</i> = (1.5533 − 1.5442) × 0.081 mm = 9.1×10<sup>−3</sup> × 81 μm = <b>0.737 μm</b></div>
-    </div>
-    <div class="step"><b class="n">2</b>折合成波长数
-      <div class="eqb"><span class="frac"><span class="num">Δ</span><span class="den">λ</span></span> = <span class="frac"><span class="num">0.737</span><span class="den">0.589</span></span> = 1.25 ⇒ Δφ = 2π×1.25 = 2.5π ≡ <span class="frac"><span class="num">π</span><span class="den">2</span></span>（450°）</div>
-      <p style="margin:4px 0 0">这片 0.081 mm 的方解石<b>相当于一块 λ/4 波片</b>（多出一个整波长的附加延迟）。</p>
-    </div>
-    <div class="step"><b class="n">3</b>两分量的振幅（tanθ = tan26.57° = 0.5）
-      <div class="eqb"><i>A</i><sub>e</sub> = <i>A</i>cosθ = 0.894<i>A</i>，　<i>A</i><sub>o</sub> = <i>A</i>sinθ = 0.447<i>A</i> ⇒ <i>A</i><sub>e</sub> : <i>A</i><sub>o</sub> = <b>2 : 1</b></div>
-    </div>
-    <div class="step"><b class="n">4</b>振幅不等 + 相位差 π/2 ⇒ 出射为<b>正椭圆偏振光</b>，椭圆两轴正好沿光轴方向与垂直光轴方向，长短轴比 2 : 1
-    </div>
-    <div class="res">出射光为<b>椭圆偏振光</b>（既不是圆偏振也不是线偏振）：椭圆长轴沿<b>光轴（e 光振动）方向</b>，长短轴比 <b>2 : 1</b>，相位差 ≈ π/2（因 Δ = 1.25λ，相当于 λ/4 波片）。</div>
-    <div class="warn"><b>旋向已定</b>：本题<b>光沿 x 轴传播、光轴为 z 轴</b>，两振动方向是 y（o 光）与 z（e 光）。n<sub>e</sub> &gt; n<sub>o</sub> ⇒ e 光（z）慢、落后 90°。迎着光看：<b>y 向右、z 向上</b>，δ = φ<sub>z</sub> − φ<sub>y</sub> = −90°。按"δ∈(−π,0) 为左旋"⇒ <b>左旋</b>；等价于原答案的"旋向由 y 到 z"（y→z 是逆时针）。结论：<b>左旋正椭圆偏振光</b>，长轴沿光轴，长短轴比 2:1。</div>
+    <div class="reveal"><button onclick="var q=this.closest('.q');q.classList.toggle('show');this.textContent=q.classList.contains('show')?'收起答案':'展开答案';">展开答案</button></div><div class="scorer"><div class="prow"><span class="pl">10 分</span><span class="scin"><button class="scb" type="button" data-p="0" data-d="-1" aria-label="减分" onclick="stepPart(this)">&#8722;</button><input class="sci" type="number" data-p="0" data-max="10" data-step="1" min="0" max="10" step="1" inputmode="decimal" placeholder="&#8212;" oninput="setPart(this)"><button class="scb" type="button" data-p="0" data-d="1" aria-label="加分" onclick="stepPart(this)">+</button><button class="scmax" type="button" data-p="0" onclick="fullPart(this)">满</button><span class="scu">/&nbsp;10</span></span></div></div><div class="ans"><p><b>题目只给"晶片"及其两个主折射率</b>（n<sub>o</sub> = 1.5442、n<sub>e</sub> = 1.5533，正晶体），不推断材质；以下按给出数据计算。</p>
+    <p><b>① 相位差</b>：光垂直入射，e 光（振动沿光轴）与 o 光（振动垂直光轴）传播方向相同，只累积相位差</p>
+    <div class="eq">Δ = (<i>n</i><sub>e</sub> − <i>n</i><sub>o</sub>)<i>d</i> = 9.1×10<sup>−3</sup> × 0.081 mm ≈ 0.737 μm</div>
+    <p><b>② 相当于什么波片</b>：Δ/λ = 0.737/0.589 ≈ 1.25 ⇒ δ = 2π×1.25 = 2.5π，等效 π/2（即 4.5 个 π/2）⇒ 相当于一块 <b>λ/4 波片</b>（严格值 1.2515 个波长，δ ≈ 450.5°，与 90° 差约 0.5°，手算允许此近似）。</p>
+    <p><b>③ 两分量振幅</b>：入射振动与光轴成 θ = 26.57°，tanθ = 0.5 ⇒ A<sub>e</sub> = A cosθ、A<sub>o</sub> = A sinθ ⇒ <b>A<sub>e</sub> : A<sub>o</sub> = 2 : 1</b>。</p>
+    <p><b>④ 出射偏振态</b>：两分量<b>不等幅</b> + 相位差 ≈ π/2 ⇒ 出射为<b>正椭圆偏振光</b>；椭圆两轴沿光轴方向与垂直光轴方向，<b>长轴沿光轴</b>（e 光振动方向），长短轴比约 <b>2 : 1</b>。</p>
+    <p><b>⑤ 旋向</b>：题图只给出振动方向与光轴的夹角，<b>未标明偏离哪一侧、也未规定观察方向</b>，所以左/右旋不能唯一确定；按题给振动方向与观察约定作答、给出自洽结论即可，本卷不把旋向作为唯一答案。</p>
+    <div class="warn"><b>易错</b>：① 只有振幅相等才是圆偏振，2:1 不等幅 ⇒ 椭圆；② 题目没给材质，别擅自写"方解石"；③ 旋向未给约定时不要硬判左/右旋。</div>
+    
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -573,6 +568,8 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
       <p style="margin:2px 0 0">换回原坐标：67.5 + 30 = 97.5 cm（第一透镜右方），即<b>第二透镜右方 37.5 cm</b>；<i>β</i> = 67.5/(−135) = −0.5。</p>
     </div>
     <div class="res">（1）<i>f</i><span class="pr">′</span> = <b>45 cm</b>；F<span class="pr">′</span> 在第二透镜右 15 cm，F 在第一透镜右 45 cm；H 在第一透镜右 90 cm，H<span class="pr">′</span> 在第一透镜右 30 cm（H 在 H<span class="pr">′</span> 右侧，属"负间隔"型基点排列）。<br>（2）像在<b>第二透镜右方 37.5 cm</b>，实像，倒立，<i>β</i> = −0.5。</div>
+    
+    <details class="figbox" open><summary>图 · 基点与两透镜的相对位置</summary><figure><img src="img/1f67bb639967.png" alt="基点相对位置：L1=0、H′=30、F=45、L2=60、F′=75、H=90 (cm)" style="max-width:100%;height:auto"><figcaption>答案图：以第一透镜为 0、第二透镜为 60 cm；<b>H′ = 30、F = 45、F′ = 75、H = 90</b>（cm）。作图题给 1 分图示分。</figcaption></figure></details>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
@@ -776,7 +773,7 @@ document.getElementById("treset").onclick = function(){
 show();
 
 /* ===== 答题卡着色 + 交卷报告 ===== */
-var SUBKEY = KEY.replace("mock2-", "submit-");
+var SUBKEY = KEY.replace(/g851-mock\d*-/, "g851-submit-");   /* 前缀无关：mock2 / mock4 都指向 g851-submit- */
 
 function labelMap(){
   var m = {};
@@ -1054,6 +1051,13 @@ body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
 .g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
  border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
 .g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
 /* 返回键 */
 #g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
  background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
@@ -1359,6 +1363,58 @@ html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
     window.addEventListener('online', refreshOffline);
     window.addEventListener('offline', refreshOffline);
     refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
   })();
 
   /* ── 返回上一页 ── */
