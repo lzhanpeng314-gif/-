@@ -1,0 +1,2164 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>851 · 2027 干涉预测（考纲 × 18 年真题缺口）</title>
+<style>
+  :root{--bg:#fbfaf7;--ink:#1b1b1b;--mut:#6d6d6d;--line:#e3dfd7;--acc:#8c4a2f;--hl:#fff3c4;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.85 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px 90px;}
+  header.top{padding:36px 0 16px;border-bottom:2px solid var(--ink);}
+  h1{font-size:24px;margin:0 0 8px;letter-spacing:.5px;}
+  .sub{color:var(--mut);font-size:13.5px;line-height:1.7;}
+  .lg{margin-top:10px;font-size:12.5px;color:var(--mut);}
+  .lg b{color:var(--ink);}
+  nav{position:sticky;top:0;z-index:9;background:rgba(251,250,247,.97);
+      border-bottom:1px solid var(--line);padding:9px 0;backdrop-filter:blur(8px);}
+  nav a{display:inline-block;margin:3px 12px 3px 0;font-size:13.5px;color:var(--acc);
+        text-decoration:none;border-bottom:1px dotted rgba(140,74,47,.5);}
+  nav a:hover{background:var(--hl);}
+  h2{font-size:18px;margin:46px 0 2px;padding-top:10px;border-top:1px solid var(--line);}
+  h2 .cnt{font-size:12.5px;color:var(--mut);font-weight:400;margin-left:10px;}
+  .lead{font-size:13px;color:var(--mut);margin:2px 0 18px;}
+  .q{padding:15px 0 15px 17px;border-left:3px solid var(--line);}
+  .q:hover{border-left-color:var(--acc);}
+  .hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;}
+  .tag{font-size:12px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;}
+  .ttl{font-weight:600;font-size:15.5px;}
+  .hot{font-size:11px;background:#fde2d3;color:#8c4a2f;border-radius:8px;padding:1px 7px;font-weight:600;}
+  .stem{margin:7px 0 9px;font-size:15px;}
+  .ans{background:#fff;border:1px solid var(--line);border-radius:6px;padding:13px 16px;font-size:14.7px;}
+  .step{margin:0 0 8px;padding-left:26px;position:relative;}
+  .step b.n{position:absolute;left:0;top:0;width:19px;height:19px;line-height:19px;text-align:center;
+            background:var(--acc);color:#fff;border-radius:50%;font-size:11.5px;font-weight:600;}
+  .eq{text-align:center;font-family:"Cambria Math",Cambria,Georgia,serif;margin:7px 0;font-size:15px;}
+  /* ===== 公式排版组件 ===== */
+  .frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .2em;}
+  .frac .num{display:block;padding:0 .34em .1em;border-bottom:1.3px solid currentColor;line-height:1.26;}
+  .frac .den{display:block;padding:.08em .34em 0;line-height:1.38;}
+  .bkt{border-left:1.6px solid currentColor;border-right:1.6px solid currentColor;padding:0 .22em;}
+  .eqb{display:block;text-align:center;line-height:2.7;margin:9px 0;
+       font-family:"Cambria Math",Cambria,Georgia,serif;font-size:1.14em;}
+  .eqb sup{font-size:.72em;vertical-align:.42em;line-height:0;}
+  .eqb sub{font-size:.72em;vertical-align:-.28em;}
+  .eqb i{font-style:italic;}
+  .fbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .fcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 15px 11px;}
+  .fname{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.4px;margin-bottom:2px;}
+  .fml{text-align:center;line-height:2.6;min-height:64px;display:flex;align-items:center;justify-content:center;}
+  .fnote{font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px;line-height:1.55;}
+  .res{background:#f6f2e9;border-left:3px solid var(--acc);padding:7px 12px;margin:9px 0 4px;
+       border-radius:0 4px 4px 0;font-weight:600;}
+  .src{display:block;font-size:11.5px;color:var(--mut);margin-top:9px;
+       border-top:1px dashed var(--line);padding-top:6px;}
+  em.k{font-style:normal;font-weight:600;background:var(--hl);padding:0 2px;}
+  .f{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;}
+  .warn{background:#fff7ed;border-left:3px solid #d97706;padding:8px 12px;font-size:13.5px;
+        margin:9px 0;border-radius:0 4px 4px 0;}
+  table.g{width:100%;border-collapse:collapse;font-size:13.6px;margin:8px 0;}
+  table.g th,table.g td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:center;}
+  table.g th{background:#f6f2e9;font-weight:600;}
+  .btnbar{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;gap:8px;}
+  .btnbar button{border:0;border-radius:20px;padding:9px 15px;font-size:13px;cursor:pointer;
+                 background:var(--acc);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.16);}
+  .btnbar button.alt{background:#fff;color:var(--acc);border:1px solid var(--acc);}
+  body.hide .ans{display:none;}
+  @media print{
+    body{background:#fff;font-size:10.5pt;line-height:1.6;}
+    nav,.btnbar{display:none;}
+    .wrap{max-width:100%;padding:0;}
+    body.hide .ans{display:block !important;}
+    h2{page-break-after:avoid;}
+    .q{page-break-inside:avoid;border-left:2px solid #999;}
+    .ans{box-shadow:none;}
+  }
+  .pr{margin-left:.05em;font-style:normal;font-family:Georgia,'Times New Roman',serif;font-size:.92em}
+  details.fold{margin:9px 0;border:1px dashed var(--line);border-radius:5px;padding:5px 11px;background:#fdfcf8;}
+  details.fold>summary{cursor:pointer;font-size:12.5px;color:var(--mut);outline:none;user-select:none;}
+  details.fold>summary::marker{content:"▸ ";}
+  details.fold[open]>summary::marker{content:"▾ ";}
+  details.fold>summary+b,details.fold>summary+p{margin-top:6px;}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8c4a2f"><script>/*G851_THEME_EARLY*/
+(function(){
+  try {
+    var d = document.documentElement;
+    var t = localStorage.getItem('g851-theme');
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    if (t === 'dark') d.setAttribute('data-theme', 'dark');
+    var f = localStorage.getItem('g851-fs');
+    if (f) d.setAttribute('data-fs', f);
+    /* 打卡：今天第一次打开就记一天（放在 head，保证首页看板首屏就能读到） */
+    var A = 'g851-active', arr = JSON.parse(localStorage.getItem(A) || '[]') || [];
+    var n = new Date();
+    var td = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
+    if (arr.length === 0 || arr[arr.length - 1] !== td) {
+      arr.push(td);
+      if (arr.length > 400) arr = arr.slice(-400);
+      localStorage.setItem(A, JSON.stringify(arr));
+    }
+  } catch(e){}
+})();
+</script><!-- G851_BG_V3_CSS_START -->
+<style id="g851-bg-style">
+/* 奶蛙 v3 阅读优化：只调整背景/正文显示层，不改题目、公式、答案和交互数据。 */
+#g851-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:var(--g851-bga,.06);contain:layout paint;
+ /* 侧边装饰保留；中央正文后方显著淡化。 */
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 11%,rgba(0,0,0,.55) 23%,rgba(0,0,0,.14) 36%,rgba(0,0,0,.14) 64%,rgba(0,0,0,.55) 77%,#000 89%,#000 100%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 11%,rgba(0,0,0,.55) 23%,rgba(0,0,0,.14) 36%,rgba(0,0,0,.14) 64%,rgba(0,0,0,.55) 77%,#000 89%,#000 100%);
+}
+/* 由原视频逐帧抠图的透明动画，独立于静态奶蛙；始终在正文层之后，不阻挡任何点击。 */
+#g851-motion-actor{position:fixed;right:max(12px,calc((100vw - 1024px)/2 - 220px));bottom:2vh;
+ width:clamp(150px,18vw,240px);aspect-ratio:300/407;z-index:-1;pointer-events:none;
+ opacity:var(--g851-motion-alpha,.22);user-select:none;}
+#g851-motion-actor img{display:block;width:100%;height:100%;object-fit:contain;}
+@media(max-width:780px){#g851-motion-actor{width:114px;right:-10px;bottom:8vh;
+ opacity:calc(var(--g851-motion-alpha,.22) * .55);}}
+@media print{#g851-motion-actor{display:none!important}}
+/* 阅读保护层只作用于 body 的顶层正文容器，不碰题目及公式内部子元素。 */
+html.g851-reading body > .wrap,
+html.g851-reading body > .wr,
+html.g851-reading body > main,
+html.g851-reading body > article{
+ position:relative;
+ background-color:rgba(255,255,255,.985)!important;
+ border-radius:14px;
+ box-shadow:0 0 0 1px rgba(94,78,60,.08),0 8px 28px rgba(60,49,35,.045);
+}
+@media(max-width:780px){
+ /* 窄屏阅读面积更大，不刻意在中间挖出一条渐变。 */
+ #g851-bg{-webkit-mask-image:none;mask-image:none;}
+ html.g851-reading body > .wrap,html.g851-reading body > .wr,
+ html.g851-reading body > main,html.g851-reading body > article{border-radius:0;box-shadow:none;}
+}
+/* ===== 851 阅读 UI 增强：仅针对章节真题页的现有结构，不重排 DOM、不触碰评分逻辑 ===== */
+/* 顶层正文板块已经使用 g851-reading 白底；本层只负责内部信息层级。 */
+html.g851-ui:not(.g851-exam) body > .wrap > h1{
+ color:#263a2e;letter-spacing:.012em;line-height:1.4;
+ text-wrap:balance;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .sub{
+ color:#647168;line-height:1.7;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > h2{
+ color:#345a43;
+ padding:11px 14px;
+ margin-top:27px;margin-bottom:15px;
+ background:linear-gradient(90deg,rgba(236,244,238,.95),rgba(255,255,255,0));
+ border-left:4px solid #7e9e86;
+ border-bottom:1px solid rgba(94,124,101,.14);
+ border-radius:7px 0 0 7px;
+ line-height:1.5;
+}
+/* 直接子元素保证只美化题库正文；不会误伤浮窗、目录和专项卷组件。 */
+html.g851-ui:not(.g851-exam) body > .wrap > .q{
+ position:relative;background:#fff;
+ border:1px solid #e1e8e0;
+ border-left:3px solid #a2baa6;
+ border-radius:12px;
+ padding:20px 22px;
+ margin-bottom:18px;
+ box-shadow:0 3px 13px rgba(35,67,45,.045);
+ scroll-margin-top:100px;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .q:target{
+ border-color:#789983;
+ box-shadow:0 0 0 2px rgba(121,164,130,.13),0 4px 15px rgba(35,67,45,.07);
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .q .stem{
+ color:#24332a;
+ font-size:16.5px;
+ line-height:1.86;
+ overflow-wrap:break-word;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .q .ans{
+ background:#f7faf7;
+ border:1px solid #e4ede5;
+ border-left:3px solid #92b09a;
+ border-radius:8px;
+ padding:14px 17px;
+ margin-top:14px;
+ color:#293b30;
+ line-height:1.83;
+ overflow-wrap:break-word;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .q .ans .eqb{
+ max-width:100%;overflow-x:auto;overflow-y:hidden;
+}
+html.g851-ui:not(.g851-exam) body > .wrap > .q img{
+ max-width:100%;height:auto;
+}
+@media(max-width:780px){
+ html.g851-ui:not(.g851-exam) body > .wrap > h2{padding:9px 11px;margin-top:20px;}
+ html.g851-ui:not(.g851-exam) body > .wrap > .q{
+  padding:15px 14px;border-radius:9px;margin-bottom:13px;
+  box-shadow:0 1px 5px rgba(35,67,45,.025);
+ }
+ html.g851-ui:not(.g851-exam) body > .wrap > .q .stem{font-size:16px;line-height:1.78;}
+ html.g851-ui:not(.g851-exam) body > .wrap > .q .ans{padding:11px 12px;line-height:1.76;}
+}
+@media print{
+ html.g851-ui body > .wrap > .q{box-shadow:none!important;}
+}
+/* ===== 阅读 UI 增强结束 ===== */
+#g851-bg .naiwa{position:absolute;display:block;pointer-events:none;transform:rotate(var(--angle));transform-origin:50% 50%;}
+#g851-bg .naiwa-float{width:100%;height:100%;animation:naiwa-float var(--speed) ease-in-out var(--delay) infinite alternate;}
+#g851-bg .naiwa-react{position:relative;width:100%;height:100%;}
+#g851-bg .naiwa-face{position:absolute;inset:0;background-image:url('bg.png');background-repeat:no-repeat;background-position:var(--sprite-pos) center;background-size:var(--atlas-scale) 100%;}
+/* 每张造型按图集 metadata 独立设定眼睛位置；原版单瞳孔行为不变。 */
+#g851-bg .naiwa-eye{position:absolute;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 38% 32%,#1d261f 0%,#0a0d0b 62%,#030504 88%);
+ transform:translate(calc(-50% + var(--look-x,0px)),calc(-50% + var(--look-y,0px)));
+ transition:transform .16s ease-out;box-shadow:inset -2px -2px 5px rgba(0,0,0,.4);}
+/* 思考奶蛙两眼原图带固定瞳孔：先盖住静态瞳孔，只让黑色动态瞳孔移动。 */
+#g851-bg .naiwa-eye--masked{overflow:hidden;transform:translate(-50%,-50%);box-shadow:none;
+ background:radial-gradient(ellipse at 42% 37%,var(--iris-light,#b1cb9a) 0%,
+ var(--iris-mid,#9fbe84) 55%,var(--iris-dark,#849d65) 96%,rgba(130,157,100,0) 100%);}
+#g851-bg .naiwa-eye-dot{display:block;position:absolute;left:50%;top:50%;border-radius:50%;
+ background:radial-gradient(ellipse at 39% 34%,#17231a 0%,#080f09 60%,#010402 90%);
+ transform:translate(calc(-50% + var(--look-x,0px)),calc(-50% + var(--look-y,0px)));
+ transition:transform .16s ease-out;box-shadow:inset -1px -1px 3px rgba(0,0,0,.3);}
+@keyframes naiwa-float{from{transform:translate3d(-4px,3px,0) rotate(-1.2deg)}to{transform:translate3d(4px,-3px,0) rotate(1.2deg)}}
+@keyframes naiwa-bop{0%,100%{transform:scale(1)}30%{transform:translateY(-6px) scale(1.07)}65%{transform:translateY(2px) scale(.98)}}
+@keyframes naiwa-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}45%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes naiwa-puff{0%,100%{transform:scale(1)}40%{transform:scale(1.09,.94)}70%{transform:scale(.98,1.03)}}
+@keyframes naiwa-jump{0%,100%{transform:translateY(0)}25%{transform:translateY(-9px)}53%{transform:translateY(1px)}70%{transform:translateY(-3px)}}
+#g851-bg .naiwa-react.bop{animation:naiwa-bop .56s ease-out both}
+#g851-bg .naiwa-react.wiggle{animation:naiwa-wiggle .57s ease-out both}
+#g851-bg .naiwa-react.puff{animation:naiwa-puff .6s ease-out both}
+#g851-bg .naiwa-react.jump{animation:naiwa-jump .6s ease-out both}
+#g851-bg.no-motion .naiwa-float,#g851-bg.focus .naiwa-float{animation:none!important}
+#g851-bg.focus .naiwa-react{animation:none!important}
+#g851-bgc{position:fixed;left:10px;bottom:12px;z-index:41;color:#765541;
+ font:12px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;}
+#g851-bgc button,#g851-bgc input{font:inherit;}
+#g851-bgc .naiwa-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+#g851-bgc .naiwa-quick-toggle[aria-pressed="false"]{background:rgba(246,247,245,.96);color:#68746a;border-color:#d7e0d8;}
+#g851-bgc .naiwa-quick-toggle:focus-visible,#g851-bgc .naiwa-bg-button:focus-visible{outline:2px solid #638e76;outline-offset:2px;}
+#g851-bgc .naiwa-bg-button{border:1px solid #e3dfd7;border-radius:14px;padding:5px 10px;cursor:pointer;color:#77553e;background:rgba(255,255,255,.94);box-shadow:0 2px 8px #0001;}
+#g851-bgc .naiwa-bg-panel{display:none;position:absolute;bottom:34px;left:0;width:206px;max-width:calc(100vw - 20px);box-sizing:border-box;padding:12px;
+ background:#fff;border:1px solid #e5ded6;border-radius:11px;box-shadow:0 7px 22px #0002;}
+#g851-bgc.on .naiwa-bg-panel{display:block}
+#g851-bgc .naiwa-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0;}
+#g851-bgc .naiwa-row label{cursor:pointer;}
+#g851-bgc #g851-bgi{width:100%;margin:3px 0 8px;accent-color:#aa795c;}
+#g851-bgc #g851-bga3{width:75px;max-width:75px;accent-color:#aa795c;}
+#g851-bgc #g851-bga4{font-variant-numeric:tabular-nums;min-width:29px;text-align:right;}
+#g851-bgc .naiwa-bg-reset{border:0;background:transparent;padding:2px 0;color:#915c3d;text-decoration:underline;cursor:pointer;}
+#g851-bgc .naiwa-caption{font-size:10px;color:#98897c;margin:0 0 6px;}
+@media (prefers-reduced-motion: reduce){#g851-bg .naiwa-float,#g851-bg .naiwa-react{animation:none!important}}
+@media print{#g851-bg,#g851-bgc{display:none!important}}
+</style>
+<!-- G851_BG_V3_CSS_END -->
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>851 · 2027 干涉预测（考纲 × 18 年真题缺口）</h1>
+  <div class="sub">
+    依据：教材第 3 版第 2 章（光的干涉）＋ 851 考纲（干涉 <b>15 分</b>）＋ 2009–2026 真题 <b>26 道计算 + 15 道简答</b><br>
+    判据：<b>考纲点名的例题 / 习题里，凡还没被改编成真题的那几道，就是下一道题的最大概率来源</b>（已逐条对上 7 处，见第二节）
+  </div>
+  <div class="lg">标注：<b>【考纲】</b> 考纲原文列出　<b>【预测】</b> 我按判据命制的题　<b>【自算】</b> 解答由我推导</div>
+</header>
+
+<nav>
+  <a id="backlink" href="851-计算题-第2章-干涉.html">← 第二章 干涉</a>
+  <a id="idxlink" href="index.html">← 总目录</a><a id="searchlink" href="搜索.html">搜索</a>
+  <a href="#m">覆盖矩阵</a><a href="#g">缺口清单</a><a href="#s">S 级</a><a href="#a">A 级</a><a href="#b">B 级</a><a href="#k">速查卡</a>
+</nav>
+
+<div class="bar">
+  <span id="stat">已掌握 0 / 8</span>
+  <button id="f-all" class="on">全部</button>
+  <button id="f-todo">只看没掌握的</button>
+  <span style="margin-left:auto;font-size:12px">勾选自动记住</span>
+</div>
+
+<div class="warn" style="margin-top:20px">
+  <b>三句话结论</b>：① 18 年（2009–2026）干涉只反复考三家人 —— <b>双缝 / 双光源</b>（条纹间距、移条纹、可见度、光源临界宽度，10 次）、<b>两束平面波</b>（条纹形状 / 间距 / 对比度，7 次）、<b>薄膜 ＋ F-P</b>（11 次，含简答）；② 考纲白纸黑字写着的 <b>牛顿环定量、迈克尔逊干涉仪、多光束精细度与自由光谱范围</b>，前者<b>计算 0 命中</b>（只有两道定性简答），后两者<b>一次都没出过</b>；③ 2024–2026 连着押双缝 ＋ 薄膜 ＋ F-P，2027 最可能换到 <b>等厚（牛顿环 / 劈尖）＋ 迈克尔逊</b> —— 真要从缺口出，就出在下面这 8 道。
+</div>
+
+<h2 id="m">覆盖矩阵 · 18 年干涉真题到底落在哪<span class="cnt">2009–2026 · 26 道计算 + 15 道简答</span></h2>
+<div class="lead">统计口径：<code>qindex.js</code> 合集里筛出干涉相关 41 条，再逐题对回教材第 2 章。</div>
+
+<div class="kbig">
+  <div class="kh">干涉真题的子类分布</div>
+  <table>
+    <tr><th>子类</th><th>出现年份 / 题号</th><th>次数</th></tr>
+    <tr><td><b>双缝 · 双光源</b>（条纹间距、插片移条纹、可见度、光源临界宽度）</td><td>2010-5、2011-3、2014-5、2015-4、2016-二-1、2017-二-2、2021-二-1、2023-二-2、2025-二-2、2026-二-5</td><td>10</td></tr>
+    <tr><td><b>两束平面波</b>（条纹形状、间距、对比度）</td><td>2009-2、2010-1、2011-2、2012-1、2013-3、2022-三-2、2024-二-3</td><td>7</td></tr>
+    <tr><td><b>F-P 与干涉滤光片</b>（波长差、分辨本领、半宽度、斜入射）</td><td>2017-1(2)、2019-二-2、2020-二-2、2021-1(2)、2025-一-1、2025-一-3</td><td>6</td></tr>
+    <tr><td><b>光学薄膜</b>（增透膜、单层膜最大 / 最小反射率、<i>P</i><sub>0</sub> 亮暗）</td><td>2013-1(1)、2017-1(3)、2021-二-3、2025-二-3、2026-二-2</td><td>5</td></tr>
+    <tr><td><b>相干长度 / 单色性 / 测距量程</b></td><td>2009-3、2014-3、2019-1(2)</td><td>3</td></tr>
+    <tr><td><b>等厚（劈尖）</b>数条纹</td><td>2018-二-2</td><td>1</td></tr>
+    <tr><td><b>偏振片 ＋ 波片</b>（挂在干涉章里）</td><td>2010-6</td><td>1</td></tr>
+    <tr><td><b>牛顿环</b></td><td>只有简答 2016-1(2)、2017-1(2) 拿它跟等倾 / F-P 环做定性比较</td><td><b>计算 0</b></td></tr>
+    <tr><td><b>迈克尔逊干涉仪</b></td><td>—（2019-1(2) 只在其解答里提了一句"往返式"）</td><td><b>0</b></td></tr>
+    <tr><td><b>等倾圆环定量</b>（中心级次、环半径）</td><td>只有简答 2025-一-2 问透射 / 反射图样差别</td><td><b>计算 0</b></td></tr>
+    <tr><td><b>精细度 / 自由光谱范围</b></td><td>—</td><td><b>0</b></td></tr>
+    <tr><td><b>增反膜 / 多层 λ/4 膜堆</b></td><td>—（只考增透与单层膜反射率）</td><td><b>0</b></td></tr>
+    <tr><td><b>双缝 × 单缝包络（缺级）</b></td><td>—（缺级只在光栅章考）</td><td><b>0</b></td></tr>
+  </table>
+  <ul>
+    <li>一句话：<b>考纲里"等厚干涉"和"多光束 / 迈克尔逊"这两块，是干涉部分最空的三个洞。</b></li>
+    <li>2027 卷 = 2026 年 12 月考（站点里 2025 卷 = 2024 年 12 月，2026 卷 = 2025 年 12 月）。</li>
+  </ul>
+</div>
+
+<h2 id="g">缺口清单 · 考纲写了、真题 0 命中<span class="cnt">10 条</span></h2>
+<div class="kcard">
+<div class="kh">为什么敢押这几条 —— 真题就是"考纲点名例题 / 习题"的改写</div>
+<table class="g">
+  <tr><th>教材出处（第 2 章）</th><th>对应真题</th></tr>
+  <tr><td>习题：双缝插薄片使中央亮纹移 5 级</td><td><b>2011-3 原题，数字没改</b></td></tr>
+  <tr><td>习题：双缝 ＋ 光源移 2 mm ＋ ±2.5 nm 的最大级次</td><td>2010-5 / 2021-二-1</td></tr>
+  <tr><td>例：白光等倾条纹的色序（内紫外红 / 内红外紫）</td><td>2020-1(2)、2020-1(3) 光盘彩色</td></tr>
+  <tr><td>习题：F-P 由条纹错位求波长差 ＋ 分辨本领</td><td>2019-二-2</td></tr>
+  <tr><td>例：干涉滤光片中心波长、半宽度、斜入射</td><td>2020-二-2</td></tr>
+  <tr><td>习题：氟化镁增透膜的膜厚与最小反射率</td><td>2021-二-3</td></tr>
+  <tr><td>习题：单层膜最大 / 最小反射率及对应膜厚</td><td><b>2025-二-3</b></td></tr>
+  <tr><td>习题：劈尖斜入射的条纹数</td><td>2018-二-2</td></tr>
+</table>
+<ul>
+  <li><b>换句话说</b>：命题人不自己编题，他从教材习题里挑。挑剩下的，就是下一道。</li>
+  <li><b>点名了但一直没考</b>：迈克尔逊干涉仪（测波长 / 插片测折射率 / 钠双线拍长 / 白光调零）、牛顿环暗环半径与测曲率半径、劈尖测细丝直径与膜厚、等倾圆环的中心级次与环半径、F-P 精细度与自由光谱范围、λ/4 膜堆增反膜、双缝被单缝包络调制（<i>d</i>/<i>a</i> 缺级）。</li>
+</ul>
+</div>
+
+<h2 id="s">S 级 · 我认为最可能出的 3 道<span class="cnt">3 题</span></h2>
+<div class="kcard">
+<div class="kh">S 级判据</div>
+<ul>
+  <li>考纲原文明确列出（不是推断），且 <b>18 年真题 0 命中</b>（或只有定性简答、计算 0）；</li>
+  <li>教材里有<b>现成的例题 / 习题</b>做胚子，改数字就能出；</li>
+  <li>属于"计算题"位，正好补 15 分里的那一半。</li>
+</ul>
+</div>
+
+<div class="q" id="q001">
+  <div class="hd"><span class="tag">预测-S1</span><span class="ttl">牛顿环：暗环直径测曲率半径（考纲"等厚干涉·牛顿环"）</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-S1" data-ai-title="牛顿环：暗环直径测曲率半径" title="AI 讲这题">AI</button></div>
+  <div class="stem">用 <i>λ</i> = 589.3 nm 的钠光观察牛顿环，测得第 5 和第 15 个<b>暗环的直径</b>分别为 3.60 mm 和 6.42 mm。求：<br>（1）平凸透镜凸面的曲率半径 <i>R</i>；<br>（2）换用 <i>λ</i>′ = 632.8 nm 的 He-Ne 光，第 10 个暗环的直径；<br>（3）若在透镜与平板之间充水（<i>n</i> = 1.33），第 10 个暗环的直径变成多少；<br>（4）为什么牛顿环中心是暗斑，条纹为什么越往外越密？</div>
+  <div class="ans">
+    <p><b>（1）</b></p>
+    <div class="step"><b class="n">1</b>空气膜上表面（玻璃→空气）无半波损失，下表面（空气→玻璃）有 ⇒ 反射光光程差
+      <div class="eqb">Δ = 2<i>h</i> + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span>，暗环条件 2<i>h</i> = <i>kλ</i></div>
+    </div>
+    <div class="step"><b class="n">2</b>由几何 <i>h</i> = <i>r</i>²/(2<i>R</i>) ⇒ <b>暗环半径</b>
+      <div class="eqb"><i>r<sub>k</sub></i> = √(<i>kλR</i>)　（<i>k</i> = 1, 2, 3…，<i>k</i> = 0 是中心暗斑，不算环）</div>
+    </div>
+    <div class="step"><b class="n">3</b>两式相减，<i>R</i> 与级次差挂钩、不必知道接触点形变
+      <div class="eqb"><i>r</i><sub>15</sub>² − <i>r</i><sub>5</sub>² = (15 − 5)<i>λR</i> = 10<i>λR</i></div>
+    </div>
+    <div class="step"><b class="n">4</b>直径换半径：<i>r</i><sub>5</sub> = 1.800 mm、<i>r</i><sub>15</sub> = 3.210 mm
+      <div class="eqb"><i>R</i> = <span class="frac"><span class="num">3.210² − 1.800²</span><span class="den">10 × 589.3×10<sup>−6</sup> mm</span></span> = <span class="frac"><span class="num">7.064</span><span class="den">5.893×10<sup>−3</sup></span></span> mm ≈ <b>1.20×10<sup>3</sup> mm = 1.20 m</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（2）</b></p>
+    <div class="step"><b class="n">5</b>同一块透镜，<i>r<sub>k</sub></i> ∝ √<i>λ</i>
+      <div class="eqb"><i>r</i><sub>10</sub> = √(10 × 632.8×10<sup>−6</sup> mm × 1199 mm) = √7.588 mm² = 2.755 mm ⇒ <b><i>d</i><sub>10</sub> = 5.51 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（3）</b></p>
+    <div class="step"><b class="n">6</b>充水后光程差变 2<i>nh</i>，暗环条件 2<i>nh</i> = <i>kλ</i> ⇒ <i>r<sub>k</sub></i> ∝ 1/√<i>n</i>
+      <div class="eqb"><i>d</i>′<sub>10</sub> = <span class="frac"><span class="num">5.51</span><span class="den">√1.33</span></span> = <span class="frac"><span class="num">5.51</span><span class="den">1.153</span></span> = <b>4.78 mm</b>（条纹变密）</div>
+    </div>
+    <p style="margin-top:14px"><b>（4）</b></p>
+    <div class="step"><b class="n">7</b>中心 <i>h</i> = 0 ⇒ Δ = <i>λ</i>/2 ⇒ 相消 ⇒ <b>暗斑</b>（这就是"半波损失"的直接证据）</div>
+    <div class="step"><b class="n">8</b>相邻暗环间距
+      <div class="eqb">Δ<i>r</i> = √(<i>λR</i>)(√(<i>k</i>+1) − √<i>k</i>) ∝ 1/√<i>k</i> ⇒ 随级次递减 ⇒ <b>内疏外密</b></div>
+    </div>
+    <div class="res">（1）<b><i>R</i> = 1.20 m</b>；　（2）<b><i>d</i><sub>10</sub> = 5.51 mm</b>；　（3）<b>4.78 mm</b>；　（4）中心 Δ = <i>λ</i>/2 相消；<i>h</i> ∝ <i>r</i>² 使条纹外密内疏。</div>
+    <div class="knote"><b>为什么押它</b>：考纲"等厚干涉"条原文列着牛顿环，18 年里只有 2016-1(2)（牛顿环 vs 等倾条纹"形状相同、光程差相同"是否同类）和 2017-1(2)（牛顿环 vs F-P 环异同）两道<b>定性简答</b>，<b>计算题 0 命中</b>。教材第 2 章有现成习题做胚子（测曲率半径、充液、第 <i>k</i> 环半径）。而且 <b>2026-二-2 刚考完薄膜 <i>P</i><sub>0</sub> 亮暗</b>，命题人正停在"薄膜 / 等厚"这条线上，往牛顿环挪一格最省力。<br><b>易错</b>：① 暗环 <i>r<sub>k</sub></i> = √(<i>kλR</i>) 的 <i>k</i> 从 1 起（中心暗斑不算环）；② 题给的是<b>直径</b>，先除 2 再平方；③ 充液后 <i>r</i> ∝ 1/√<i>n</i>，不是 1/<i>n</i>；④ 两环相减时级次差是 10，不是 15。</div>
+    <span class="src">【考纲 + 教材第 2 章等厚干涉 / 牛顿环习题 + 自算】</span>
+  </div>
+</div>
+
+<div class="q" id="q002">
+  <div class="hd"><span class="tag">预测-S2</span><span class="ttl">迈克尔逊干涉仪：波长 / 插片测折射率 / 钠双线拍长</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-S2" data-ai-title="迈克尔逊干涉仪：波长 / 插片测折射率 / 钠双线拍长" title="AI 讲这题">AI</button></div>
+  <div class="stem">用迈克尔逊干涉仪测波长，光源为 <i>λ</i> = 632.8 nm 的 He-Ne 激光，M<sub>1</sub> 为动镜。求：<br>（1）移动 M<sub>1</sub>，视场中心数过 1000 条暗纹，M<sub>1</sub> 移动了多远？<br>（2）在一条臂中垂直光路插入厚 <i>d</i> = 2.00 mm、<i>n</i> = 1.50 的两面平行玻璃片，视场中心移过多少条条纹？<br>（3）改用钠黄光（589.0 nm 与 589.6 nm），移动 M<sub>1</sub> 使条纹两次最清晰，两次之间 M<sub>1</sub> 走了多少？此时能观察到的最大干涉级次是多少？<br>（4）为什么用白光时必须把两臂光程差调到接近零？</div>
+  <div class="ans">
+    <p><b>（1）</b></p>
+    <div class="step"><b class="n">1</b>M<sub>1</sub> 移动 Δ<i>d</i>，光往返一次 ⇒ 光程差变 2Δ<i>d</i>，每变一个 <i>λ</i> 移过一条
+      <div class="eqb">Δ<i>d</i> = <span class="frac"><span class="num"><i>mλ</i></span><span class="den">2</span></span> = <span class="frac"><span class="num">1000 × 632.8×10<sup>−9</sup></span><span class="den">2</span></span> = <b>3.16×10<sup>−4</sup> m = 0.316 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（2）</b></p>
+    <div class="step"><b class="n">2</b>光在片内往返共穿过 2<i>d</i>，每一段都换掉了等长的空气 ⇒ 光程增加 2(<i>n</i> − 1)<i>d</i>
+      <div class="eqb">Δ = 2(<i>n</i> − 1)<i>d</i> = 2 × 0.50 × 2.00×10<sup>−3</sup> = 2.00×10<sup>−3</sup> m</div>
+    </div>
+    <div class="step"><b class="n">3</b>折成条纹数
+      <div class="eqb"><i>m</i> = <span class="frac"><span class="num">2(<i>n</i> − 1)<i>d</i></span><span class="den"><i>λ</i></span></span> = <span class="frac"><span class="num">2.00×10<sup>−3</sup></span><span class="den">632.8×10<sup>−9</sup></span></span> ≈ <b>3.16×10<sup>3</sup> 条</b></div>
+    </div>
+    <div class="step"><b class="n">4</b>方向：插片使该臂光程变长（单程等效伸长 (<i>n</i> − 1)<i>d</i> = 1.00 mm）⇒ 干涉级次单调增大、条纹由中心向一侧<b>移出</b>；要把图样恢复到原来那一条，须把 M<sub>1</sub> 朝缩短该臂的方向移动 1.00 mm</div>
+    <p style="margin-top:14px"><b>（3）</b></p>
+    <div class="step"><b class="n">5</b>两波长各成一套条纹，条纹"最清晰"要求两套亮纹重合；两套由重合到再次重合，光程差改变 <i>λ</i>²/Δ<i>λ</i>（<b>拍长</b>）
+      <div class="eqb"><i>m</i><sub>max</sub> = <span class="frac"><span class="num"><i>λ</i></span><span class="den">Δ<i>λ</i></span></span> = <span class="frac"><span class="num">589.3</span><span class="den">0.6</span></span> ≈ <b>982</b></div>
+    </div>
+    <div class="step"><b class="n">6</b>折算成动镜位移
+      <div class="eqb">Δ<i>d</i> = <span class="frac"><span class="num"><i>m</i><sub>max</sub><i>λ</i></span><span class="den">2</span></span> = <span class="frac"><span class="num"><i>λ</i>²</span><span class="den">2Δ<i>λ</i></span></span> = <span class="frac"><span class="num">(5.893×10<sup>−7</sup>)²</span><span class="den">2 × 6.0×10<sup>−10</sup></span></span> = <b>2.89×10<sup>−4</sup> m = 0.289 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（4）</b></p>
+    <div class="step"><b class="n">7</b>白光谱宽约 Δ<i>λ</i> ≈ 300 nm ⇒ 相干长度
+      <div class="eqb"><i>L</i><sub>c</sub> = <span class="frac"><span class="num"><i>λ</i>²</span><span class="den">Δ<i>λ</i></span></span> ≈ <span class="frac"><span class="num">(550×10<sup>−9</sup>)²</span><span class="den">300×10<sup>−9</sup></span></span> ≈ 1.0×10<sup>−6</sup> m</div>
+    </div>
+    <div class="step"><b class="n">8</b>只有两臂光程差 ≲ 1 μm 时才满足 |Δ| ≤ <i>L</i><sub>c</sub> ⇒ 才看得到条纹；零光程差处是<b>白色中央条纹</b>，两侧对称出现由黄→红→紫的彩色带 ⇒ 迈克尔逊正是靠这个"找零光程差"，测折射率时的"调零"也是这个道理</div>
+    <div class="res">（1）<b>0.316 mm</b>；　（2）<b>≈3.16×10<sup>3</sup> 条</b>（等效单程伸长 1.00 mm）；　（3）<b>Δ<i>d</i> = 0.289 mm</b>，<b><i>m</i><sub>max</sub> ≈ 982</b>；　（4）白光 <i>L</i><sub>c</sub> ≈ 1 μm，零光程差附近才有彩色条纹。</div>
+    <div class="knote"><b>为什么押它</b>：考纲原文列着"<b>迈克尔逊干涉仪</b>"，而 18 年真题 <b>0 命中</b> —— 唯一出现"迈克尔逊"三个字的地方是 2019-1(2) 的<b>解答</b>里（讨论测距量程时假设"往返式"结构），题干本身从没考过。教材第 2 章有现成例题：测波长、插片测折射率、钠双线拍长、白光调零。这是干涉部分最空的洞，比巴俾涅在衍射里的空位还明显。<br><b>易错</b>：① 动镜移动 Δ<i>d</i> 对应光程差变 <b>2</b>Δ<i>d</i>，所以 <i>m</i> = 2Δ<i>d</i>/<i>λ</i>；② 插片是<b>往返两次</b>穿过，2(<i>n</i>−1)<i>d</i> 别漏那个 2；③ 双线"重新清晰"的间距是 <i>λ</i>²/(2Δ<i>λ</i>)，最大级次是 <i>λ</i>/Δ<i>λ</i>，两者差一个 2；④ 白光不是看不到条纹，是只在零光程差附近约 1 μm 内看得到。</div>
+    <span class="src">【考纲 + 教材迈克尔逊干涉仪例题 / 习题 + 自算】</span>
+  </div>
+</div>
+
+<div class="q" id="q003">
+  <div class="hd"><span class="tag">预测-S3</span><span class="ttl">劈尖测细丝直径（考纲"等厚干涉的应用"）</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-S3" data-ai-title="劈尖测细丝直径" title="AI 讲这题">AI</button></div>
+  <div class="stem">两块平玻璃板一端接触、另一端夹一根待测细丝，形成空气劈尖。用 <i>λ</i> = 589.3 nm 的钠光垂直照射，从接触棱起数，30 个暗纹间距（第 1 条到第 31 条暗纹）共 15.0 mm；接触棱到细丝的距离 <i>L</i> = 80.0 mm。求：<br>（1）细丝直径 <i>d</i>；<br>（2）把劈尖浸入水中（<i>n</i> = 1.33），条纹间距变成多少；<br>（3）仍在空气中、但光以 30° 斜入射，条纹间距变成多少；<br>（4）若换成直径 30 μm 的细丝，同样 30 个间距有多长？</div>
+  <div class="ans">
+    <p><b>（1）</b></p>
+    <div class="step"><b class="n">1</b>空气劈尖反射光程差 Δ = 2<i>h</i> + <i>λ</i>/2，相邻暗纹对应厚度差 <i>λ</i>/2；设劈尖角 θ（弧度）
+      <div class="eqb"><i>l</i> = <span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>n</i>θ</span></span>，空气中 <i>n</i> = 1 ⇒ θ = <span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>l</i></span></span></div>
+    </div>
+    <div class="step"><b class="n">2</b>30 个间距 ⇒ <i>l</i> = 15.0/30 = 0.500 mm
+      <div class="eqb">θ = <span class="frac"><span class="num">589.3×10<sup>−9</sup></span><span class="den">2 × 5.00×10<sup>−4</sup></span></span> = 5.89×10<sup>−4</sup> rad</div>
+    </div>
+    <div class="step"><b class="n">3</b>细丝直径 = 劈尖在长度 <i>L</i> 上的升起量
+      <div class="eqb"><i>d</i> = <i>L</i>θ = 80.0×10<sup>−3</sup> × 5.89×10<sup>−4</sup> = <b>4.71×10<sup>−5</sup> m ≈ 47 μm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（2）</b></p>
+    <div class="step"><b class="n">4</b>浸水 ⇒ 光程差 2<i>nh</i> ⇒ <i>l</i> ∝ 1/<i>n</i>
+      <div class="eqb"><i>l</i>′ = <span class="frac"><span class="num">0.500</span><span class="den">1.33</span></span> = <b>0.376 mm</b>（条纹变密）</div>
+    </div>
+    <p style="margin-top:14px"><b>（3）</b></p>
+    <div class="step"><b class="n">5</b>斜入射时光程差 Δ = 2<i>h</i>cos<i>r</i> + <i>λ</i>/2（<i>r</i> 为膜内折射角）；空气中 <i>r</i> = <i>i</i> = 30°
+      <div class="eqb"><i>l</i>″ = <span class="frac"><span class="num"><i>λ</i></span><span class="den">2θ cos<i>r</i></span></span> = <span class="frac"><span class="num"><i>l</i></span><span class="den">cos 30°</span></span> = <span class="frac"><span class="num">0.500</span><span class="den">0.866</span></span> = <b>0.577 mm</b>（条纹变疏）</div>
+    </div>
+    <p style="margin-top:14px"><b>（4）</b></p>
+    <div class="step"><b class="n">6</b>同一 <i>L</i> 下 θ ∝ <i>d</i>，而 <i>l</i> = <i>λ</i>/(2θ) ∝ 1/<i>d</i>
+      <div class="eqb"><i>l</i> = 0.500 × <span class="frac"><span class="num">47.1</span><span class="den">30</span></span> = 0.785 mm ⇒ 30 个间距 = <b>23.6 mm</b></div>
+    </div>
+    <div class="res">（1）<b><i>d</i> ≈ 47 μm</b>（θ = 5.89×10<sup>−4</sup> rad）；　（2）<b>0.376 mm</b>；　（3）<b>0.577 mm</b>；　（4）<b>23.6 mm</b>。</div>
+    <div class="knote"><b>为什么押它</b>：考纲"等厚干涉"＋"干涉的应用：测微小长度 / 微小角度 / 检验面形"；18 年里等厚只出过 <b>2018-二-2 一次</b>，而且问的是"斜入射能数出多少条纹"这种偏门问法，"<b>用劈尖测细丝直径 / 测膜厚</b>"这个最经典的应用 <b>0 命中</b>。教材第 2 章有现成习题（劈尖测细丝直径、测薄膜厚度），改个数字就能出；而且它把"等厚 ＋ 半波损失 ＋ 折射率影响 ＋ 斜入射"四件事装在一道题里，采分点极密，正合 15 分计算题的口味。<br><b>易错</b>：① <i>l</i> = <i>λ</i>/(2<i>n</i>θ) 里的 θ 用<b>弧度</b>；② 30 个间距对应 30 个 <i>λ</i>/2 的厚度变化，不是 31；③ 斜入射用膜<b>内折射角</b> cos<i>r</i>，不是 cos<i>i</i>；④ 浸液后是变密（<i>l</i> ∝ 1/<i>n</i>），别写反。</div>
+    <span class="src">【考纲 + 教材第 2 章等厚干涉习题 + 自算】</span>
+  </div>
+</div>
+
+<h2 id="a">A 级 · 简答位（每年物光简答 6 题，干涉至少占 1 个）<span class="cnt">3 题</span></h2>
+<div class="kcard">
+<div class="kh">A 级判据</div>
+<ul>
+  <li>考纲"考试要点"里<b>原文列出</b>，但 18 年简答、计算都没正面考过；</li>
+  <li>能在 3~5 句内答完、带 2 个公式，属于"背了就拿分"的采分点题。</li>
+</ul>
+</div>
+
+<div class="q" id="q004">
+  <div class="hd"><span class="tag">预测-A1</span><span class="ttl">时间相干性与空间相干性的区别与联系</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-A1" data-ai-title="时间相干性与空间相干性" title="AI 讲这题">AI</button></div>
+  <div class="stem">什么是时间相干性和空间相干性？各用什么物理量描述、各自的判据是什么？两者能否互相替代？各举一个实验现象说明。</div>
+  <div class="ans">
+    <div class="step"><b class="n">1</b><b>时间相干性</b>：同一束光<b>沿传播方向、不同时刻</b>到达同一点的两段波列的相关程度。根源是光源的<b>单色性</b>（谱线宽度 Δ<i>λ</i>）。描述量：相干时间 τ<sub>c</sub>、相干长度 <i>L</i><sub>c</sub>
+      <div class="eqb">τ<sub>c</sub> = <span class="frac"><span class="num">1</span><span class="den">Δν</span></span>，　<i>L</i><sub>c</sub> = <i>c</i>τ<sub>c</sub> = <span class="frac"><span class="num"><i>λ</i>²</span><span class="den">Δ<i>λ</i></span></span></div>
+    </div>
+    <div class="step"><b class="n">2</b>判据：两束光的光程差必须满足 |Δ| ≤ <i>L</i><sub>c</sub> 才能干涉；换成级次 <i>m</i> ≤ <i>λ</i>/Δ<i>λ</i>。</div>
+    <div class="step"><b class="n">3</b><b>空间相干性</b>：同一时刻<b>波前上横向不同两点</b>的相关程度。根源是光源的<b>线度</b>（扩展光源各点独立发光）。描述量：相干孔径（相干面积），临界光源宽度
+      <div class="eqb"><i>d</i> ≤ <span class="frac"><span class="num"><i>λR</i></span><span class="den"><i>b</i></span></span>，　<i>b</i><sub>c</sub> = <span class="frac"><span class="num"><i>λR</i></span><span class="den"><i>d</i></span></span></div>
+      <span style="color:#6b6259">（<i>b</i> 光源线度，<i>R</i> 光源到双缝距离，<i>d</i> 双缝间距）</span>
+    </div>
+    <div class="step"><b class="n">4</b><b>不能互相替代</b>：一个管"纵向 / 时间"，一个管"横向 / 空间"。钠灯加小孔光阑 → 空间相干变好，但时间相干一点没变；激光单色性极好（时间相干极好），但多横模时空间相干反而差。</div>
+    <div class="step"><b class="n">5</b><b>两个现象</b>：① 白光只在零光程差附近约 1 μm 内出现彩色条纹 —— 时间相干；② 杨氏双缝用扩展光源时，只有中央有限宽度内条纹清楚、越靠边越模糊直至消失 —— 空间相干。</div>
+    <div class="step"><b class="n">6</b><b>提高办法</b>：时间相干 → 加窄带滤光片 / 稳频 / 用激光；空间相干 → 加小孔光阑、把光源做小、拉开光源到缝的距离。</div>
+    <div class="res">一句话采分：<b>时间相干 = 谱宽决定、看光程差（<i>L</i><sub>c</sub> = <i>λ</i>²/Δ<i>λ</i>）；空间相干 = 光源线度决定、看横向间距（<i>d</i> ≤ <i>λR</i>/<i>b</i>）；两者独立。</b></div>
+    <div class="knote"><b>为什么押它</b>：考纲"光的干涉"第一条就是"相干性（时间相干性、空间相干性）"，18 年却只在<b>计算题里附问</b>（2015-4、2021-二-1、2023-二-2、2026-二-5 都是问"光源最大宽度 / 临界宽度"），<b>从没单独作为简答考过</b>，而简答最爱考这种"两个概念比一比"。<br><b>易错</b>：① 把 <i>L</i><sub>c</sub> 写成 <i>λ</i>/Δ<i>λ</i>（少一个 <i>λ</i>）；② 说"空间相干由谱宽决定"；③ 只说"相干性好坏"不给判据公式 —— 简答采分点就在公式上。</div>
+    <span class="src">【考纲 + 教材第 2 章相干性一节】</span>
+  </div>
+</div>
+
+<div class="q" id="q005">
+  <div class="hd"><span class="tag">预测-A2</span><span class="ttl">F-P 干涉仪的精细度与自由光谱范围</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-A2" data-ai-title="F-P 的精细度与自由光谱范围" title="AI 讲这题">AI</button></div>
+  <div class="stem">写出多光束干涉的透射强度公式，说明"精细度"和"自由光谱范围"各是什么、由什么决定；并说明为什么 F-P 的分辨本领能做到极高，却又必须配一台前置单色仪（或滤光片）。</div>
+  <div class="ans">
+    <div class="step"><b class="n">1</b><b>透射强度</b>（艾里函数）：两镜反射率 <i>R</i>、间隔 <i>h</i>、折射率 <i>n</i>、相邻两束相位差 δ = (4π<i>nh</i> cos<i>i</i>′)/<i>λ</i>
+      <div class="eqb"><span class="frac"><span class="num"><i>I</i><sub>T</sub></span><span class="den"><i>I</i><sub>i</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den">1 + <i>F</i> sin²(δ/2)</span></span>，　<i>F</i> = <span class="frac"><span class="num">4<i>R</i></span><span class="den">(1 − <i>R</i>)²</span></span></div>
+    </div>
+    <div class="step"><b class="n">2</b><b>精细度</b>：相邻两透射峰之间能容纳的"峰半宽"个数，衡量峰的锐度
+      <div class="eqb"><i>N</i> = <span class="frac"><span class="num">π√<i>R</i></span><span class="den">1 − <i>R</i></span></span></div>
+      <span style="color:#6b6259"><i>R</i> = 0.90 ⇒ <i>N</i> ≈ 30；<i>R</i> = 0.95 ⇒ <i>N</i> ≈ 61；<i>R</i> = 0.98 ⇒ <i>N</i> ≈ 155</span>
+    </div>
+    <div class="step"><b class="n">3</b><b>自由光谱范围</b>：不产生级次重叠的最大波长范围，由一个级次间隔 Δ<i>m</i> = 1 给出
+      <div class="eqb">Δ<i>λ</i><sub>FSR</sub> = <span class="frac"><span class="num"><i>λ</i>²</span><span class="den">2<i>nh</i> cos<i>i</i>′</span></span> ≈ <span class="frac"><span class="num"><i>λ</i>²</span><span class="den">2<i>nh</i></span></span></div>
+    </div>
+    <div class="step"><b class="n">4</b><b>分辨本领</b>：级次乘精细度
+      <div class="eqb"><span class="frac"><span class="num"><i>λ</i></span><span class="den">δ<i>λ</i></span></span> = <i>mN</i> = <span class="frac"><span class="num">2<i>nh</i></span><span class="den"><i>λ</i></span></span> · <span class="frac"><span class="num">π√<i>R</i></span><span class="den">1 − <i>R</i></span></span></div>
+    </div>
+    <div class="step"><b class="n">5</b><b>算一组数</b>（<i>h</i> = 2 mm、<i>n</i> = 1、<i>R</i> = 0.95、<i>λ</i> = 600 nm）：<i>m</i> = 2<i>h</i>/<i>λ</i> = 6.67×10<sup>3</sup>，<i>N</i> = 61 ⇒ 分辨本领 ≈ 4.1×10<sup>5</sup>，δ<i>λ</i> ≈ 1.5×10<sup>−3</sup> nm；而 Δ<i>λ</i><sub>FSR</sub> = 0.09 nm。注意 <b>Δ<i>λ</i><sub>FSR</sub>/δ<i>λ</i> = <i>N</i></b> —— 一个自由光谱范围内正好塞得下 <i>N</i> 条可分辨谱线。</div>
+    <div class="step"><b class="n">6</b><b>为什么必须配前置色散</b>：<i>h</i> 越大 ⇒ 分辨本领越高，但 FSR ∝ 1/<i>h</i> 越小。当被测光谱比 FSR 宽时，<b>高级次的光谱会叠到低级次上</b>（级次重叠），读数全乱 ⇒ 先用光栅 / 滤光片把谱段压到 FSR 之内，再用 F-P 细分。这就是 <b>2025-一-3</b>（"F-P 与光栅分光原理之别、大范围分光选哪个"）的标准答案。</div>
+    <div class="step"><b class="n">7</b>反过来：光栅 FSR 大（几乎不重叠）、分辨本领低；F-P 分辨极高、FSR 极小。两者是"粗分光 ＋ 精分光"的组合。</div>
+    <div class="res">一句话采分：<b>艾里函数 ⇒ 峰锐度 <i>N</i> = π√<i>R</i>/(1−<i>R</i>)；FSR = <i>λ</i>²/(2<i>nh</i>)；分辨本领 = <i>mN</i>；<i>h</i> 大则分辨高、FSR 小 ⇒ 必配前置色散防级次重叠。</b></div>
+    <div class="knote"><b>为什么押它</b>：考纲"多光束干涉"条列着"精细度、自由光谱范围"，18 年 <b>精细度 0 命中、自由光谱范围 0 命中</b>；F-P 只在 2019-二-2（波长差 ＋ 分辨本领）、2020-二-2（滤光片）、2021-1(2)（<i>R</i> = 0.5 的透射率）里露过脸，都是"算数"不问"概念"。而 2025-一-3 刚把"F-P vs 光栅"当简答探过路，下一手接着问精细度 / FSR 非常顺。<br><b>易错</b>：① 精细度写成 <i>F</i> = 4<i>R</i>/(1−<i>R</i>)²（那是艾里函数的锐度系数，不是精细度）；② FSR 漏掉 2<i>nh</i> 里的 2 或 <i>n</i>；③ 分辨本领写成 <i>N</i>（漏 <i>m</i>）或写成 <i>mF</i>；④ 只说"F-P 分辨高"，不说"FSR 小 ⇒ 要预色散"，采分点丢一半。</div>
+    <span class="src">【考纲 + 教材多光束干涉 / F-P 一节】</span>
+  </div>
+</div>
+
+<div class="q" id="q006">
+  <div class="hd"><span class="tag">预测-A3</span><span class="ttl">增反膜与 λ/4 膜堆：为什么"高折射率膜也能增反"</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-A3" data-ai-title="增反膜与 λ/4 膜堆" title="AI 讲这题">AI</button></div>
+  <div class="stem">同样镀一层光学厚度为 <i>λ</i>/4 的膜，为什么有时增透、有时增反？判据是什么？写出单层膜最大反射率的表达式；再说明多层 λ/4 膜堆为什么能把反射率做到 99% 以上。</div>
+  <div class="ans">
+    <div class="step"><b class="n">1</b><b>半波损失判据</b>：光从<b>光疏射向光密</b>（<i>n</i> 由小到大）反射时有 π 的相位突变（半波损失），反之没有。所以上下两个界面的"有无"决定了附加相位差是 0 还是 π。</div>
+    <div class="step"><b class="n">2</b><b>增透</b>（空气 <i>n</i><sub>0</sub> = 1 → 膜 <i>n</i><sub>f</sub> → 玻璃 <i>n</i><sub>g</sub>，且 <i>n</i><sub>0</sub> &lt; <i>n</i><sub>f</sub> &lt; <i>n</i><sub>g</sub>）：两界面<b>都有</b>半波损失 ⇒ 附加相位抵消，光程差只有 2<i>n</i><sub>f</sub><i>d</i>
+      <div class="eqb">2<i>n</i><sub>f</sub><i>d</i> = <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span> ⇒ <i>d</i> = <span class="frac"><span class="num"><i>λ</i></span><span class="den">4<i>n</i><sub>f</sub></span></span>　⇒ 反射相消（<b>增透</b>）</div>
+    </div>
+    <div class="step"><b class="n">3</b><b>增反</b>（<i>n</i><sub>f</sub> &gt; <i>n</i><sub>g</sub>，例如 ZnS <i>n</i><sub>f</sub> = 2.35 镀在 <i>n</i><sub>g</sub> = 1.52 玻璃上）：上界面有半波损失、下界面无 ⇒ 附加 π；光程差 2<i>n</i><sub>f</sub><i>d</i> + <i>λ</i>/2 取 2<i>n</i><sub>f</sub><i>d</i> = <i>λ</i>/2 时两束反射光<b>同相</b>
+      <div class="eqb"><i>d</i> = <span class="frac"><span class="num"><i>λ</i></span><span class="den">4<i>n</i><sub>f</sub></span></span>　⇒ 反射最强（<b>增反</b>）</div>
+      <span style="color:#6b6259">同一个 <i>d</i> = <i>λ</i>/(4<i>n</i><sub>f</sub>)，<b>膜折射率与基底的大小关系</b>决定它是增透还是增反 —— 这就是"为什么"。这也正是 2025-二-3 的答案内核。</span>
+    </div>
+    <div class="step"><b class="n">4</b><b>单层膜极值反射率</b>（正入射，<i>d</i> = <i>λ</i>/4<i>n</i><sub>f</sub>）
+      <div class="eqb"><i>R</i><sub>max</sub> = [<span class="frac"><span class="num"><i>n</i><sub>f</sub>² − <i>n</i><sub>0</sub><i>n</i><sub>g</sub></span><span class="den"><i>n</i><sub>f</sub>² + <i>n</i><sub>0</sub><i>n</i><sub>g</sub></span></span>]²</div>
+    </div>
+    <div class="step"><b class="n">5</b><b>代 ZnS / 玻璃</b>：<i>n</i><sub>f</sub>² = 5.52，<i>n</i><sub>0</sub><i>n</i><sub>g</sub> = 1.52
+      <div class="eqb"><i>R</i><sub>max</sub> = [<span class="frac"><span class="num">5.52 − 1.52</span><span class="den">5.52 + 1.52</span></span>]² = (0.568)² = <b>0.32</b>　（裸玻璃只有 4%）</div>
+    </div>
+    <div class="step"><b class="n">6</b><b>λ/4 膜堆</b>：把高、低折射率膜交替叠，每层光学厚度都是 <i>λ</i>/4。各界面反射光的往返相位都差 π，<b>全部同相叠加</b>，振幅按 (n<sub>H</sub>/n<sub>L</sub>) 的幂增长。共 <i>p</i> 对（2<i>p</i> 层）
+      <div class="eqb"><i>R</i> = [<span class="frac"><span class="num">(<i>n</i><sub>H</sub>/<i>n</i><sub>L</sub>)<sup>2<i>p</i></sup><i>n</i><sub>g</sub> − <i>n</i><sub>0</sub></span><span class="den">(<i>n</i><sub>H</sub>/<i>n</i><sub>L</sub>)<sup>2<i>p</i></sup><i>n</i><sub>g</sub> + <i>n</i><sub>0</sub></span></span>]²</div>
+    </div>
+    <div class="step"><b class="n">7</b><b>算一组</b>：ZnS（2.35）/ MgF<sub>2</sub>（1.38）、玻璃 1.52、<i>p</i> = 3 ⇒ (2.35/1.38)<sup>6</sup> = 1.703<sup>6</sup> ≈ 24.4 ⇒
+      <div class="eqb"><i>R</i> = [<span class="frac"><span class="num">24.4 × 1.52 − 1</span><span class="den">24.4 × 1.52 + 1</span></span>]² = (0.948)² ≈ <b>0.90</b>；再加到 <i>p</i> = 5~6 对就到 99%</div>
+    </div>
+    <div class="step"><b class="n">8</b><b>反过来（增透的极限）</b>：单层增透要 <i>n</i><sub>f</sub> = √(<i>n</i><sub>0</sub><i>n</i><sub>g</sub>) 才能 <i>R</i> = 0，玻璃对应 1.23 —— 没有这么低折射率的固体材料，所以实用上只能用 MgF<sub>2</sub>（1.38）做到 ~1.3% 残余反射，再想更低就得镀多层。</div>
+    <div class="res">一句话采分：<b><i>d</i> = <i>λ</i>/(4<i>n</i><sub>f</sub>) 时，<i>n</i><sub>f</sub> &lt; <i>n</i><sub>g</sub> ⇒ 增透；<i>n</i><sub>f</sub> &gt; <i>n</i><sub>g</sub> ⇒ 增反；<i>R</i><sub>max</sub> = [(<i>n</i><sub>f</sub>² − <i>n</i><sub>0</sub><i>n</i><sub>g</sub>)/(<i>n</i><sub>f</sub>² + <i>n</i><sub>0</sub><i>n</i><sub>g</sub>)]²；多层靠 (n<sub>H</sub>/n<sub>L</sub>)<sup>2p</sup> 幂次放大。</b></div>
+    <div class="knote"><b>为什么押它</b>：考纲"光学薄膜"条中，18 年只考过<b>增透</b>（2021-二-3、2013-1(1)、2017-1(3)）和"单层膜最大 / 最小反射率"（2025-二-3），<b>增反膜与多层膜堆 0 命中</b>。而 2025-二-3 已经把"<i>n</i><sub>f</sub> 大于基底的膜能增反"这件事考成计算，2026-二-2 又考薄膜 <i>P</i><sub>0</sub> 亮暗 —— 命题人连着两年在薄膜上打转，"为什么同一膜厚两种命运"上升成简答是最省力的接续。<br><b>易错</b>：① 把"半波损失"只记成"反射总有半波损失"（只有光疏→光密才有）；② 增透 / 增反都写 <i>d</i> = <i>λ</i>/(4<i>n</i><sub>f</sub>)，却不说明判据是 <i>n</i><sub>f</sub> 与 <i>n</i><sub>g</sub> 的大小；③ <i>R</i><sub>max</sub> 里写成 <i>n</i><sub>f</sub> 而不是 <i>n</i><sub>f</sub>²；④ 说"多层膜靠反射率相加"（错，是振幅同相叠加）。</div>
+    <span class="src">【考纲 + 教材光学薄膜一节 + 2025-二-3 / 2026-二-2 延伸】</span>
+  </div>
+</div>
+
+<h2 id="b">B 级 · 补位（考纲没写死，但是"双缝 / 等倾"两家的空白变体）<span class="cnt">2 题</span></h2>
+<div class="kcard">
+<div class="kh">B 级判据</div>
+<ul>
+  <li>考纲的大条目（双缝、等倾）每年都考，但其中的<b>某个变体</b> 18 年 0 命中；</li>
+  <li>一旦出就是"新题"，但仍在考纲的两条计算重点之内。</li>
+</ul>
+</div>
+
+<div class="q" id="q007">
+  <div class="hd"><span class="tag">预测-B1</span><span class="ttl">双缝干涉被单缝衍射包络调制：<i>d</i>/<i>a</i> 缺级</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-B1" data-ai-title="双缝×单缝包络与缺级" title="AI 讲这题">AI</button></div>
+  <div class="stem">双缝干涉装置：每条缝宽 <i>a</i> = 0.10 mm，两缝中心距 <i>d</i> = 0.40 mm，用 <i>λ</i> = 632.8 nm 的平行光垂直照射，接收屏距缝 <i>L</i> = 1.00 m。求：<br>（1）干涉条纹间距；<br>（2）单缝衍射中央包络的宽度；<br>（3）中央包络内实际能看到几条干涉亮纹；<br>（4）哪几级干涉条纹缺失；<br>（5）挡住其中一条缝，屏上变成什么样？</div>
+  <div class="ans">
+    <p><b>（1）</b></p>
+    <div class="step"><b class="n">1</b>干涉因子给出等间距细条纹
+      <div class="eqb">Δ<i>x</i> = <span class="frac"><span class="num"><i>λL</i></span><span class="den"><i>d</i></span></span> = <span class="frac"><span class="num">632.8×10<sup>−9</sup> × 1.00</span><span class="den">0.40×10<sup>−3</sup></span></span> = <b>1.58 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（2）</b></p>
+    <div class="step"><b class="n">2</b>衍射因子（单缝）给出包络，中央亮纹全宽 = 两个第一极小之间
+      <div class="eqb">Δ<i>x</i><sub>0</sub> = <span class="frac"><span class="num">2<i>λL</i></span><span class="den"><i>a</i></span></span> = <span class="frac"><span class="num">2 × 632.8×10<sup>−9</sup> × 1.00</span><span class="den">0.10×10<sup>−3</sup></span></span> = <b>12.66 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（3）</b></p>
+    <div class="step"><b class="n">3</b>包络半宽 / 条纹间距 = 6.33/1.58 ≈ 4.0 ⇒ 几何上 <i>k</i> = 0, ±1, ±2, ±3, ±4 共 <b>9</b> 个位置</div>
+    <p style="margin-top:14px"><b>（4）</b></p>
+    <div class="step"><b class="n">4</b>缺级条件：干涉极大与衍射极小同时满足
+      <div class="eqb"><i>d</i> sinθ = <i>kλ</i> 且 <i>a</i> sinθ = <i>mλ</i> ⇒ <i>k</i> = <span class="frac"><span class="num"><i>d</i></span><span class="den"><i>a</i></span></span><i>m</i> = 4<i>m</i></div>
+    </div>
+    <div class="step"><b class="n">5</b>⇒ <i>k</i> = ±4, ±8, ±12… 缺失。所以中央包络内那 9 个位置里，<b>±4 级正好落在第一极小上</b> ⇒ 实际只看到 <b>7 条</b></div>
+    <p style="margin-top:14px"><b>（5）</b></p>
+    <div class="step"><b class="n">6</b>挡一条缝 ⇒ 干涉因子消失，剩单缝衍射：屏上是一条 12.66 mm 宽的中央亮纹加两侧次级亮纹，<b>细密等间距的干涉条纹全部消失</b></div>
+    <div class="res">（1）<b>1.58 mm</b>；　（2）<b>12.66 mm</b>；　（3）几何 9 个位置、实际 <b>7 条</b>；　（4）<b><i>k</i> = ±4, ±8…</b>；　（5）只剩单缝衍射，中央亮纹 12.66 mm。</div>
+    <div class="knote"><b>为什么押它</b>：双缝是干涉章第一大户（10 次），但 18 年里所有双缝题都只算"条纹间距 / 移条纹 / 可见度"，<b>从没把缝宽 <i>a</i> 放进来</b>（缺级只在光栅章考）。教材第 3 章双缝一节讲的就是"干涉因子 × 衍射因子"，把 <i>a</i> 给出来就是一道现成的新题；而且它一道题就把"干涉＋衍射"两章接起来，正适合当"换手年的第一道"。<br><b>易错</b>：① 中央包络全宽是 2<i>λL</i>/<i>a</i>，别只写 <i>λL</i>/<i>a</i>；② 缺级是 <i>k</i> = (<i>d</i>/<i>a</i>)<i>m</i>，不是 (<i>a</i>/<i>d</i>)<i>m</i>；③ 挡一条缝不是"条纹变暗一半"，是<b>变成单缝衍射</b>；④ 数"能看到几条"时要把缺级扣掉。</div>
+    <span class="src">【考纲 + 教材双缝一节（干涉因子 × 衍射因子） + 自算】</span>
+  </div>
+</div>
+
+<div class="q" id="q008">
+  <div class="hd"><span class="tag">预测-B2</span><span class="ttl">等倾圆环定量：中心级次与第 <i>p</i> 环半径</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="预测-B2" data-ai-title="等倾圆环定量：中心级次与环半径" title="AI 讲这题">AI</button></div>
+  <div class="stem">平行平板玻璃 <i>n</i> = 1.50、厚 <i>h</i> = 2.00 mm，用 <i>λ</i> = 632.8 nm 的扩展光源照明，在反射光方向用 <i>f</i>′ = 200 mm 的透镜把干涉图样成像到屏上，看到等倾圆环。求：<br>（1）中心处的干涉级次，中心是亮还是暗；<br>（2）从中心往外第 1 个亮环的角半径与屏上半径；<br>（3）第 10 个亮环的屏上半径；<br>（4）把板厚减到 1.00 mm，圆环变疏还是变密？为什么？</div>
+  <div class="ans">
+    <p><b>（1）</b></p>
+    <div class="step"><b class="n">1</b>反射光：空气→玻璃（光疏→光密）的<b>上界面有</b>半波损失，玻璃→空气的<b>下界面没有</b> ⇒ 只算进一次 λ/2
+      <div class="eqb">Δ = 2<i>nh</i> cos<i>i</i>′ + <span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span></div>
+    </div>
+    <div class="step"><b class="n">2</b>中心 <i>i</i>′ = 0
+      <div class="eqb">2<i>nh</i> = 2 × 1.50 × 2.00×10<sup>−3</sup> = 6.000×10<sup>−3</sup> m，　<i>M</i> ≡ <span class="frac"><span class="num">2<i>nh</i></span><span class="den"><i>λ</i></span></span> = <span class="frac"><span class="num">6.000×10<sup>−3</sup></span><span class="den">632.8×10<sup>−9</sup></span></span> = 9481.7</div>
+    </div>
+    <div class="step"><b class="n">3</b>亮环条件 2<i>nh</i> cos<i>i</i>′ = (<i>m</i> − 1/2)<i>λ</i> ⇒ 中心的等效亮环级次
+      <div class="eqb"><i>m</i><sub>0</sub> = <i>M</i> + 0.5 = <b>9482.2</b></div>
+    </div>
+    <div class="step"><b class="n">4</b>中心偏离整级只有 0.2 级 ⇒ <b>中心接近亮斑</b>（不是最亮；把 <i>h</i> 再调到 1.99996 mm 就正好是亮斑）</div>
+    <p style="margin-top:14px"><b>（2）</b></p>
+    <div class="step"><b class="n">5</b>小角近似 cos<i>i</i>′ ≈ 1 − <i>i</i>′²/2，第 <i>p</i> 个亮环 <i>m</i> = <i>m</i><sub>0</sub> − <i>p</i> ⇒ cos<i>i</i>′<sub><i>p</i></sub> = 1 − <i>p</i>/<i>M</i>
+      <div class="eqb"><i>i</i>′<sub><i>p</i></sub> ≈ √(<span class="frac"><span class="num">2<i>p</i></span><span class="den"><i>M</i></span></span>)　⇒　<i>i</i>′<sub>1</sub> = √(<span class="frac"><span class="num">2</span><span class="den">9481.7</span></span>) = 1.45×10<sup>−2</sup> rad</div>
+    </div>
+    <div class="step"><b class="n">6</b>屏上半径（<i>f</i>′ 大、角小，tan ≈ 角）
+      <div class="eqb"><i>r</i><sub>1</sub> = <i>f</i>′<i>i</i>′<sub>1</sub> = 200 × 1.45×10<sup>−2</sup> = <b>2.90 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（3）</b></p>
+    <div class="step"><b class="n">7</b><i>i</i>′<sub><i>p</i></sub> ∝ √<i>p</i> ⇒ 第 10 环
+      <div class="eqb"><i>i</i>′<sub>10</sub> = √10 × 1.45×10<sup>−2</sup> = 4.59×10<sup>−2</sup> rad ⇒ <i>r</i><sub>10</sub> = 200 × 4.59×10<sup>−2</sup> = <b>9.19 mm</b></div>
+    </div>
+    <p style="margin-top:14px"><b>（4）</b></p>
+    <div class="step"><b class="n">8</b><i>h</i> 减半 ⇒ <i>M</i> 减半 ⇒ 同一 <i>p</i> 的环 <i>i</i>′<sub><i>p</i></sub> ∝ 1/√<i>M</i> 增大 √2 倍 ⇒ <b>圆环变疏（半径变大）</b>，能看到的环数变少。反过来：<b>板越厚条纹越密</b> —— 这就是 F-P 为什么用"薄间隔 ＋ 高反射率"，也是"厚玻璃板看不到等倾环"的原因</div>
+    <div class="res">（1）<b><i>m</i><sub>0</sub> ≈ 9482.2，中心接近亮斑</b>；　（2）<b><i>i</i>′<sub>1</sub> = 1.45×10<sup>−2</sup> rad，<i>r</i><sub>1</sub> = 2.90 mm</b>；　（3）<b><i>r</i><sub>10</sub> = 9.19 mm</b>；　（4）<b>变疏</b>（<i>i</i>′ ∝ 1/√<i>h</i>）。</div>
+    <div class="knote"><b>为什么押它</b>：考纲"平行平板的多光束干涉、等倾条纹"是干涉章的正门，但 18 年<b>计算题 0 命中</b>（2025-一-2 只问"透射 / 反射图样有何不同、工程上用哪个"），等倾全靠 2016-1(2)、2017-1(2)、2020-1(2) 三道定性简答撑着。教材第 2 章等倾部分有现成习题（中心级次、第 <i>p</i> 环半径、"板厚 → 条纹疏密"）。一旦命题人要出一道"看得出物理图像"的计算题，这题最顺手。<br><b>易错</b>：① 反射有半波损失，亮环是 2<i>nh</i> cos<i>i</i>′ = (<i>m</i> − 1/2)<i>λ</i>，不是 <i>mλ</i>；② 环半径 ∝ √<i>p</i>，不是 ∝ <i>p</i>；③ 别把 <i>i</i>′ 当成空气中的入射角（是板内折射角，空气中还要乘 <i>n</i>）；④ 中心级次可以上万，它不是"第几环"，而是"中心对应的干涉级次"。</div>
+    <span class="src">【考纲 + 教材等倾干涉一节 + 2025-一-2 延伸 + 自算】</span>
+  </div>
+</div>
+
+<h2 id="k">速查卡 · 这 8 道题用到的公式<span class="cnt">考前 5 分钟看这一页</span></h2>
+<div class="kcard">
+<div class="kh">干涉部分"必须能默写"的 10 条</div>
+<table class="g">
+  <tr><th>场景</th><th>公式</th></tr>
+  <tr><td>双缝条纹间距</td><td>Δ<i>x</i> = <i>λD</i>/<i>d</i>；插厚 <i>t</i> 的片移 <i>N</i> 级：<i>t</i> = <i>Nλ</i>/(<i>n</i> − 1)</td></tr>
+  <tr><td>光源临界宽度（空间相干）</td><td><i>b</i><sub>c</sub> = <i>λR</i>/<i>d</i></td></tr>
+  <tr><td>相干长度 / 相干时间</td><td><i>L</i><sub>c</sub> = <i>λ</i>²/Δ<i>λ</i> = <i>c</i>τ<sub>c</sub>；最大级次 <i>m</i><sub>max</sub> = <i>λ</i>/Δ<i>λ</i></td></tr>
+  <tr><td>可见度</td><td><i>K</i> = 2√(<i>I</i><sub>1</sub><i>I</i><sub>2</sub>)/(<i>I</i><sub>1</sub> + <i>I</i><sub>2</sub>)</td></tr>
+  <tr><td>薄膜（反射）</td><td>Δ = 2<i>n</i><sub>f</sub><i>d</i> cos<i>i</i>′ + <i>λ</i>/2（半波损失看"光疏→光密"）</td></tr>
+  <tr><td>牛顿环</td><td>暗环 <i>r<sub>k</sub></i> = √(<i>kλR</i>)；明环 <i>r<sub>k</sub></i> = √((2<i>k</i> − 1)<i>λR</i>/2)</td></tr>
+  <tr><td>劈尖</td><td><i>l</i> = <i>λ</i>/(2<i>n</i>θ)，θ = <i>d</i>/<i>L</i>；斜入射用 cos<i>r</i></td></tr>
+  <tr><td>迈克尔逊</td><td>Δ<i>d</i> = <i>mλ</i>/2；插片 <i>m</i> = 2(<i>n</i> − 1)<i>d</i>/<i>λ</i>；双线 Δ<i>d</i> = <i>λ</i>²/(2Δ<i>λ</i>)</td></tr>
+  <tr><td>等倾圆环</td><td>2<i>nh</i> cos<i>i</i>′ = (<i>m</i> − 1/2)<i>λ</i>（亮）；<i>i</i>′<sub><i>p</i></sub> ≈ √(2<i>p</i>/<i>m</i><sub>0</sub>)</td></tr>
+  <tr><td>F-P</td><td>精细度 <i>N</i> = π√<i>R</i>/(1 − <i>R</i>)；FSR = <i>λ</i>²/(2<i>nh</i>)；分辨本领 = <i>mN</i></td></tr>
+</table>
+<ul>
+  <li><b>这一页怎么用</b>：① 先把 3 道 S 级做完（都带完整分步）；② A 级 3 道当简答背采分点（每道 3 句就够）；③ B 级 2 道当"防冷门"过一遍公式。做完回到 <a href="851-计算题-第2章-干涉.html">第二章真题页</a>把 10 道真题刷一遍 —— 那是已考过的，这一页是还没考过的。</li>
+  <li><b>和衍射预测的分工</b>：<a href="851-预测-2027-衍射.html">2027 衍射预测</a> 管第三章（巴俾涅 / 波带法 / 波带片 / 环孔），这一页管第二章（牛顿环 / 迈克尔逊 / 劈尖 / 等倾 / F-P / 膜堆 / 双缝包络）。两页合起来是"光学的两个 15 分"。</li>
+</ul>
+</div>
+
+</div>
+
+
+<div class="btnbar">
+  <button id="tg" class="alt">收起答案</button>
+  <button onclick="window.print()">打印 / 存 PDF</button>
+</div>
+<script>
+  var tg = document.getElementById('tg');
+  tg.addEventListener('click', function () {
+    document.body.classList.toggle('hide');
+    tg.textContent = document.body.classList.contains('hide') ? '展开答案' : '收起答案';
+  });
+</script>
+<style>
+  /* ===== 抽背模式 ===== */
+  #quizov{position:fixed;inset:0;z-index:99;background:rgba(20,18,16,.55);
+          display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;
+          backdrop-filter:blur(3px);}
+  #quizov.on{display:flex;}
+  #quizov .qbox{background:#fff;max-width:760px;width:100%;border-radius:12px;
+                padding:22px 24px 18px;box-shadow:0 18px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;}
+  #quizov .qmeta{display:flex;justify-content:space-between;font-size:12.5px;color:#6d6d6d;
+                 border-bottom:1px solid #e3dfd7;padding-bottom:8px;margin-bottom:14px;}
+  #quizov #qhd{font-size:12px;font-weight:700;color:#8c4a2f;margin-bottom:6px;}
+  #quizov #qstem{font-size:15.5px;line-height:1.9;}
+  #quizov #qans{margin-top:16px;border-top:1px dashed #e3dfd7;padding-top:14px;
+                font-size:14.7px;display:none;}
+  #quizov #qans.on{display:block;}
+  #quizov .qbtns{display:flex;gap:10px;margin-top:18px;}
+  #quizov .qbtns button{flex:1;border:1px solid #8c4a2f;background:#fff;color:#8c4a2f;
+                        border-radius:8px;padding:9px 0;font-size:14px;cursor:pointer;}
+  #quizov .qbtns button#qshow{background:#8c4a2f;color:#fff;}
+  #quizov .qbtns button:hover{filter:brightness(.95);}
+  /* 长图兜底（小牛 2026-11-18 反馈）：图不许把按钮顶出视野，按钮吸底 */
+  #quizov img,#quizov svg{max-height:42vh;width:auto;max-width:100%;height:auto;object-fit:contain}
+  #quizov .qbtns{position:sticky;bottom:-18px;z-index:2;background:#fff;padding:10px 0 2px;margin-top:14px;
+                 box-shadow:0 -10px 14px -12px rgba(0,0,0,.35);}
+  /* 返回顶端 */
+  #totop{position:fixed;right:16px;bottom:72px;z-index:21;display:none;width:40px;height:40px;
+         border:0;border-radius:50%;background:#8c4a2f;color:#fff;font-size:18px;line-height:40px;
+         text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;}
+  #totop.show{display:block;}
+  #totop:hover{opacity:1;}
+  @media print{ #totop{display:none;} }
+  /* 筛选条兜底样式 */
+  .bar{position:sticky;top:44px;z-index:8;background:rgba(251,250,247,.97);padding:7px 0;
+       font-size:13px;color:#6d6d6d;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+       backdrop-filter:blur(8px);border-bottom:1px solid #e3dfd7;}
+  .bar button{font-size:12.5px;border:1px solid #e3dfd7;background:#fff;color:#1b1b1b;
+              border-radius:14px;padding:3px 11px;cursor:pointer;}
+  .bar button.on{background:#8c4a2f;color:#fff;border-color:#8c4a2f;}
+  /* 旋向判定卡 */
+  .rotcard{margin:12px 0;padding:12px 14px;border-left:4px solid #8c4a2f;background:#fdf7f2;
+           border-radius:6px;font-size:13.5px;line-height:1.85;color:#3a3a3a;}
+  .rotcard b{color:#8c4a2f;}
+  /* 并排图 */
+  .figpair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .figpair figure{flex:1 1 200px;max-width:280px;margin:0;text-align:center;}
+  .figpair img{max-width:100%;height:auto;}
+  /* 可收起的原卷图 */
+  details.figbox{margin:10px 0 4px;border:1px solid #e3dfd7;border-radius:6px;background:#fff;}
+  details.figbox>summary{cursor:pointer;padding:6px 12px;font-size:12.5px;color:#8c4a2f;
+       list-style:none;user-select:none;}
+  details.figbox>summary::-webkit-details-marker{display:none;}
+  details.figbox>summary::before{content:'be  ';font-size:11px;}
+  details.figbox:not([open])>summary::before{content:'b8  ';}
+  details.figbox figure{margin:0;padding:8px 12px 12px;border-top:1px dashed #e3dfd7;text-align:center;}
+  /* 每题笔记 */
+  .notebtn{background:none;border:0;cursor:pointer;font-size:15px;line-height:1;color:#cfc8bb;padding:0 3px;}
+  .notebtn.has{color:#8c4a2f;}
+  .notebox{display:none;margin:10px 0 4px;border:1px solid #e3dfd7;border-radius:6px;background:#fffdf8;}
+  .notebox.open{display:block;}
+  .notebox textarea{width:100%;box-sizing:border-box;min-height:72px;border:0;outline:0;resize:vertical;
+       padding:10px 12px;font:14px/1.7 inherit;background:transparent;color:#1b1b1b;}
+  .notebox .hint{font-size:11.5px;color:#9a948a;padding:0 12px 8px;}
+  @media print{ .notebox{display:none !important;} details.figbox{break-inside:avoid;} }
+  /* 每题笔记 · 贴图 */
+  .notebox .nbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 12px 8px;}
+  .notebox .nb-btn{border:1px dashed #d0c2b1;background:#fffaf2;color:#8c4a2f;border-radius:6px;
+       padding:3px 9px;font:12.5px inherit;cursor:pointer;}
+  .notebox .nb-btn:disabled{opacity:.45;cursor:default;}
+  .notebox .nb-tip{font-size:11.5px;color:#9a948a;}
+  .notebox .nthumbs{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 10px;}
+  .notebox .nthumb{position:relative;width:64px;height:64px;border:1px solid #e3dfd7;border-radius:6px;
+       overflow:hidden;background:#fff;}
+  .notebox .nthumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;}
+  .notebox .nthumb b{position:absolute;top:0;right:0;width:17px;height:17px;line-height:16px;text-align:center;
+       background:rgba(140,74,47,.88);color:#fff;font-size:12px;border-bottom-left-radius:6px;cursor:pointer;}
+  .noteov{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:center;
+       justify-content:center;z-index:9999;cursor:zoom-out;}
+  .noteov img{max-width:94vw;max-height:92vh;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+  /* 手机不横向溢出 */
+  html{overflow-x:hidden;}
+  body{overflow-x:hidden;max-width:100%;}
+  .wrap{max-width:100% !important;box-sizing:border-box;}
+  nav{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .q,.ans,.stem,.res,.warn,.step,.rotcard,.bar{min-width:0;max-width:100%;}
+  .q *{overflow-wrap:break-word;word-break:break-word;}
+  @media (max-width:640px){
+    .wrap{padding-left:14px !important;padding-right:14px !important;}
+  }
+  /* 知识点旁的小图 */
+  figure.figside{float:right;width:230px;max-width:42%;margin:0 0 10px 14px;text-align:center;}
+  figure.figside img{max-width:100% !important;height:auto;}
+  figure.figside figcaption{font-size:11.5px;color:#6d6d6d;line-height:1.5;margin-top:4px;}
+  @media (max-width:640px){ figure.figside{float:none;width:100%;max-width:100%;margin:10px auto;} }
+  .knote{margin-top:6px;padding-top:6px;border-top:1px dashed #d9cfc4;font-size:12.5px;color:#6d5a4a;line-height:1.7;}
+  /* 章首大点卡 */
+  .kbig{margin:14px 0 18px;padding:14px 16px;border:1px solid #d8cbbb;border-left:6px solid #6d3a24;
+        border-radius:8px;background:#f4e9dd;font-size:14px;line-height:1.85;}
+  .kbig .kh{font-weight:800;color:#5d2f1c;font-size:15px;margin-bottom:8px;letter-spacing:.5px;}
+  .kbig ul{margin:6px 0 0 18px;padding:0;}
+  .kbig li{margin:4px 0;}
+  .kbig table{border-collapse:collapse;margin:8px 0 4px;font-size:13.5px;}
+  .kbig td,.kbig th{border:1px solid #d8cbbb;padding:4px 10px;text-align:left;}
+  .kbig th{background:#ecdccb;}
+  @media (max-width:640px){ .kbig{padding:11px 12px;} .kbig td,.kbig th{padding:3px 6px;} }
+  /* 考点必背卡 */
+  .kcard{margin:12px 0 16px;padding:12px 16px;border:1px solid #e3dfd7;border-left:4px solid #6d3a24;
+         border-radius:8px;background:#f7efe7;font-size:14px;line-height:1.85;}
+  .kcard .kh{font-weight:700;color:#6d3a24;margin-bottom:6px;font-size:14px;}
+  .kcard ul{margin:6px 0 0 18px;padding:0;}
+  .kcard li{margin:3px 0;}
+  .kcard .eqb{margin:8px 0 2px;line-height:2.4;}
+  @media (max-width:640px){ .kcard{padding:10px 12px;} }
+  /* 图片自适应（手机上不撑破版心） */
+  .q img, .ans img, .stem img, figure img, details.figbox img{max-width:100% !important;height:auto !important;}
+  figure{max-width:100%;margin:10px auto;text-align:center;overflow:hidden;}
+  .figpair figure{max-width:48%;}
+  @media (max-width:640px){ .figpair figure{max-width:100%;} }
+  /* 复制提问 */
+  .copybtn{background:none;border:0;cursor:pointer;font-size:14px;line-height:1;color:#cfc8bb;padding:0 3px;}
+  .copybtn:hover{color:#8c4a2f;}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;background:#2b2b2b;
+         color:#fff;font-size:13px;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;
+         transition:opacity .25s;max-width:86vw;}
+  #toast.on{opacity:.95;}
+  @media print{ #toast{display:none;} }
+  /* 收藏 */
+  .starbtn{background:none;border:0;cursor:pointer;font-size:16px;line-height:1;color:#cfc8bb;padding:0 3px;}
+  .starbtn.on{color:#e0a300;}
+  body.onlystar .q:not(.starred){display:none;}
+  /* 返回总目录（放进顶部 sticky 导航，不遮正文） */
+  nav #idxlink{display:inline-block;background:#8c4a2f;color:#fff;border:0;
+               border-radius:12px;padding:2px 12px;margin:0 12px 0 0;
+               font-size:13px;text-decoration:none;}
+  nav #idxlink:hover{filter:brightness(1.1);}
+  nav #backlink{display:inline-block;background:#fff;color:#6d5a4a;border:1px solid #d8cbbb;
+                border-radius:12px;padding:2px 11px;margin:0 10px 0 0;font-size:13px;text-decoration:none;}
+  nav #backlink:hover{background:#6d5a4a;color:#fff;}
+  /* 抽背移到导航，搜索/返回下移到底部按钮栏 */
+  nav #quizbtn{display:inline-block;background:#8c4a2f;color:#fff;border:1px solid #8c4a2f;
+        border-radius:12px;padding:2px 12px;margin:0 10px 0 0;font-size:13px;cursor:pointer;}
+  nav #quizbtn:hover{filter:brightness(1.08);}
+  .btnbar a.fbtn{display:inline-block;font-size:13px;border:1px solid #e3dfd7;background:#fff;color:#1b1b1b;
+        border-radius:16px;padding:5px 14px;text-decoration:none;line-height:1.2;}
+  .btnbar a.fbtn:hover{background:#8c4a2f;color:#fff;border-color:#8c4a2f;}
+  nav #searchlink{display:inline-block;background:#fff;color:#8c4a2f;border:1px solid #8c4a2f;
+                  border-radius:12px;padding:2px 12px;margin:0 12px 0 0;font-size:13px;text-decoration:none;}
+  nav #searchlink:hover{background:#8c4a2f;color:#fff;}
+  @media print{ #quizov{display:none !important;} #quizbtn{display:none;} nav #idxlink{display:none;} }
+  /* ===== 手机端 ===== */
+  /* 关键：grid/flex 子项的 min-width 默认是 auto，长公式会把整页撑宽 */
+  .fbox,.fcard,.q,.ans{min-width:0;}
+  .wrap{overflow-x:hidden;max-width:100%;}
+  .sub,.lead{overflow-wrap:anywhere;word-break:break-word;}
+  body{overflow-x:hidden;}
+  @media (max-width:640px){
+    .wrap{padding:0 14px 80px;}
+    header.top{padding:22px 0 12px;}
+    h1{font-size:20px;line-height:1.4;}
+    h2{font-size:17px;}
+    .fbox{grid-template-columns:1fr;}
+    .fml{min-height:auto;line-height:2.4;}
+    .hd{gap:6px;}
+    nav{overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;}
+    nav a{margin-right:14px;}
+    .eqb{font-size:1.05em;line-height:2.4;overflow-x:auto;}
+    .ans{font-size:14px;padding:11px 12px;}
+    .bar{font-size:12px;gap:8px;flex-wrap:wrap;}
+    table.g{font-size:12.5px;}
+    .btnbar{right:10px;bottom:10px;gap:6px;}
+    .btnbar button{padding:8px 12px;font-size:12.5px;}
+  }
+</style>
+
+<div id="quizov">
+  <div class="qbox">
+    <div class="qmeta"><span id="qidx">—</span><span id="qtimer">0:00</span></div>
+    <div id="qhd"></div>
+    <div id="qstem"></div>
+    <div id="qans"></div>
+    <div class="qbtns">
+      <button id="qshow">显示答案</button>
+      <button id="qnext">下一题</button>
+      <button id="qclose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* QUIZMODE —— 抽背模式：随机抽题、先默写后对答案 */
+(function () {
+  if (window.__quizInit) return;
+  window.__quizInit = 1;
+  var all = Array.prototype.slice.call(document.querySelectorAll('.q'));
+  if (!all.length) return;
+
+  var bar = document.querySelector('.btnbar');
+  var btn = document.createElement('button');
+  btn.id = 'quizbtn'; btn.className = 'alt'; btn.textContent = '抽背';
+  var navEl = document.querySelector('nav');
+  if (navEl) { navEl.insertBefore(btn, navEl.firstChild.nextSibling); } else if (bar) bar.insertBefore(btn, bar.firstChild);
+
+  var ov = document.getElementById('quizov');
+  var elHd = document.getElementById('qhd'), elStem = document.getElementById('qstem'),
+      elAns = document.getElementById('qans'), elIdx = document.getElementById('qidx'),
+      elT = document.getElementById('qtimer');
+  var pool = [], cur = null, t0 = 0, timer = null;
+
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* 复习记忆：记录每道题上次被抽到的时间；抽背时"最久没碰的先抽"（轻量间隔重复） */
+  var SEEN = (function () {
+    try { return JSON.parse(localStorage.getItem('g851-seen') || '{}'); } catch (e) { return {}; }
+  })();
+  function saveSeen() { try { localStorage.setItem('g851-seen', JSON.stringify(SEEN)); } catch (e) {} }
+  function keyOf(q) {
+    var t = q.querySelector('.tag');
+    return (document.title || '') + '|' + (t ? t.textContent.trim() : '');
+  }
+
+  /* 错题集合：扫所有整卷判分记录，凡是判过「半分/0 分」的题包裹 id 都收进来。
+     包裹 id 规则与 生成模拟卷.py 一致：'m' + tag 去掉非字母数字下划线（中文保留）。 */
+  var WRONG = (function () {
+    var set = {}, pfx = 'g851-mock2-';
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(pfx) !== 0) continue;
+        var ob = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!ob || typeof ob !== 'object') continue;
+        for (var id in ob) {
+          var rec = ob[id];
+          if (!rec || typeof rec !== 'object') continue;
+          for (var p in rec) {
+            if (parseFloat(rec[p]) < 1) { set[id] = 1; break; }
+          }
+        }
+      }
+    } catch (e) {}
+    return set;
+  })();
+  function widOf(q) {
+    var t = q.querySelector('.tag');
+    if (!t) return '';
+    return 'm' + t.textContent.trim().replace(/[^0-9A-Za-z_一-鿿]/g, '');
+  }
+  function isWrong(q) { return !!WRONG[widOf(q)]; }
+
+  function build() {
+    /* 三档优先级：0 = 整卷里判过错；1 = 还没勾已掌握；2 = 已掌握。
+       档内按「上次抽到时间」从旧到新。 */
+    var base = all.map(function (q) {
+      var tier = isWrong(q) ? 0 : (q.classList.contains('done') ? 2 : 1);
+      return { q: q, tier: tier, seen: SEEN[keyOf(q)] || 0 };
+    });
+    base.sort(function (a, b) { return a.tier - b.tier || a.seen - b.seen; });
+    // 同一档同时刻的组内打乱，避免每次从第一章第一题开始
+    var i = 0;
+    while (i < base.length) {
+      var j = i;
+      while (j + 1 < base.length && base[j + 1].tier === base[i].tier
+             && base[j + 1].seen === base[i].seen) j++;
+      if (j > i) {
+        var chunk = shuffle(base.slice(i, j + 1));
+        for (var k = 0; k < chunk.length; k++) base[i + k] = chunk[k];
+      }
+      i = j + 1;
+    }
+    pool = base.map(function (x) { return x.q; });
+  }
+
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function tick() {
+    var s = Math.floor((Date.now() - t0) / 1000);
+    elT.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+
+  function show(q) {
+    cur = q;
+    var tag = q.querySelector('.tag'), ttl = q.querySelector('.ttl'), stem = q.querySelector('.stem'),
+        ans = q.querySelector('.ans');
+    elIdx.textContent = (tag ? tag.textContent.trim() : '') + (ttl ? '　' + ttl.textContent.trim() : '');
+    elStem.innerHTML = (stem ? stem.innerHTML : '') + (function(){
+      var f = q.querySelector('details.figbox');   /* 题干里的插图也要带出来，否则只看到"如图所示" */
+      return f ? f.outerHTML : '';
+    })();
+    elAns.innerHTML = ans ? ans.innerHTML : '<p>（本题无答案区）</p>';
+    elAns.classList.remove('on');
+    document.getElementById('qshow').textContent = '显示答案';
+    t0 = Date.now(); stopTimer(); tick(); timer = setInterval(tick, 1000);
+  }
+
+  function next() {
+    if (!pool.length) build();
+    var q = pool.shift();   // shift：取"最久没碰"的（build 已按优先级+时间排好）
+    SEEN[keyOf(q)] = Date.now(); saveSeen();
+    show(q);
+    if (isWrong(q)) elIdx.textContent = '错题 · ' + elIdx.textContent;
+  }
+
+  function open() { build(); next(); ov.classList.add('on'); }
+  function close() { stopTimer(); ov.classList.remove('on'); }
+
+  btn.addEventListener('click', open);
+  document.getElementById('qclose').addEventListener('click', close);
+  document.getElementById('qnext').addEventListener('click', next);
+  document.getElementById('qshow').addEventListener('click', function () {
+    var on = elAns.classList.toggle('on');
+    this.textContent = on ? '收起答案' : '显示答案';
+  });
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!ov.classList.contains('on')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === ' ') { e.preventDefault(); document.getElementById('qshow').click(); }
+    if (e.key === 'ArrowRight') next();
+  });
+
+  /* URL 带 ?quiz=1 直接进抽背（首页看板的「抽背这章」按钮用） */
+  if (/[?&]quiz=1/.test(location.search)) { open(); }
+})();
+</script>
+<script>
+/* 返回顶端 */
+(function(){
+  if (document.getElementById('totop')) return;
+  var b = document.createElement('button');
+  b.id = 'totop'; b.title = '返回顶端'; b.textContent = '\u2191';
+  document.body.appendChild(b);
+  function upd(){ if (window.scrollY > 400) b.classList.add('show'); else b.classList.remove('show'); }
+  window.addEventListener('scroll', upd, {passive:true}); upd();
+  b.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+<script>
+/* 收藏（重点/薄弱题） */
+(function(){
+  if (window.__starInit) return; window.__starInit = 1;
+  var KEY = 'g851-star', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  var qs = [].slice.call(document.querySelectorAll('.q'));
+  qs.forEach(function(q){
+    var tag = q.querySelector('.tag');
+    if (!tag) return;
+    var id = tag.textContent.trim();
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'starbtn'; b.title = '收藏为重点';
+    b.textContent = saved[id] ? '\u2605' : '\u2606';
+    if (saved[id]) { b.classList.add('on'); q.classList.add('starred'); }
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = !b.classList.contains('on');
+      b.classList.toggle('on', on);
+      b.textContent = on ? '\u2605' : '\u2606';
+      q.classList.toggle('starred', on);
+      if (on) saved[id] = 1; else delete saved[id];
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+    var hd = q.querySelector('.hd');
+    if (hd) hd.appendChild(b);
+  });
+  var bar = document.querySelector('.bar');
+  if (bar) {
+    var f = document.createElement('button');
+    f.type = 'button'; f.textContent = '\u2605 只看收藏';
+    f.addEventListener('click', function(){
+      var on = !document.body.classList.contains('onlystar');
+      document.body.classList.toggle('onlystar', on);
+      f.classList.toggle('on', on);
+    });
+    bar.appendChild(f);
+  }
+})();
+</script>
+<script>
+/* 每题笔记：文字 + 贴图（图片压缩后只存本机浏览器） */
+(function(){
+  if (window.__noteInit) return; window.__noteInit = 1;
+  var KEY = 'g851-notes', IKEY = 'g851-noteimgs';
+  var notes = {}, imgs = {};
+  try { notes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { notes = {}; }
+  try { imgs = JSON.parse(localStorage.getItem(IKEY) || '{}'); } catch (e) { imgs = {}; }
+  var MAXN = 3, MAXSIDE = 760, Q = 0.72, BUDGET = 3.6e6;
+  function saveText(){ try { localStorage.setItem(KEY, JSON.stringify(notes)); } catch (e) {} }
+  function saveImgs(){
+    try { localStorage.setItem(IKEY, JSON.stringify(imgs)); return true; }
+    catch (e) {
+      alert('本机存储满了（图片占空间）。\n先删掉几张旧笔记图，或用顶部「导出记录」备份后清理。');
+      return false;
+    }
+  }
+  function usedBytes(){ var s = 0; for (var k in imgs) { (imgs[k] || []).forEach(function(u){ s += u.length; }); } return s; }
+  function shrink(file, cb){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var w = im.width, h = im.height, m = Math.max(w, h), k = m > MAXSIDE ? MAXSIDE / m : 1;
+        w = Math.round(w * k); h = Math.round(h * k);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        var out = c.toDataURL('image/jpeg', Q);
+        if (out.length > 260000) {                       // 还是太大，再压一档
+          c.width = Math.round(w * 0.75); c.height = Math.round(h * 0.75);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          out = c.toDataURL('image/jpeg', 0.6);
+        }
+        cb(out);
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  function overlay(src){
+    var ov = document.createElement('div');
+    ov.className = 'noteov';
+    ov.innerHTML = '<img alt="笔记图片">';
+    ov.querySelector('img').src = src;
+    ov.addEventListener('click', function(){ ov.remove(); });
+    document.body.appendChild(ov);
+  }
+  var qs = [].slice.call(document.querySelectorAll('.q'));
+  qs.forEach(function(q){
+    var tag = q.querySelector('.tag');
+    if (!tag) return;
+    var id = tag.textContent.trim();
+    var hd = q.querySelector('.hd');
+    if (!hd) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'notebtn'; b.title = '写笔记 / 贴图';
+    b.textContent = String.fromCharCode(9998);           /* ✎ */
+    function markHas(){
+      var has = !!(notes[id] && notes[id].trim()) || (imgs[id] && imgs[id].length);
+      b.classList.toggle('has', !!has);
+    }
+    markHas();
+    var box = document.createElement('div');
+    box.className = 'notebox';
+    box.innerHTML = '<textarea placeholder="记下这道题的坑、易错点、和哪道题像…（自动保存；可直接 Ctrl+V 贴图）"></textarea>'
+                  + '<div class="nbar">'
+                  +   '<button type="button" class="nb-btn nb-pick">+ 贴图 / 选图</button>'
+                  +   '<span class="nb-tip">最多 3 张，自动压缩；只存本机浏览器</span>'
+                  + '</div>'
+                  + '<div class="nthumbs"></div>';
+    var ta = box.querySelector('textarea');
+    var thumbs = box.querySelector('.nthumbs');
+    var pick = box.querySelector('.nb-pick');
+    var fileIn = document.createElement('input');
+    fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.multiple = true; fileIn.style.display = 'none';
+    box.appendChild(fileIn);
+
+    ta.value = notes[id] || '';
+    ta.addEventListener('input', function(){
+      var v = ta.value.trim();
+      if (v) notes[id] = ta.value; else delete notes[id];
+      saveText(); markHas();
+    });
+
+    function render(){
+      thumbs.innerHTML = '';
+      var arr = imgs[id] || [];
+      arr.forEach(function(src, i){
+        var d = document.createElement('span');
+        d.className = 'nthumb';
+        var im = document.createElement('img');
+        im.src = src; im.alt = '笔记图 ' + (i + 1);
+        im.addEventListener('click', function(){ overlay(src); });
+        var x = document.createElement('b');
+        x.textContent = '\u00d7';
+        x.title = '删掉这张';
+        x.addEventListener('click', function(ev){
+          ev.stopPropagation();
+          imgs[id].splice(i, 1);
+          if (!imgs[id].length) delete imgs[id];
+          saveImgs(); render(); markHas();
+        });
+        d.appendChild(im); d.appendChild(x); thumbs.appendChild(d);
+      });
+      var n = (imgs[id] || []).length;
+      pick.textContent = n ? ('+ 贴图 / 选图（' + n + '/' + MAXN + '）') : '+ 贴图 / 选图';
+      pick.disabled = n >= MAXN;
+    }
+
+    function addFiles(files){
+      var arr = [].slice.call(files || []).filter(function(f){ return f && /^image\//.test(f.type); });
+      if (!arr.length) return;
+      var room = MAXN - ((imgs[id] || []).length);
+      if (room <= 0) { alert('这题已有 ' + MAXN + ' 张图，先删一张再加。'); return; }
+      arr = arr.slice(0, room);
+      var pending = arr.length;
+      arr.forEach(function(f){
+        shrink(f, function(dataURL){
+          if (usedBytes() + dataURL.length > BUDGET) {
+            alert('图片总量快到浏览器上限了（约 3.6MB）。\n先删几张旧图，或先「导出记录」备份。');
+          } else if ((imgs[id] || []).length < MAXN) {
+            (imgs[id] = imgs[id] || []).push(dataURL);
+            saveImgs(); render(); markHas();
+          }
+          if (--pending === 0) render();
+        });
+      });
+    }
+
+    ta.addEventListener('paste', function(ev){
+      var cd = ev.clipboardData || window.clipboardData;
+      if (!cd) return;
+      var files = [];
+      if (cd.items) {
+        for (var i = 0; i < cd.items.length; i++) {
+          var it = cd.items[i];
+          if (it.kind === 'file' && /^image\//.test(it.type)) { var f = it.getAsFile(); if (f) files.push(f); }
+        }
+      }
+      if (files.length) { ev.preventDefault(); addFiles(files); }
+    });
+    box.addEventListener('dragover', function(ev){ ev.preventDefault(); });
+    box.addEventListener('drop', function(ev){
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        ev.preventDefault(); addFiles(ev.dataTransfer.files);
+      }
+    });
+    pick.addEventListener('click', function(ev){ ev.preventDefault(); fileIn.click(); });
+    fileIn.addEventListener('change', function(){ addFiles(fileIn.files); fileIn.value = ''; });
+
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var on = box.classList.toggle('open');
+      if (on) { render(); ta.focus(); }
+    });
+    hd.appendChild(b);
+    var anchor = q.querySelector('.ans') || q.querySelector('.stem');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    else q.appendChild(box);
+  });
+})();
+</script>
+<script>
+/* 导出 / 导入本机记录（笔记、收藏、已掌握、抽背历史） */
+(function(){
+  if (window.__expInit) return; window.__expInit = 1;
+  var bar = document.querySelector('.bar');
+  if (!bar) return;
+  function collect(){
+    var o = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('g851-') === 0) o[k] = localStorage.getItem(k);
+    }
+    return { app: '851', version: 1, time: new Date().toISOString(), data: o };
+  }
+  var b1 = document.createElement('button');
+  b1.type = 'button'; b1.textContent = '导出记录';
+  b1.addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(collect(), null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '851记录-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
+  var b2 = document.createElement('button');
+  b2.type = 'button'; b2.textContent = '导入记录';
+  b2.addEventListener('click', function(){ inp.click(); });
+  inp.addEventListener('change', function(){
+    var f = inp.files && inp.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      try {
+        var o = JSON.parse(r.result);
+        var d = o.data || o, n = 0;
+        for (var k in d) { if (k.indexOf('g851-') === 0) { localStorage.setItem(k, d[k]); n++; } }
+        alert('已导入 ' + n + ' 项，页面将刷新');
+        location.reload();
+      } catch (e) { alert('文件格式不对：' + e.message); }
+    };
+    r.readAsText(f);
+  });
+  bar.appendChild(b1); bar.appendChild(b2);
+  document.body.appendChild(inp);
+})();
+</script>
+<script>
+/* 复制题目去提问 */
+(function(){
+  if (window.__copyInit) return; window.__copyInit = 1;
+  var toast = document.createElement('div'); toast.id = 'toast';
+  document.body.appendChild(toast);
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(window.__tt); window.__tt = setTimeout(function(){ toast.classList.remove('on'); }, 1900);
+  }
+  function txt(el){ return el ? el.innerText.replace(/\s+\n/g,'\n').trim() : ''; }
+  [].slice.call(document.querySelectorAll('.q')).forEach(function(q){
+    var hd = q.querySelector('.hd'); if (!hd) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copybtn'; b.title = '复制题目+答案（去问 AI）'; b.textContent = '\u2398';
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var tag = txt(q.querySelector('.tag')), ttl = txt(q.querySelector('.ttl'));
+      var stem = txt(q.querySelector('.stem')), ans = txt(q.querySelector('.ans'));
+      var body = '【851 物理光学与应用光学】' + (tag ? tag + ' ' : '') + ttl + '\n\n'
+               + '题目：\n' + stem + '\n\n'
+               + '我手里已有的答案（可能有错，请一并判断）：\n' + ans.slice(0, 1600) + '\n\n'
+               + '请：1) 指出上面答案里可能的错误；2) 用更直白的方式重讲一遍关键步骤；3) 说明这道题最容易错在哪。';
+      var done = function(){ say('已复制，去 AI 里粘贴即可'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(body).then(done).catch(function(){ fallback(body); });
+      } else { fallback(body); }
+      function fallback(s){
+        var ta = document.createElement('textarea');
+        ta.value = s; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { say('复制失败，请手动选择'); }
+        ta.remove();
+      }
+    });
+    hd.appendChild(b);
+  });
+})();
+</script>
+<script>
+/* 返回上一页：直接打开（无历史）时隐藏 */
+(function(){
+  var a = document.getElementById('backlink');
+  if (!a) return;
+  if (history.length <= 1) { a.style.display = 'none'; }
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.href = 'index.html';
+  });
+})();
+</script>
+<script>
+/* 搜索 / 返回上一页 移到底部浮动按钮栏；抽背移到顶部导航 */
+(function(){
+  if (window.__lankInit) return; window.__lankInit = 1;
+  ['backlink','searchlink'].forEach(function(id){
+    var el = document.getElementById(id); if (el && el.parentNode) el.parentNode.removeChild(el);
+  });
+  var bar = document.querySelector('.btnbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'btnbar'; document.body.appendChild(bar); }
+  var sea = document.createElement('a');
+  sea.className = 'fbtn'; sea.href = '搜索.html'; sea.textContent = '搜索';
+  var back = document.createElement('a');
+  back.id = 'flback'; back.className = 'fbtn'; back.href = '#'; back.textContent = '← 上一页';
+  if (history.length <= 1) back.style.display = 'none';
+  back.addEventListener('click', function(e){
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.href = 'index.html';
+  });
+  bar.insertBefore(sea, bar.firstChild);
+  bar.insertBefore(back, bar.firstChild);
+})();
+</script>
+<!--MASTERED--><style>
+.mk{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11.5px;
+    color:var(--mut,#888);cursor:pointer;user-select:none;}
+.mk input{width:14px;height:14px;cursor:pointer;accent-color:#8c4a2f;}
+.q .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;}
+.q.done{opacity:.45;}
+.q.done .ttl{text-decoration:line-through;text-decoration-thickness:1px;}
+body.onlytodo .q.done{display:none;}
+@media print{.mk{display:none;}.q.done{opacity:1;}}
+</style>
+<!--MASTERED--><script>
+/* 已掌握勾选 + 未掌握过滤（由 tools/加已掌握.py 注入，勿手改） */
+(function () {
+  var tg = document.getElementById('tg');
+  if (tg && !tg.__bound) {
+    tg.__bound = 1;
+    tg.addEventListener('click', function () {
+      document.body.classList.toggle('hide');
+      tg.textContent = document.body.classList.contains('hide') ? '展开答案' : '收起答案';
+    });
+  }
+  var KEY = 'g851-yc27-interf-mastered';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  var qs = Array.prototype.slice.call(document.querySelectorAll('.q'));
+  var stat = document.getElementById('stat');
+  function refresh() {
+    if (stat) stat.textContent = '已掌握 ' + document.querySelectorAll('.q.done').length + ' / ' + qs.length;
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+  qs.forEach(function (q) {
+    var tag = q.querySelector('.tag'), hd = q.querySelector('.hd');
+    if (!tag || !hd || hd.querySelector('.mk')) return;
+    var id = tag.textContent.trim();
+    var lab = document.createElement('label');
+    lab.className = 'mk';
+    lab.innerHTML = '<input type="checkbox"> 已掌握';
+    var box = lab.querySelector('input');
+    box.checked = !!saved[id];
+    if (box.checked) q.classList.add('done');
+    box.addEventListener('change', function () {
+      if (box.checked) { saved[id] = 1; q.classList.add('done'); }
+      else { delete saved[id]; q.classList.remove('done'); }
+      refresh();
+    });
+    hd.appendChild(lab);
+  });
+  refresh();
+  var bAll = document.getElementById('f-all'), bTodo = document.getElementById('f-todo');
+  function bind(el, only) {
+    if (!el || el.__bound) return;
+    el.__bound = 1;
+    el.addEventListener('click', function () {
+      document.body.classList.toggle('onlytodo', only);
+      bAll.classList.toggle('on', !only);
+      bTodo.classList.toggle('on', only);
+    });
+  }
+  bind(bAll, false);
+  bind(bTodo, true);
+})();
+</script>
+<script>/* SWREG */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+<style>
+#totop{position:fixed;right:16px;bottom:74px;z-index:40;display:none;width:40px;height:40px;
+  border:0;border-radius:50%;background:#8c4a2f;color:#fff;font-size:18px;line-height:40px;
+  text-align:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92}
+#totop.show{display:block}
+#totop:hover{opacity:1}
+@media print{#totop{display:none}}
+</style>
+<button id="totop" title="返回顶端">↑</button>
+<script>
+(function(){
+  var b=document.getElementById('totop'); if(!b) return;
+  function upd(){ b.classList.toggle('show', window.scrollY>400); }
+  window.addEventListener('scroll', upd, {passive:true}); upd();
+  b.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+<!--HINT--><style>
+.hintbtn{margin-left:8px;border:1px solid #d8cfc2;background:#fff;color:#6d3a24;border-radius:14px;
+  padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.hintbtn:hover{background:#fdfaf5}
+.hintbtn.on{background:#6d3a24;color:#fff;border-color:#6d3a24}
+.hintbox{display:none;margin:8px 0 0;padding:9px 12px;background:#fdf8f2;border-left:3px solid #8c4a2f;
+  border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.62;color:#3a3a3a}
+.hintbox.on{display:block}
+.hintbox b{color:#6d3a24;font-size:12px;letter-spacing:.04em;margin-right:8px}
+@media print{.hintbtn{display:none}.hintbox{display:block}}
+</style>
+<script>
+/* HINT —— 每题「看提示」：先给一行要点，回忆完整推导 */
+(function () {
+  if (window.__hintInit) return;
+  window.__hintInit = 1;
+
+  function tx(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+
+  function pick(q) {
+    var ans = q.querySelector(".ans");
+    if (!ans) return "";
+    var b = ans.querySelector("b");
+    if (b) {
+      var t = tx(b).replace(/^【[^】]*】\s*/, "");
+      if (t.length >= 4 && t.length <= 80) return t;
+    }
+    var p = ans.querySelector("p") || ans;
+    var s = tx(p);
+    var m = s.match(/^[^。；]{6,70}[。；]/);
+    if (m) return m[0].replace(/[。；]$/, "");
+    var eq = ans.querySelector(".eqb");
+    if (eq) { var e = tx(eq); if (e) return e.slice(0, 80); }
+    return s.slice(0, 60);
+  }
+
+  var n = 0;
+  Array.prototype.forEach.call(document.querySelectorAll(".q"), function (q) {
+    var hd = q.querySelector(".hd"), stem = q.querySelector(".stem"), ans = q.querySelector(".ans");
+    if (!ans || !hd || q.querySelector(".hintbtn")) return;
+    var hint = pick(q);
+    if (!hint) return;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hintbtn";
+    btn.textContent = "看提示";
+
+    var box = document.createElement("div");
+    box.className = "hintbox";
+    var lab = document.createElement("b");
+    lab.textContent = "要点";
+    box.appendChild(lab);
+    box.appendChild(document.createTextNode(hint));
+
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var on = box.classList.toggle("on");
+      btn.classList.toggle("on", on);
+      btn.textContent = on ? "收起要点" : "看提示";
+    });
+
+    // 按钮挂在题头（.hd），要点框插在题干（.stem）之后 ——
+    // 这样即使整页答案被「收起答案」隐藏，要点仍然看得见。
+    hd.appendChild(btn);
+    var anchor = stem || hd;
+    anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    n++;
+  });
+})();
+</script>
+<script src="ai-common.js"></script>
+<!--AI-ENTRY-->
+<style id="g851-rail-style">
+/* 非高频模块收进右上角菜单：页面里不再重复摆按钮（菜单内的链接不受影响） */
+body a[href="收藏.html"],body a[href="专项卷.html"],body a[href="记录.html"],
+body a[href="考点.html"]{display:none!important}
+body .quick a[href="专题-双缝条纹平移.html"]{display:none!important}
+#g851-rail a{display:block!important}
+@media (hover:hover){body #errb{display:none!important}}
+
+#g851-rail{position:fixed;top:10px;right:10px;z-index:47;
+ font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+#g851-rail .tab{width:32px;height:32px;padding:0;border:1px solid var(--line,#e3dfd7);border-radius:10px;
+ background:rgba(255,255,255,.9);color:#6d3d24;cursor:pointer;display:flex;align-items:center;
+ justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.08);-webkit-tap-highlight-color:transparent;
+ transition:background .15s,box-shadow .15s}
+#g851-rail .tab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#g851-rail .tab:hover{background:#fff8ef;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#g851-rail nav{position:absolute;right:0;top:40px;width:224px;background:#fff;
+ border:1px solid var(--line,#e3dfd7);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.14);
+ padding:6px 0 4px;display:flex;flex-direction:column;max-height:74vh;overflow:auto;
+ opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;
+ transition:opacity .16s ease,transform .16s ease,visibility .16s}
+#g851-rail.open nav{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+#g851-rail .grp{padding:9px 14px 3px;font-size:11px;letter-spacing:1.5px;color:#a9958a}
+#g851-rail a{padding:8px 14px;color:var(--ink,#1b1b1b);text-decoration:none;border-left:3px solid transparent}
+#g851-rail a:hover{background:#fdf7ef;border-left-color:#8c4a2f;color:#8c4a2f}
+#g851-rail a.cur{background:#f6efe4;border-left-color:#8c4a2f;color:#8c4a2f;font-weight:600}
+#g851-rail .disp{display:flex;align-items:center;gap:6px;padding:4px 12px 8px;flex-wrap:wrap}
+#g851-rail .disp button{flex:0 0 auto;border:1px solid var(--line,#e3dfd7);background:#fff;color:#6d3d24;
+ border-radius:8px;padding:5px 9px;font-size:12.5px;font-family:inherit;cursor:pointer;line-height:1.4}
+#g851-rail .disp button:hover{background:#fdf7ef}
+#g851-rail .disp button.on{background:#8c4a2f;border-color:#8c4a2f;color:#fff}
+#g851-rail .disp .fsz{display:flex;gap:4px;margin-left:auto}
+#g851-rail .disp .fsz button{min-width:32px;padding:5px 6px}
+#g851-rail .rf{margin-top:5px;padding:7px 14px 4px;border-top:1px dashed var(--line,#e3dfd7);
+ color:#9a9a9a;font-size:11.5px;line-height:1.5}
+#g851-rail .rf b{color:#6d3d24;font-weight:600}
+#g851-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);z-index:60;
+ display:flex;align-items:center;gap:10px;background:#2b241d;color:#f4ede2;border-radius:10px;
+ padding:9px 14px;font:13px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+ box-shadow:0 6px 22px rgba(0,0,0,.28);opacity:0;transition:opacity .22s,transform .22s;max-width:92vw}
+#g851-toast.on{opacity:1;transform:translate(-50%,0)}
+#g851-toast button{border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;
+ border-radius:7px;padding:3px 10px;font:inherit;cursor:pointer}
+#g851-toast button:hover{background:rgba(255,255,255,.12)}
+#g851-offline{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;
+ background:#6b3a2a;color:#fff;border-radius:9px;padding:6px 12px;font:12.5px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+/* 题旁 AI 小按钮（章节页注入的那批） */
+.g851-ai-mini{margin-left:auto;flex:0 0 auto;border:1px solid #e0cdb6;background:#fdf6ef;color:#8c4a2f;
+ border-radius:10px;padding:1px 8px;font:12px/1.7 inherit;cursor:pointer;letter-spacing:.5px}
+.g851-ai-mini:hover{background:#fdf4ea;border-color:#cfae95}
+/* 锚点落地：sticky 工具栏会挡住目标，留出补偿；落地后闪一下边框 */
+.wrap > div[id], .q[id], div.q[id] { scroll-margin-top: 84px; }
+@keyframes g851hit { 0% { box-shadow: 0 0 0 0 rgba(140,74,47,.55); background: #fdf3ea; }
+  15% { box-shadow: 0 0 0 6px rgba(140,74,47,.18); background: #fdf3ea; }
+  100% { box-shadow: 0 0 0 0 rgba(140,74,47,0); background: transparent; } }
+.g851-hit { animation: g851hit 2.4s ease-out 1; border-radius: 10px; }
+@media print { .g851-hit { animation: none; } }
+/* 返回键 */
+#g851-back{position:fixed;right:16px;bottom:124px;z-index:40;width:40px;height:40px;border:0;border-radius:50%;
+ background:#8c4a2f;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;
+ box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:.92;padding:0}
+#g851-back:hover{opacity:1}
+@media (max-width:600px){#g851-back{width:34px;height:34px;line-height:34px;font-size:16px;right:12px;bottom:118px;opacity:.72}}
+@media print{.g851-ai-mini,.g851-ai-btn,#g851-back{display:none!important}}
+@media print{#g851-rail{display:none!important}#g851-toast,#g851-offline{display:none!important}}
+@media (max-width:600px){#g851-rail{top:8px;right:8px}#g851-rail .tab{width:30px;height:30px}
+ #g851-rail nav{width:208px;top:38px}}
+
+/* ══════════ 夜间模式（只在屏幕生效；打印永远浅色） ══════════ */
+@media screen{
+html[data-theme="dark"]{
+  --bg:#151410; --ink:#e8e2d6; --mut:#a89e90; --line:#3b362c; --acc:#d99a6d; --hl:#4a3d17;
+}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+/* 面板：所有原来的白/米色块 */
+html[data-theme="dark"] .q,
+html[data-theme="dark"] .ans,
+html[data-theme="dark"] .res,
+html[data-theme="dark"] .warn,
+html[data-theme="dark"] .kcard,
+html[data-theme="dark"] .fitem,
+html[data-theme="dark"] details.figbox,
+html[data-theme="dark"] details.fold,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] .day,
+html[data-theme="dark"] .tip,
+html[data-theme="dark"] .qindex,
+html[data-theme="dark"] .rep,
+html[data-theme="dark"] .prow,
+html[data-theme="dark"] .hintbtn,
+html[data-theme="dark"] .alt,
+html[data-theme="dark"] .sb,
+html[data-theme="dark"] .qstar,
+html[data-theme="dark"] .starbtn,
+html[data-theme="dark"] .fcond,
+html[data-theme="dark"] #db,
+html[data-theme="dark"] #db .day,
+html[data-theme="dark"] #db .kpi,
+html[data-theme="dark"] #db .sc a,
+html[data-theme="dark"] #db .go a,
+html[data-theme="dark"] .score,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .tbar{background:#1c1a16!important;border-color:var(--line)!important}
+html[data-theme="dark"] .tbar{background:#241d15!important;color:#f0e8dc}
+html[data-theme="dark"] button,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea{background:#1c1a16;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] header.top{border-bottom-color:#6a6255}
+html[data-theme="dark"] nav{background:rgba(21,20,16,.96)!important}
+html[data-theme="dark"] .qindex{background:rgba(21,20,16,.97)!important}
+/* 强调色：原本的深棕在暗底上读不清，统一提亮 */
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .ttl,
+html[data-theme="dark"] .h3,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] #db .hd b,
+html[data-theme="dark"] #db .kpi b,
+html[data-theme="dark"] #db .bar .nm,
+html[data-theme="dark"] .cm b,
+html[data-theme="dark"] .cnt b,
+html[data-theme="dark"] .n,
+html[data-theme="dark"] .qact .qlink,
+html[data-theme="dark"] .sub b,
+html[data-theme="dark"] .lg b{color:var(--acc)!important}
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .lg,
+html[data-theme="dark"] .cm,
+html[data-theme="dark"] .mut,
+html[data-theme="dark"] .vl,
+html[data-theme="dark"] .wallhint,
+html[data-theme="dark"] figcaption{color:var(--mut)!important}
+/* 内联样式的常见硬编码色（页面里大量 style="color:#..."） */
+html[data-theme="dark"] [style*="color:#8c4a2f"]{color:#d99a6d!important}
+html[data-theme="dark"] [style*="color:#6d3a24"]{color:#cf9570!important}
+html[data-theme="dark"] [style*="color:#1b1b1b"]{color:#e8e2d6!important}
+html[data-theme="dark"] [style*="color:#3a3a3a"]{color:#ded7ca!important}
+html[data-theme="dark"] [style*="color:#6d6d6d"]{color:#a89e90!important}
+html[data-theme="dark"] [style*="color:#8a7b6c"]{color:#b5a996!important}
+html[data-theme="dark"] [style*="color:#a8332a"]{color:#e5907f!important}
+html[data-theme="dark"] [style*="background:#f"]{background:#1c1a16!important}
+html[data-theme="dark"] [style*="background:#fff"]{background:#1c1a16!important}
+/* 图与公式：线稿反相后是浅线深底，扫件不会刺眼 */
+html[data-theme="dark"] img,
+html[data-theme="dark"] svg{filter:invert(1) hue-rotate(180deg) brightness(.94) contrast(1.02)}
+/* 新版「阅读优化」主题会强制 .wrap 白底 + 绿色标题：暗色下要压过去 */
+html[data-theme="dark"][data-theme] .wrap,
+html[data-theme="dark"][data-theme] body > .wr,
+html[data-theme="dark"][data-theme] body > main,
+html[data-theme="dark"][data-theme] body > article{background:transparent!important;box-shadow:none!important}
+html[data-theme="dark"][data-theme] .wrap > h1,
+html[data-theme="dark"][data-theme] .wrap > h2,
+html[data-theme="dark"][data-theme] .wrap h2,
+html[data-theme="dark"][data-theme] h1,
+html[data-theme="dark"][data-theme] h2,
+html[data-theme="dark"][data-theme] h3,
+html[data-theme="dark"][data-theme] h4{color:var(--acc)!important}
+html[data-theme="dark"][data-theme] .wrap > h2{background:linear-gradient(90deg,rgba(217,154,109,.12),transparent)!important;
+  border-left-color:var(--acc)!important;border-bottom-color:var(--line)!important}
+html[data-theme="dark"][data-theme] .wrap > .q,
+html[data-theme="dark"][data-theme] .q{background:#1e1b16!important;border-color:var(--line)!important;
+  border-left-color:#b5794f!important;box-shadow:none!important}
+html[data-theme="dark"][data-theme] .wrap > .q .ans,
+html[data-theme="dark"][data-theme] .ans{background:#171511!important;border-color:var(--line)!important;
+  border-left-color:#8c6a4e!important;color:var(--ink)!important}
+html[data-theme="dark"][data-theme] .wrap > .q .stem,
+html[data-theme="dark"][data-theme] .stem{color:var(--ink)!important}
+/* 零散控件兜底：题号条、判分按钮、收藏按钮、底部操作条、首页快捷按钮 */
+html[data-theme="dark"][data-theme] .qindex a,
+html[data-theme="dark"][data-theme] .qindex .sec,
+html[data-theme="dark"][data-theme] .sb,
+html[data-theme="dark"][data-theme] .qact .qstar,
+html[data-theme="dark"][data-theme] .reveal button,
+html[data-theme="dark"][data-theme] .btnbar button,
+html[data-theme="dark"][data-theme] .quick a,
+html[data-theme="dark"][data-theme] #db .day .da a,
+html[data-theme="dark"][data-theme] #db .day .da button,
+html[data-theme="dark"][data-theme] #db .go a,
+html[data-theme="dark"][data-theme] .wallbar button{background:#26221c!important;
+  border-color:#403a30!important;color:var(--ink)!important}
+html[data-theme="dark"][data-theme] .qindex a{border-radius:999px;padding:2px 9px}
+html[data-theme="dark"][data-theme] .quick a:first-child,
+html[data-theme="dark"][data-theme] #db .day .da a.main,
+html[data-theme="dark"][data-theme] .go a.main,
+html[data-theme="dark"][data-theme] .btnbar button#tg{background:#a35b36!important;
+  border-color:#a35b36!important;color:#fff!important}
+html[data-theme="dark"][data-theme] .sb.on,
+html[data-theme="dark"][data-theme] .qstar.on{background:#4a3a1f!important;border-color:#c79a4a!important;color:#f0c987!important}
+html[data-theme="dark"][data-theme] .qact .qlink{color:var(--acc)!important}
+html[data-theme="dark"][data-theme] #wallq{background:#26221c!important;border-color:#403a30!important;color:var(--ink)!important}
+html[data-theme="dark"][data-theme] #wallq::placeholder{color:#8a7a6a}
+html[data-theme="dark"][data-theme] a{color:var(--acc)}
+
+html[data-theme="dark"][data-theme] #g851-rail nav{background:#1c1a16!important;border-color:var(--line)!important}
+html[data-theme="dark"][data-theme] #g851-rail .tab{background:#26221c;border-color:var(--line);color:var(--acc)}
+html[data-theme="dark"][data-theme] #g851-rail a:hover{background:#26221c}
+html[data-theme="dark"][data-theme] #g851-rail a.cur{background:#2f281f}
+html[data-theme="dark"][data-theme] #g851-rail .disp button{background:#26221c;border-color:#403a30;color:var(--ink)}
+html[data-theme="dark"][data-theme] #g851-rail .disp button.on{background:#a35b36;border-color:#a35b36;color:#fff}
+html[data-theme="dark"][data-theme] #g851-rail .rf{border-top-color:var(--line)}
+/* 独立页面（错题本 / 收藏 / 今日复习 / 记录 / 考点 / 专项卷 / 搜索）的卡片兜底 */
+html[data-theme="dark"][data-theme] [class*="card"],
+html[data-theme="dark"][data-theme] [class*="grp"],
+html[data-theme="dark"][data-theme] [class*="sum"],
+html[data-theme="dark"][data-theme] [class*="item"],
+html[data-theme="dark"][data-theme] [class*="empty"],
+html[data-theme="dark"][data-theme] [class*="box"],
+html[data-theme="dark"][data-theme] [class*="panel"]{background:#1e1b16!important;border-color:var(--line)!important}
+html[data-theme="dark"][data-theme] [class*="tag"]{color:var(--acc)!important}
+html[data-theme="dark"][data-theme] [class*="lost"]{color:#e5907f!important}
+html[data-theme="dark"][data-theme] .item button{background:#26221c;border-color:#403a30;color:var(--ink)}
+html[data-theme="dark"][data-theme] .item button.ok{background:#a35b36;border-color:#a35b36;color:#fff}
+html[data-theme="dark"][data-theme] .kbig{background:#211d17!important;border-color:var(--line)!important}
+html[data-theme="dark"][data-theme] .kbig .kh,
+html[data-theme="dark"][data-theme] .kh{color:var(--acc)!important}
+html[data-theme="dark"][data-theme] .fcard{background:#1c1a16!important;border-color:var(--line)!important}
+html[data-theme="dark"][data-theme] .bar{background:rgba(21,20,16,.96)!important;border-bottom-color:var(--line)!important}
+html[data-theme="dark"] .tr,
+html[data-theme="dark"] #db .bar .tr{background:#2c271f!important}
+html[data-theme="dark"] .tr i,
+html[data-theme="dark"] #db .bar .tr i{background:linear-gradient(90deg,#a9613c,#d99a6d)!important}
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] a.btn{background:#26221c!important;border-color:#403a30!important;color:var(--ink)!important}
+html[data-theme="dark"] #db .day .da a,
+html[data-theme="dark"] #db .day .da button{background:#26221c!important;border-color:#403a30!important;color:var(--ink)!important}
+html[data-theme="dark"] #db .day .da a.main{background:#a35b36!important;border-color:#a35b36!important;color:#fff!important}
+html[data-theme="dark"] #db .day .da .ok{background:#1e2a1e!important;border-color:#3c5a3c!important;color:#9ecb9e!important}
+html[data-theme="dark"] #g851-rail svg,
+html[data-theme="dark"] #g851-bg img{filter:none}
+html[data-theme="dark"] #g851-bg{opacity:.10!important}
+html[data-theme="dark"] #totop{background:#3a2a1c;color:#f0e8dc}
+html[data-theme="dark"] #g851-back{background:#3a2a1c;color:#f0e8dc}
+html[data-theme="dark"] .g851-ai-mini{background:#26221c;border-color:#403a30;color:var(--acc)}
+html[data-theme="dark"] #errb{background:#2a2118;color:#f0e8dc;border-color:var(--line)}
+html[data-theme="dark"] ::selection{background:#5a4a22;color:#fff}
+/* 字号档 */
+html[data-fs="s"] body{font-size:15px}
+html[data-fs="l"] body{font-size:17.5px}
+html[data-fs="l"] .q,html[data-fs="l"] .ans,html[data-fs="l"] #db,html[data-fs="l"] .fitem{line-height:1.95}
+html[data-fs="s"] .q,html[data-fs="s"] .ans,html[data-fs="s"] #db,html[data-fs="s"] .fitem{line-height:1.75}
+html[data-fs="s"] #g851-rail .tab,
+html[data-fs="s"] #g851-rail nav{background:rgba(255,255,255,.92)}
+}
+</style>
+
+<div id="g851-rail" aria-label="更多模块">
+  <button class="tab" type="button" aria-expanded="false" aria-label="更多模块" title="更多模块（悬停或点一下）">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <nav>
+    <div class="grp">复习</div>
+    <a href="今日复习.html">今日复习</a>
+    <a href="错题本.html">错题本</a>
+    <a href="收藏.html">收藏夹</a>
+    <a href="专项卷.html">专项卷</a>
+    <div class="grp">资料</div>
+    <a href="按年份.html">按年份 / 整卷</a>
+    <a href="搜索.html">搜索题库</a>
+    <a href="考点.html">按考点</a>
+    <a href="公式墙.html">公式墙</a>
+    <a href="专题-双缝条纹平移.html">双缝平移速记</a>
+    <div class="grp">记录</div>
+    <a href="记录.html">记录中心</a>
+    <a href="AI-笔记.html">AI 笔记 / 待转交</a>
+    <div class="grp">显示</div>
+    <div class="disp">
+      <button type="button" id="g851-dark" title="夜间模式">☾ 夜间</button>
+      <span class="fsz">
+        <button type="button" data-fs="s" title="小字">A−</button>
+        <button type="button" data-fs="m" title="标准">A</button>
+        <button type="button" data-fs="l" title="大字">A+</button>
+      </span>
+    </div>
+    <div class="rf">当前：<b class="cur-page">—</b></div>
+  </nav>
+</div>
+<script>
+/* G851_RAIL_JS */
+(function(){
+  var el = document.getElementById('g851-rail');
+  if (!el || el.getAttribute('data-init')) return;
+  el.setAttribute('data-init', '1');
+  var tab = el.querySelector('.tab'), openT = null, closeT = null;
+  function open(){ clearTimeout(closeT); el.classList.add('open'); tab.setAttribute('aria-expanded','1'); }
+  function close(){ el.classList.remove('open'); tab.setAttribute('aria-expanded','0'); }
+  tab.addEventListener('mouseenter', function(){
+    clearTimeout(openT);
+    openT = setTimeout(function(){ if (tab.matches(':hover')) open(); }, 150);
+  });
+  tab.addEventListener('mouseleave', function(){ clearTimeout(openT); });
+  el.addEventListener('mouseleave', function(){ closeT = setTimeout(close, 350); });
+  el.addEventListener('mouseenter', function(){ clearTimeout(closeT); });
+  tab.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (el.classList.contains('open')) close(); else open();
+  });
+  document.addEventListener('click', function(e){ if (!el.contains(e.target)) close(); });
+  window.addEventListener('scroll', function(){ close(); }, {passive:true});
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') close();
+    else if (e.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) {
+      e.preventDefault(); el.classList.contains('open') ? close() : open();
+    }
+  });
+  var here = decodeURIComponent((location.pathname.split('/').pop() || 'index.html'));
+  Array.prototype.forEach.call(el.querySelectorAll('a'), function(a){
+    if (a.getAttribute('href') === here) a.classList.add('cur');
+  });
+  var parts = (document.title || '').split('·').map(function(s){ return s.replace(/^851\s*/, '').trim(); })
+    .filter(function(s){ return s && s !== '851'; });
+  el.querySelector('.cur-page').textContent = parts[0] || here;
+
+  /* ── 新版本提示 / 离线提示 ── */
+  (function () {
+    function toast(msg, actionText, onClick, ms) {
+      var d = document.createElement('div');
+      d.id = 'g851-toast';
+      var s = document.createElement('span');
+      s.textContent = msg;
+      d.appendChild(s);
+      if (actionText) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = actionText;
+        b.addEventListener('click', onClick);
+        d.appendChild(b);
+      }
+      document.body.appendChild(d);
+      setTimeout(function () { d.classList.add('on'); }, 30);
+      if (ms) setTimeout(function () {
+        d.classList.remove('on');
+        setTimeout(function () { d.parentNode && d.parentNode.removeChild(d); }, 300);
+      }, ms);
+    }
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+      if (navigator.serviceWorker.controller) {
+        var fired = 0;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (fired) return;
+          fired = 1;
+          toast('库已更新到新版本', '刷新', function () { location.reload(); }, 15000);
+        });
+      }
+    }
+    var off = null;
+    function refreshOffline() {
+      if (navigator.onLine) {
+        if (off && off.parentNode) { off.parentNode.removeChild(off); off = null; }
+      } else if (!off) {
+        off = document.createElement('div');
+        off.id = 'g851-offline';
+        off.textContent = '离线中 · 已缓存的内容仍可看';
+        document.body.appendChild(off);
+      }
+    }
+    window.addEventListener('online', refreshOffline);
+    window.addEventListener('offline', refreshOffline);
+    refreshOffline();
+  })();
+
+  /* ── 返回时恢复离开前的滚动位置（前进/刷新不恢复） ── */
+  var G851_NAV = (function () {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      return (e && e.type) || 'navigate';
+    } catch (err) { return 'navigate'; }
+  })();
+  var G851_SCROLL_KEY = 'g851-scroll:' + location.pathname + location.search;
+  (function () {
+    function save() {
+      try { sessionStorage.setItem(G851_SCROLL_KEY, String(window.pageYOffset || 0)); } catch (e) {}
+    }
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+    if (G851_NAV !== 'back_forward') return;
+    var y = null;
+    try { y = sessionStorage.getItem(G851_SCROLL_KEY); } catch (e) {}
+    if (y === null) return;
+    y = parseInt(y, 10) || 0;
+    function restore() { try { window.scrollTo(0, y); } catch (e) {} }
+    restore();
+    setTimeout(restore, 120);
+    setTimeout(restore, 420);
+  })();
+
+  /* ── 锚点落地：补 sticky 偏移 + 闪一下，让人一眼看到目标题 ── */
+  (function () {
+    function land() {
+      if (G851_NAV === 'back_forward') return;   /* 返回时用上面的滚动记忆，别抢位置 */
+      var h = location.hash;
+      if (!h || h.length < 2) return;
+      var id;
+      try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var el = document.getElementById(id);
+      if (!el) return;
+      var off = document.querySelector('.tbar') ? 84 : 24;   /* 整卷有 sticky 工具栏，章节页没有 */
+      var top = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: 'auto' });
+      el.classList.remove('g851-hit');
+      void el.offsetWidth;
+      el.classList.add('g851-hit');
+      setTimeout(function () { el.classList.remove('g851-hit'); }, 2600);
+    }
+    window.addEventListener('hashchange', land);
+    window.addEventListener('load', function () { setTimeout(land, 80); });
+    if (document.readyState === 'complete') setTimeout(land, 80);
+    else document.addEventListener('DOMContentLoaded', function () { setTimeout(land, 80); });
+    /* 错题本跳过来带 ?wrong=1#id：错题模式会隐藏其它题，布局变两次，落地后再补一次 */
+    setTimeout(land, 600);
+  })();
+
+  /* ── 返回上一页 ── */
+  (function () {
+    var b = document.createElement('button');
+    b.id = 'g851-back'; b.type = 'button'; b.title = '返回上一页'; b.textContent = '←';
+    b.setAttribute('aria-label', '返回上一页');
+    b.addEventListener('click', function () {
+      if (window.history.length > 1) window.history.back();
+      else location.href = 'index.html';
+    });
+    document.body.appendChild(b);
+  })();
+
+  /* ── 夜间模式 ── */
+  var darkBtn = document.getElementById('g851-dark');
+  function isDark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function paintDark(){
+    if (!darkBtn) return;
+    darkBtn.textContent = isDark() ? '☀ 日间' : '☾ 夜间';
+    darkBtn.classList.toggle('on', isDark());
+  }
+  function setDark(on){
+    if (on) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('g851-theme', on ? 'dark' : 'light'); } catch(e){}
+    paintDark();
+  }
+  if (darkBtn) {
+    paintDark();
+    darkBtn.addEventListener('click', function(e){ e.stopPropagation(); setDark(!isDark()); });
+  }
+
+  /* ── 字号档 ── */
+  var fsBtns = el.querySelectorAll('.fsz button');
+  function curFs(){ return document.documentElement.getAttribute('data-fs') || 'm'; }
+  function paintFs(){
+    Array.prototype.forEach.call(fsBtns, function(b){
+      b.classList.toggle('on', b.getAttribute('data-fs') === curFs());
+    });
+  }
+  Array.prototype.forEach.call(fsBtns, function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var v = b.getAttribute('data-fs');
+      if (v === 'm') document.documentElement.removeAttribute('data-fs');
+      else document.documentElement.setAttribute('data-fs', v);
+      try { localStorage.setItem('g851-fs', v); } catch(err){}
+      paintFs();
+    });
+  });
+  paintFs();
+})();
+</script>
+<!-- G851_BG_V3_HTML_START -->
+<div id="g851-bg" aria-hidden="true"></div>
+<div id="g851-motion-actor" aria-hidden="true"><img id="g851-motion-img" src="bg-character-still.png" alt="" draggable="false"></div>
+<div id="g851-bgc">
+ <div class="naiwa-toolbar">
+  <button class="naiwa-bg-button" type="button" aria-controls="naiwa-bg-panel" aria-expanded="false">◐ 奶蛙背景</button>
+  <button class="naiwa-bg-button naiwa-quick-toggle" id="g851-bgt" type="button" aria-pressed="true" title="一键显示或隐藏视频奶蛙">🎬 动画：开</button>
+ </div>
+ <div class="naiwa-bg-panel" id="naiwa-bg-panel">
+   <div class="naiwa-row"><span>背景可见度</span><strong id="g851-bgv">6%</strong></div>
+   <input id="g851-bgi" type="range" min="0" max="30" value="6" aria-label="背景可见度百分比">
+   <div class="naiwa-row"><label for="g851-bgm">缓慢浮动</label><input type="checkbox" id="g851-bgm" checked></div>
+   <div class="naiwa-row"><label for="g851-bge">眼睛跟随鼠标</label><input type="checkbox" id="g851-bge" checked></div>
+   <div class="naiwa-row"><label for="g851-bgd">正文阅读保护层</label><input type="checkbox" id="g851-bgd" checked></div>
+   <div class="naiwa-row"><label for="g851-bgu">题目卡片排版</label><input type="checkbox" id="g851-bgu" checked></div>
+   <div class="naiwa-row"><label for="g851-bga2">显示视频奶蛙</label><input type="checkbox" id="g851-bga2" checked></div>
+   <div class="naiwa-row"><label for="g851-bgp">播放视频动画</label><input type="checkbox" id="g851-bgp" checked></div>
+   <div class="naiwa-row"><label for="g851-bga3">动画可见度</label><input type="range" id="g851-bga3" min="5" max="50" value="22"><span id="g851-bga4">22%</span></div>
+   <div class="naiwa-row"><label for="g851-bgf">专注模式</label><input type="checkbox" id="g851-bgf"></div>
+   <p class="naiwa-caption">左下角可一键显示/隐藏；关闭播放时保留静态人物；专注模式自动隐藏动画。</p>
+   <button type="button" id="g851-bgr" class="naiwa-bg-reset">恢复默认</button>
+ </div>
+</div>
+<script id="g851-bg-js">/* G851_BG_V3 */
+(function(){'use strict';
+ if(window.__g851NaiwaV3)return;
+ window.__g851NaiwaV3=true;
+ var layer=document.getElementById('g851-bg'),panel=document.getElementById('g851-bgc');
+ if(!layer||!panel)return;
+ var btn=panel.querySelector('.naiwa-bg-button'),range=document.getElementById('g851-bgi'),
+  val=document.getElementById('g851-bgv'),motion=document.getElementById('g851-bgm'),
+  eyes=document.getElementById('g851-bge'),focus=document.getElementById('g851-bgf'),reading=document.getElementById('g851-bgd'),
+  ui=document.getElementById('g851-bgu'),reset=document.getElementById('g851-bgr'),
+  actor=document.getElementById('g851-motion-actor'),actorImg=document.getElementById('g851-motion-img'),
+  actorOn=document.getElementById('g851-bga2'),actorPlay=document.getElementById('g851-bgp'),
+  quickActor=document.getElementById('g851-bgt'),actorAlpha=document.getElementById('g851-bga3'),actorValue=document.getElementById('g851-bga4');
+ var N=5,EYE_MAP={"0":[{"x":39.9,"y":34.1,"w":11.8,"h":11.8}],"2":[{"x":9.8,"y":39.0,"w":12.3,"h":16.8,"mask":true,"pupilW":60,"pupilH":61,"colors":["#b0c998","#a2be85","#879d62"]},{"x":51.1,"y":28.9,"w":16.4,"h":16.4,"mask":true,"pupilW":55,"pupilH":58,"colors":["#b6d399","#a2c387","#839c60"]}]},sprites=[],resizeJob=0,eyeJob=0,mouse=null,layoutKey="";
+ // 固定槽位相对浏览器窗口与正文左右边缘布置，不再按窗口大小随机洗牌。
+ var K='g851-bga',KM='g851-bg-motion',KE='g851-bg-eyes',KR='g851-bg-reading',KU='g851-bg-ui',KDV='g851-bg-read-default-v1',
+  KAC='g851-bg-character-enabled',KAL='g851-bg-character-opacity',KAP='g851-bg-character-playing';
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function put(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+ function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+ var pageName=decodeURIComponent(location.pathname).split('/').pop();
+ var defaultFocus=pageName.startsWith('模拟-')||pageName.startsWith('专项卷')||/[?&]quiz=1(?:&|$)/.test(location.search);
+ var KF=defaultFocus?'g851-bg-focus-exam':'g851-bg-focus-normal';
+ document.documentElement.classList.toggle('g851-exam',defaultFocus);
+ function apply(){
+  var v=clamp(+range.value||0,0,30),onFocus=focus.checked;
+  document.documentElement.style.setProperty('--g851-bga',(v/100).toFixed(3));
+  layer.style.opacity=onFocus?Math.min(v/100,.02):v/100;
+  val.textContent=v?v+'%':'关';
+  layer.classList.toggle('focus',onFocus);
+  layer.classList.toggle('no-motion',!motion.checked||reduced);
+  document.documentElement.classList.toggle('g851-reading',reading.checked||onFocus);
+  document.documentElement.classList.toggle('g851-ui',ui.checked);
+  var enabled=actorOn.checked&&!onFocus;
+  actor.style.display=enabled?'block':'none';
+  quickActor.textContent=actorOn.checked?'🎬 动画：开':'🎬 动画：关';
+  quickActor.setAttribute('aria-pressed',String(actorOn.checked));
+  quickActor.title=actorOn.checked?'点击隐藏视频奶蛙':'点击显示视频奶蛙';
+  var pct=clamp(+actorAlpha.value||22,5,50);
+  actorValue.textContent=pct+'%';actor.style.setProperty('--g851-motion-alpha',(pct/100).toFixed(2));
+  var src=(enabled&&actorPlay.checked&&!reduced)?'bg-character.webp':'bg-character-still.png';
+  if(actorImg.getAttribute('src')!==src)actorImg.setAttribute('src',src);
+  if(onFocus||!eyes.checked||reduced){for(var s of sprites){for(var eye of s.eyes){eye.mover.style.setProperty('--look-x','0px');eye.mover.style.setProperty('--look-y','0px')}}}
+ }
+ /* 旧版默认12%首次升级为6%；用户原先自定义的其他数值不改变。 */
+ var saved=get(K),query=/[?&]bga=(\d+)/.exec(location.search);
+ if(get(KDV)!=='1'){
+  if(saved===null||saved==='12'){saved='6';put(K,6)}
+  put(KDV,'1');
+ }
+ range.value=clamp(query?+query[1]:(saved===null?6:+saved),0,30);
+ motion.checked=(get(KM)!=='0')&&!reduced;
+ eyes.checked=(get(KE)!=='0')&&!reduced;
+ focus.checked=get(KF)===null?defaultFocus:get(KF)==='1';
+ reading.checked=get(KR)!=='0';
+ ui.checked=get(KU)!=='0';
+ actorOn.checked=get(KAC)!=='0';
+ actorPlay.checked=get(KAP)!=='0'&&!reduced;
+ actorAlpha.value=clamp(get(KAL)===null?22:+get(KAL),5,50);
+ apply();
+ range.addEventListener('input',function(){apply();put(K,range.value)});
+ motion.addEventListener('change',function(){apply();put(KM,motion.checked?'1':'0')});
+ eyes.addEventListener('change',function(){apply();put(KE,eyes.checked?'1':'0')});
+ focus.addEventListener('change',function(){apply();put(KF,focus.checked?'1':'0')});
+ reading.addEventListener('change',function(){apply();put(KR,reading.checked?'1':'0')});
+ ui.addEventListener('change',function(){apply();put(KU,ui.checked?'1':'0')});
+ actorOn.addEventListener('change',function(){apply();put(KAC,actorOn.checked?'1':'0')});
+ quickActor.addEventListener('click',function(){actorOn.checked=!actorOn.checked;apply();put(KAC,actorOn.checked?'1':'0')});
+ actorPlay.addEventListener('change',function(){apply();put(KAP,actorPlay.checked?'1':'0')});
+ actorAlpha.addEventListener('input',function(){apply();put(KAL,actorAlpha.value)});
+ reset.addEventListener('click',function(){range.value=6;motion.checked=!reduced;eyes.checked=!reduced;
+  focus.checked=defaultFocus;reading.checked=true;ui.checked=true;
+  actorOn.checked=true;actorPlay.checked=!reduced;actorAlpha.value=22;apply();put(K,6);put(KM,motion.checked?'1':'0');put(KE,eyes.checked?'1':'0');put(KR,'1');put(KU,'1');put(KAC,'1');put(KAL,22);put(KAP,actorPlay.checked?'1':'0');
+  try{localStorage.removeItem(KF)}catch(e){}});
+ btn.addEventListener('click',function(){var on=panel.classList.toggle('on');btn.setAttribute('aria-expanded',String(on))});
+ document.addEventListener('click',function(e){if(!panel.contains(e.target)){panel.classList.remove('on');btn.setAttribute('aria-expanded','false')}});
+ // 固定编号固定侧边位置。浏览器缩放只缩放坐标，不会重新随机挑选造型/位置。
+ // 两边从上至下；右下角始终留给视频奶蛙，即使它暂时隐藏也不挪动其他图案。
+ var SLOTS=[
+  {side:'left', y:.14,kind:0,angle:-14}, {side:'right',y:.15,kind:2,angle:12},
+  {side:'left', y:.38,kind:3,angle:9}, {side:'right',y:.40,kind:1,angle:-12},
+  {side:'left', y:.62,kind:4,angle:-8}, {side:'right',y:.65,kind:0,angle:13},
+  {side:'left', y:.85,kind:2,angle:13}, {side:'right',y:.86,kind:3,angle:-10}
+ ];
+ function collision(a,b,gap){return a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;}
+ function boxOf(r){return {l:r.left,t:r.top,r:r.right,b:r.bottom};}
+ function actorBounds(){
+  // 即使关闭了视频奶蛙，也始终保留原来的动画位置，避免切换时其他图案跳动。
+  if(!actor)return null;
+  var wasHidden=getComputedStyle(actor).display==='none',oldDisplay=actor.style.display,oldVisibility=actor.style.visibility;
+  if(wasHidden){actor.style.display='block';actor.style.visibility='hidden';}
+  var r=actor.getBoundingClientRect();
+  if(wasHidden){actor.style.display=oldDisplay;actor.style.visibility=oldVisibility;}
+  return r.width>0&&r.height>0?boxOf(r):null;
+ }
+ function contentBounds(W){
+  var main=document.querySelector('body > .wrap,body > .wr,body > main,body > article');
+  // 若页面没有主要阅读容器，保守预留中央正文区域。
+  if(!main)return {left:W>900?(W-900)/2:W*.15,right:W>900?(W+900)/2:W*.85};
+  var r=main.getBoundingClientRect();
+  return {left:clamp(r.left,0,W),right:clamp(r.right,0,W)};
+ }
+ function relayout(){
+  var W=window.innerWidth,H=window.innerHeight;
+  if(W<180||H<180)return;
+  var c=contentBounds(W),reserved=[],a=actorBounds();
+  // 题目展开/折叠只改变正文高度，不应触发图案刷新和动画重置。
+  var key=[Math.round(W),Math.round(H),Math.round(c.left),Math.round(c.right)].join('/');
+  if(key===layoutKey)return;
+  layoutKey=key;
+  // 根据固定槽位绘制；不使用尺寸作随机种子，也不以窗口面积改变选取顺序。
+  layer.textContent='';sprites=[];
+  if(a)reserved.push(a);
+  // 保留左下角开关的操作空间，不让装饰漂到按钮正后方。
+  var tb=panel.querySelector('.naiwa-toolbar');
+  if(tb){var t=tb.getBoundingClientRect();reserved.push(boxOf(t));}
+  var placed=[];
+  for(var i=0;i<SLOTS.length;i++){
+   var slot=SLOTS[i],left=slot.side==='left';
+   var railLeft=left?0:c.right,railRight=left?c.left:W;
+   var rail=railRight-railLeft;
+   // 侧边空间不足时直接不画，绝不强塞进正文或与视频角色重叠。
+   if(rail<68)continue;
+   var angle=slot.angle,aRad=angle*Math.PI/180;
+   var footprintFactor=Math.abs(Math.cos(aRad))+Math.abs(Math.sin(aRad));
+   // 占位盒包括旋转、漂浮与点击放大时的额外安全余量。
+   var width=Math.min(112,(rail-44)/(footprintFactor*1.17),H*.145);
+   if(width<38)continue;
+   var outer=width*footprintFactor*1.17+18;
+   var cx=(railLeft+railRight)/2,cy=slot.y*H;
+   var rect={l:cx-outer/2,t:cy-outer/2,r:cx+outer/2,b:cy+outer/2};
+   if(rect.l<7||rect.r>W-7||rect.t<7||rect.b>H-7)continue;
+   // 主阅读区也属于禁止占用区域，而非只靠白底遮住背景。
+   if(left&&rect.r>c.left-3||!left&&rect.l<c.right+3)continue;
+   if(reserved.some(function(b){return collision(rect,b,12)})||
+      placed.some(function(b){return collision(rect,b,12)}))continue;
+   placed.push(rect);
+   var kind=slot.kind%N;
+   var el=document.createElement('div');el.className='naiwa';
+   el.dataset.slot=String(i);el.dataset.kind=String(kind);
+   el.style.left=(cx-width/2).toFixed(2)+'px';el.style.top=(cy-width/2).toFixed(2)+'px';
+   el.style.width=width.toFixed(2)+'px';el.style.height=width.toFixed(2)+'px';
+   el.style.setProperty('--angle',angle+'deg');
+   el.style.setProperty('--speed',(7+(i%4)*1.3).toFixed(2)+'s');
+   el.style.setProperty('--delay',(-i*1.7).toFixed(2)+'s');
+   var fl=document.createElement('div');fl.className='naiwa-float';
+   var reaction=document.createElement('div');reaction.className='naiwa-react';
+   var face=document.createElement('div');face.className='naiwa-face';
+   face.style.setProperty('--atlas-scale',(N*100)+'%');
+   face.style.setProperty('--sprite-pos',(N===1?0:100*kind/(N-1)).toFixed(4)+'%');
+   reaction.appendChild(face);
+   var eyeSet=EYE_MAP[String(kind)]||[],eyeParts=[];
+   for(var k=0;k<eyeSet.length;k++){
+    var ec=eyeSet[k],socket=document.createElement('div');
+    socket.className='naiwa-eye'+(ec.mask?' naiwa-eye--masked':'');
+    socket.style.left=ec.x+'%';socket.style.top=ec.y+'%';
+    socket.style.width=ec.w+'%';socket.style.height=(ec.h||ec.w)+'%';
+    var mover=socket;
+    if(ec.mask){
+     if(ec.colors){socket.style.setProperty('--iris-light',ec.colors[0]);socket.style.setProperty('--iris-mid',ec.colors[1]);socket.style.setProperty('--iris-dark',ec.colors[2]);}
+     mover=document.createElement('span');mover.className='naiwa-eye-dot';
+     mover.style.width=(ec.pupilW||56)+'%';mover.style.height=(ec.pupilH||56)+'%';
+     socket.appendChild(mover);
+    }
+    reaction.appendChild(socket);eyeParts.push({anchor:socket,mover:mover,masked:!!ec.mask});
+   }
+   fl.appendChild(reaction);el.appendChild(fl);layer.appendChild(el);
+   sprites.push({el:el,react:reaction,eyes:eyeParts});
+  }
+ }
+ function scheduleRelayout(){
+  if(resizeJob)cancelAnimationFrame(resizeJob);
+  resizeJob=requestAnimationFrame(function(){resizeJob=0;relayout();});
+ }
+ window.addEventListener('resize',scheduleRelayout,{passive:true});
+ window.addEventListener('pageshow',scheduleRelayout);
+ if(window.ResizeObserver){
+  var main=document.querySelector('body > .wrap,body > .wr,body > main,body > article');
+  if(main){var ro=new ResizeObserver(scheduleRelayout);ro.observe(main);}
+ }
+ document.addEventListener('pointermove',function(e){
+  if(focus.checked||!eyes.checked||reduced||e.pointerType==='touch')return;
+  mouse={x:e.clientX,y:e.clientY};
+  if(eyeJob)return;
+  eyeJob=requestAnimationFrame(function(){eyeJob=0;if(!mouse)return;
+   for(var s of sprites){
+    var sr=s.el.getBoundingClientRect();
+    for(var eye of s.eyes){
+     var r=eye.anchor.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+     var dx=mouse.x-cx,dy=mouse.y-cy,dist=Math.hypot(dx,dy),a=dist<1?0:clamp(dist/250,0,1);
+     var max=clamp(sr.width*.04,2,5);
+     // 双眼瞳孔不能离开绿色眼眶；单眼保持旧版幅度。
+     if(eye.masked)max=Math.min(max,Math.min(r.width,r.height)*.16);
+     eye.mover.style.setProperty('--look-x',(max*a*dx/Math.max(1,dist)).toFixed(2)+'px');
+     eye.mover.style.setProperty('--look-y',(max*a*dy/Math.max(1,dist)).toFixed(2)+'px');
+    }
+   }
+  });
+ },{passive:true});
+ var reactions=['bop','wiggle','puff','jump'];
+ document.addEventListener('pointerdown',function(e){
+  if(focus.checked||reduced||!motion.checked)return;
+  if(e.target.closest('a,button,input,select,textarea,label,[role="button"],[contenteditable="true"]'))return;
+  for(var j=sprites.length-1;j>=0;j--){
+   var s=sprites[j],r=s.el.getBoundingClientRect();
+   if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){
+    s.react.classList.remove(...reactions);void s.react.offsetWidth;
+    var reaction=reactions[Math.floor(Math.random()*reactions.length)];
+    s.react.classList.add(reaction);
+    (function(el,name){setTimeout(function(){el.classList.remove(name)},650)})(s.react,reaction);
+    break;
+   }
+  }
+ },{passive:true});
+ relayout();
+})();
+</script>
+<!-- G851_BG_V3_HTML_END -->
+</body>
+</html>
