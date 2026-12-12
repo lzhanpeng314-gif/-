@@ -24,10 +24,28 @@ h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
 .meta b{color:var(--acc);font-size:14px;font-variant-numeric:tabular-nums}
 .meta .sep{color:#d8cfc2}
 
+/* ---- 顶部页导航（与站内其它页同一套：上一页 / 总目录 / 搜索 / 打印） ---- */
+.sticky{position:sticky;top:0;z-index:35;background:rgba(251,250,247,.97);
+        backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 0 4px;
+        padding:0 0 2px;transition:box-shadow .2s}
+.stickin{max-width:900px;margin:0 auto;padding:0 20px}
+.sticky.flash{box-shadow:0 0 0 2px rgba(140,74,47,.22)}
+.navrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0 6px;
+        border-bottom:1px dashed #e8e0d4;margin:0 0 6px}
+.navrow .grow{flex:1 1 auto;min-width:0}
+.nbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border:1px solid #d8cfc2;
+      border-radius:8px;background:#fff;color:#6d3a24;font-size:12.5px;font-family:inherit;
+      line-height:1.6;text-decoration:none;cursor:pointer;white-space:nowrap;
+      -webkit-tap-highlight-color:transparent}
+.nbtn:hover{border-color:var(--acc);background:#fdf7f1;color:var(--acc)}
+.nbtn:focus-visible{outline:2px solid rgba(140,74,47,.5);outline-offset:1px}
+.nbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.nbtn.home{font-weight:600}
+.navrow .hint{font-size:11.5px;color:var(--mut);white-space:nowrap}
+
 /* ---- 工具条 ---- */
-.tools{position:sticky;top:0;z-index:30;background:rgba(251,250,247,.97);
-       backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
-       padding:9px 0 7px;margin:0 0 4px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.tools{position:static;background:transparent;border-bottom:0;
+       padding:0;margin:0;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 #q{flex:1 1 210px;min-width:0;padding:8px 12px;border:1px solid #d8cfc2;border-radius:9px;
    font-size:14px;font-family:inherit;background:#fff;color:inherit}
 #q:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 2px rgba(140,74,47,.12)}
@@ -51,15 +69,15 @@ h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
 .ch{margin:0 0 34px}
 .ch>h2{font-size:19px;margin:26px 0 4px;padding:11px 14px;color:#6d3a24;
    background:linear-gradient(90deg,#f6efe6,rgba(255,255,255,0));border-left:4px solid var(--acc);
-   border-radius:7px 0 0 7px;line-height:1.5;scroll-margin-top:60px}
+   border-radius:7px 0 0 7px;line-height:1.5;scroll-margin-top:118px}
 .ch>h2 .cnt{font-size:12.5px;font-weight:400;color:var(--mut);margin-left:8px}
 .scope{margin:4px 14px 6px;font-size:13px;color:#6b6259;line-height:1.72}
 h3.sec{font-size:14px;color:#8c4a2f;margin:20px 0 8px;padding-left:9px;
-   border-left:2px solid #e3cdb8;letter-spacing:.2px;scroll-margin-top:60px}
+   border-left:2px solid #e3cdb8;letter-spacing:.2px;scroll-margin-top:112px}
 
 /* ---- 条目 ---- */
 .item{background:var(--card);border:1px solid var(--line);border-left:3px solid #cfc3b3;
-   border-radius:10px;margin:0 0 10px;overflow:hidden;scroll-margin-top:64px}
+   border-radius:10px;margin:0 0 10px;overflow:hidden;scroll-margin-top:120px}
 .item.key{border-left-color:var(--acc)}
 .item.done{opacity:.62}
 .item.flash{box-shadow:0 0 0 3px rgba(168,51,42,.18);border-left-color:var(--hot)}
@@ -139,7 +157,11 @@ body.nohit .empty{display:block}
 html[data-theme="dark"]{--bg:#16150f;--ink:#e8e2d6;--mut:#a49a8b;--line:#332f26;
    --card:#1d1b15;--soft:#232019;--hl:#4a3a1a}
 html[data-theme="dark"] body{background:#16150f;color:#e8e2d6}
-html[data-theme="dark"] .tools{background:rgba(22,21,15,.97)}
+html[data-theme="dark"] .sticky{background:rgba(22,21,15,.97);border-bottom-color:#332f26}
+html[data-theme="dark"] .navrow{border-bottom-color:#332f26}
+html[data-theme="dark"] .nbtn{background:#1d1b15;border-color:#3a3427;color:#d9b48d}
+html[data-theme="dark"] .nbtn:hover{background:#232019;border-color:#8c4a2f;color:#e8c9a8}
+html[data-theme="dark"] .nbtn.on{background:#8c4a2f;border-color:#8c4a2f;color:#fff}
 html[data-theme="dark"] .ih{background:#1d1b15}
 html[data-theme="dark"] .ih:hover{background:#232019}
 html[data-theme="dark"] .ch>h2{background:linear-gradient(90deg,#2a2419,rgba(29,27,21,0));
@@ -159,6 +181,7 @@ html[data-theme="dark"] .empty{background:#1d1b15;border-color:#3a3427;color:#a4
 
 @media(max-width:560px){
   .wrap{padding:0 13px 90px}
+  .stickin{padding:0 13px}
   h1{font-size:20px}
   .meta{gap:5px 12px;font-size:12px}
   .meta .sep{display:none}
@@ -170,15 +193,29 @@ html[data-theme="dark"] .empty{background:#1d1b15;border-color:#3a3427;color:#a4
   .lead{font-size:13.5px}
   ul.pts li{font-size:13.2px}
   .tools button{padding:6px 9px;font-size:12px}
+  .navrow{gap:5px;padding:7px 0 5px}
+  .nbtn{padding:4px 9px;font-size:12px}
+  .navrow .hint{display:none}
 }
 @media print{
-  body{background:#fff;font-size:10.7pt;line-height:1.55}
-  .tools,.toc,.back,.progline,.progtxt,#hit,.mk{display:none!important}
+  @page{size:A4;margin:13mm 12mm}
+  html,html[data-theme="dark"]{--bg:#fff;--ink:#111;--mut:#555;--line:#ccc;
+    --card:#fff;--soft:#f7f7f4;--hl:#fff3c4;--acc:#8c4a2f}
+  body{background:#fff;font-size:10.7pt;line-height:1.55;color:#111}
+  .sticky,.navrow,.nbtn,.tools,.toc,.back,.progline,.progtxt,#hit,.mk,#toTop,.empty{display:none!important}
   .wrap{max-width:100%;padding:0}
   .item{border:1px solid #ccc;page-break-inside:avoid;box-shadow:none}
   .item.fold .ib{display:block}
-  .ch>h2{page-break-after:avoid;background:none}
+  .item.done{opacity:1}
+  .ch>h2{page-break-after:avoid;background:none;color:#111}
+  h3.sec{page-break-after:avoid}
   .fml{background:#f7f7f4}
+  html[data-theme="dark"] .ih{background:#fff}
+  html[data-theme="dark"] .ih:hover{background:#fff}
+  html[data-theme="dark"] .chip{background:#f6f1e8;border-color:#e6dccd;color:#6d5a4a}
+  html[data-theme="dark"] .trap{background:#fff7ed;color:#5b4a33;border-left-color:#d97706}
+  html[data-theme="dark"] .scope,html[data-theme="dark"] .lead,
+  html[data-theme="dark"] ul.pts li,html[data-theme="dark"] .ex{color:#222}
 }
 
 </style>
@@ -196,13 +233,17 @@ html[data-theme="dark"] .empty{background:#1d1b15;border-color:#3a3427;color:#a4
 </script>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<a class="back" href="index.html">← 总目录</a>
-<h1>851 知识库 · 考纲知识点全表</h1>
-<div class="sub">物理光学 + 应用光学 · 按考纲 10 章排序 · 每条 = 定义 / 原理 + 核心公式 + 适用条件 + 真题锚点 + 易错提醒。与「按考点」「公式墙」分工：这里管<b>体系</b>，考点页管<b>索引</b>，公式墙管<b>速记</b>。</div>
-<div class="meta"><span>共 <b>10</b> 章 · <b>195</b> 条知识点</span><span class="sep">|</span><span>高频必背 <b>64</b> 条</span><span class="sep">|</span><span>真题锚点 <b>215</b> 处（2009–2026）</span><span class="sep">|</span><span>生成于 2026-12-12 10:16</span></div>
-</header>
+<div class="sticky" id="sticky">
+<div class="stickin">
+<div class="navrow">
+<a class="nbtn home" id="prevBtn" href="index.html" title="返回上一页（没有历史时回总目录）">← 上一页</a>
+<a class="nbtn home" href="index.html" title="回到 851 总目录">⌂ 返回总目录</a>
+<button class="nbtn" id="searchBtn" type="button" title="本页搜索：定位到搜索框（快捷键 /）">⌕ 搜索</button>
+<button class="nbtn" id="printBtn" type="button" title="打印整页 / 存成 PDF（自动展开全部条目、浅色版式）">打印 / 存 PDF</button>
+<span class="grow"></span>
+<span class="hint">共 195 条 · 按 / 搜索</span>
+<button class="nbtn" id="darkBtn" type="button" title="夜间 / 日间">☾ 夜间</button>
+</div>
 <div class="tools">
 <input id="q" type="search" placeholder="搜知识点 / 公式 / 年份题号（按 / 聚焦，Esc 清空）" autocomplete="off">
 <button data-f="all" class="on" type="button">全部</button>
@@ -212,6 +253,14 @@ html[data-theme="dark"] .empty{background:#1d1b15;border-color:#3a3427;color:#a4
 <button id="toggleAll" type="button">折叠全部</button>
 <span id="hit"></span>
 </div>
+</div>
+</div>
+<div class="wrap">
+<header class="top">
+<h1>851 知识库 · 考纲知识点全表</h1>
+<div class="sub">物理光学 + 应用光学 · 按考纲 10 章排序 · 每条 = 定义 / 原理 + 核心公式 + 适用条件 + 真题锚点 + 易错提醒。与「按考点」「公式墙」分工：这里管<b>体系</b>，考点页管<b>索引</b>，公式墙管<b>速记</b>。</div>
+<div class="meta"><span>共 <b>10</b> 章 · <b>195</b> 条知识点</span><span class="sep">|</span><span>高频必背 <b>64</b> 条</span><span class="sep">|</span><span>真题锚点 <b>215</b> 处（2009–2026）</span><span class="sep">|</span><span>生成于 2026-12-12 10:39</span></div>
+</header>
 <div class="progline"><i id="progbar"></i></div>
 <div class="progtxt" id="progtxt">已掌握 0 / 195 条</div>
 <nav class="toc"><a href="#ch1">第一章 · 光的电磁理论基础</a><a href="#ch2">第二章 · 光的干涉</a><a href="#ch3">第三章 · 光的衍射</a><a href="#ch4">第四章 · 光在各向异性介质中的传播特性</a><a href="#ch5">第五章 · 晶体的感应双折射</a><a href="#ch6">第六章 · 光的吸收、色散和散射</a><a href="#ch7">第七章 · 几何光学基础</a><a href="#ch8">第八章 · 理想光学系统</a><a href="#ch9">第九章 · 光学系统像差基础与光路计算</a><a href="#ch10">第十章 · 光学仪器</a></nav>
@@ -704,6 +753,67 @@ html[data-theme="dark"] .empty{background:#1d1b15;border-color:#3a3427;color:#a4
       el.classList.toggle('fold');
     });
   });
+
+  // ── 顶部页导航：上一页 / 总目录 / 搜索 / 打印·存PDF / 夜间 ──
+  var sticky = document.getElementById('sticky');
+  var prevBtn = document.getElementById('prevBtn');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function (e) {
+      // 有历史就真的返回；没有历史（直接打开 / 从 GitHub Pages 进来）就让它走 href
+      if (window.history.length > 1) { e.preventDefault(); window.history.back(); }
+    });
+  }
+  var searchBtn = document.getElementById('searchBtn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', function () {
+      if (!input) return;
+      try { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { input.scrollIntoView(); }
+      input.focus();
+      input.select();
+      if (sticky) {
+        sticky.classList.add('flash');
+        setTimeout(function () { sticky.classList.remove('flash'); }, 900);
+      }
+    });
+  }
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      // 打印前全部展开：存成 PDF 时不能只剩标题
+      items.forEach(function (el) { el.classList.remove('fold'); });
+      folded = false;
+      if (toggle) toggle.textContent = '折叠全部';
+      // 标题带上日期，存 PDF 的文件名好认
+      var old = document.title;
+      var d = new Date();
+      var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      document.title = '851知识库·考纲知识点全表·' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+      var restore = function () {
+        document.title = old;
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+      setTimeout(function () { window.print(); }, 80);
+    });
+  }
+  var darkBtn = document.getElementById('darkBtn');
+  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function paintDark() {
+    if (!darkBtn) return;
+    darkBtn.textContent = isDark() ? '☀ 日间' : '☾ 夜间';
+    darkBtn.classList.toggle('on', isDark());
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', isDark() ? '#16150f' : '#8c4a2f');
+  }
+  if (darkBtn) {
+    paintDark();
+    darkBtn.addEventListener('click', function () {
+      if (isDark()) document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('g851-theme', isDark() ? 'dark' : 'light'); } catch (e) {}
+      paintDark();
+    });
+  }
 
   // 掌握勾选
   items.forEach(function (el) {
