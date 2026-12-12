@@ -698,14 +698,15 @@ html.g851-ui:not(.g851-exam) body > .wrap > .q img{
   <div class="hd"><span class="tag">2015-4</span><span class="ttl">条纹清晰所允许的光源宽度最大值；屏上条纹间距</span><button class="g851-ai-btn g851-ai-mini" type="button" data-ai-tag="2015-4" data-ai-title="条纹清晰所允许的光源宽度最大值；屏上条纹间距" title="AI 讲这题">AI</button></div>
   <div class="stem">在杨氏干涉实验中，两个小孔间距为 1 mm，光源发光波长为 500 nm，离开两个小孔中点的距离为 500 mm，为了使观察屏上看到清晰条纹，求允许的光源宽度最大值，此时离开小孔 1 m 的观察屏上的条纹间距是多少？</div>
   <div class="ans">
-    <div class="step"><b class="n">1</b>光源宽度 b 在双孔处张角 b/l，空间相干宽度 = λl/b；要能看到条纹须 <i>d</i> &lt; λ<i>l</i>/<i>b</i>
-      <div class="eqb"><i>b</i><sub>max</sub> = <span class="frac"><span class="num">λ<i>l</i></span><span class="den"><i>d</i></span></span> = <span class="frac"><span class="num">500×10<sup>−9</sup> × 0.5</span><span class="den">1×10<sup>−3</sup></span></span> = 2.5×10<sup>−4</sup> m = <b>0.25 mm</b></div>
+    <div class="step"><b class="n">1</b>许可宽度 <i>b</i><sub>p</sub>：光源两边缘各成一套条纹，相对错开 <i>δ</i> = <i>bD</i>/<i>l</i>；要求错开不超过 1/4 个条纹间距（此时可见度 <i>V</i> ≈ 0.90，条纹仍清晰）
+      <div class="eqb"><i>b</i><sub>p</sub> = <span class="frac"><span class="num">λ<i>l</i></span><span class="den">4<i>d</i></span></span> = <span class="frac"><span class="num">500×10<sup>−9</sup> × 0.5</span><span class="den">4 × 1×10<sup>−3</sup></span></span> = 6.25×10<sup>−5</sup> m = <b>0.0625 mm</b> ≈ 0.06 mm</div>
+      <div class="eqb">（对照：临界宽度 <i>b</i><sub>c</sub> = λ<i>l</i>/<i>d</i> = <b>0.25 mm</b>，此时两边缘错开整整一个条纹间距、<i>V</i> = 0，条纹恰好消失）</div>
     </div>
     <div class="step"><b class="n">2</b>屏上条纹间距（D = 1 m）
       <div class="eqb">Δ<i>x</i> = <span class="frac"><span class="num"><i>D</i>λ</span><span class="den"><i>d</i></span></span> = <span class="frac"><span class="num">1 × 500×10<sup>−9</sup></span><span class="den">1×10<sup>−3</sup></span></span> = <b>0.5 mm</b></div>
     </div>
-    <div class="res">光源宽度最大 <b>0.25 mm</b>（超过则条纹对比度下降到看不清）；此时屏上条纹间距 <b>0.5 mm</b>。</div>
-    <details class="fold"><summary>延伸 · 点开</summary><div class="check"><b>物理含义</b>：光源越宽，它上面各点各自产生一套条纹、彼此错开，错开量达到<b>一个</b>条纹间距时对比度归零（<i>b</i><sub>max</sub> = λ<i>l</i>/<i>d</i>）。所以"光源宽度上限"与"条纹间距"是同一件事的两种说法。</div></details>
+    <div class="res">许可宽度最大 <b>0.0625 mm</b>（≈0.06 mm，即临界宽度 <i>b</i><sub>c</sub> = λ<i>l</i>/<i>d</i> = 0.25 mm 的 1/4）；此时屏上条纹间距 <b>0.5 mm</b>。</div>
+    <details class="fold"><summary>延伸 · 点开</summary><div class="check"><b>物理含义</b>：光源越宽，它上面各点各自产生一套条纹、彼此错开。两边缘的错开量 <i>δ</i> = <i>bD</i>/<i>l</i>，而条纹间距 Δ<i>x</i> = λ<i>D</i>/<i>d</i>，两者的比值 <i>δ</i>/Δ<i>x</i> = <i>bd</i>/(λ<i>l</i>) 与屏距 <i>D</i> 无关 —— 这是本题最容易看漏的一点。<br><b>临界宽度</b>：<i>δ</i> = Δ<i>x</i> 时两边缘条纹完全填平，<i>V</i> = 0，<i>b</i><sub>c</sub> = λ<i>l</i>/<i>d</i> = 0.25 mm，这是"条纹刚好消失"的极限。<br><b>许可宽度</b>：工程上要求"仍清晰"，取 <i>δ</i> ≤ Δ<i>x</i>/4，即 <i>b</i><sub>p</sub> = <i>b</i><sub>c</sub>/4 = 0.0625 mm。用可见度公式核对：<i>V</i> = |sin <i>u</i> / <i>u</i>|，<i>u</i> = π<i>bd</i>/(λ<i>l</i>)；<i>b</i> = <i>b</i><sub>c</sub>/4 时 <i>u</i> = π/4，<i>V</i> ≈ 0.90；<i>b</i> = <i>b</i><sub>c</sub> 时 <i>u</i> = π，<i>V</i> = 0。<br><b>作答口径</b>：本题问"清晰条纹所允许的最大宽度"，按许可宽度写 <b>0.0625 mm</b>（≈0.06 mm）；只有问"条纹刚开始消失的极限"才是 0.25 mm。两者差 4 倍，别混。</div></details>
     <span class="src">【真题 + 自算】</span>
   </div>
 </div>
