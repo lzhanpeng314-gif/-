@@ -1,4 +1,4 @@
-const CACHE = 'g851-inline-20261212kb2';
+const CACHE = 'g851-inline-20261213kb11';
 const CORE = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const CORE = [
   "记录.html",
   "专项卷.html",
   "qindex.js",
+  "navfix.js",
   "ai-common.js",
   "wrong-filter.js",
   "AI-笔记.html",
@@ -50,6 +51,20 @@ self.addEventListener('fetch', e => {
         return res;
       }).catch(() => caches.match(e.request, { ignoreSearch: true })
         .then(hit => hit || caches.match('index.html')))
+    );
+    return;
+  }
+
+  // navfix.js：网络优先。它是返回键的唯一依赖，缓存优先会让「改了却没生效」
+  if (/\/navfix\.js$/i.test(url.pathname)) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
     );
     return;
   }
