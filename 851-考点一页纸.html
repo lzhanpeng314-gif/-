@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>851 考点一页纸 · 物理光学与应用光学</title>
+<meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="西安电子科技大学 851 物理光学与应用光学 考点一页纸：10 章 123 条，速览 + 挖空检测。">
+<script>
+(function(){try{var t=localStorage.getItem('g851-theme');if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();
+</script>
+<style>
+:root{--bg:#fbfaf7;--ink:#1b1b1b;--mut:#6d6d6d;--line:#e3dfd7;--acc:#8c4a2f;
+      --card:#fff;--soft:#f6f2e9;--hot:#a8332a;--ok:#3f7a48;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:13.5px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+     -webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+button{font-family:inherit}
+
+/* ---------- 顶栏 ---------- */
+.sticky{position:sticky;top:0;z-index:40;background:rgba(251,250,247,.96);
+        backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.stickin{max-width:1360px;margin:0 auto;padding:7px 18px;display:flex;align-items:center;
+         gap:6px;flex-wrap:wrap}
+.nbtn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid #d8cfc2;
+      border-radius:8px;background:#fff;color:#6d3a24;font-size:12px;line-height:1.6;
+      text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.nbtn:hover{border-color:var(--acc);background:#fdf7f1;color:var(--acc)}
+.nbtn:focus-visible{outline:2px solid rgba(140,74,47,.45);outline-offset:1px}
+.seg{display:inline-flex;border:1px solid #d8cfc2;border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;color:#6d3a24;font-size:12px;padding:4px 13px;
+            cursor:pointer;line-height:1.6}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button:focus-visible{outline:2px solid rgba(140,74,47,.45);outline-offset:-2px}
+.grow{flex:1 1 auto;min-width:0}
+.navhint{font-size:11px;color:var(--mut);white-space:nowrap}
+
+/* ---------- 页头 ---------- */
+.wrap{max-width:1360px;margin:0 auto;padding:16px 18px 70px}
+.top{padding:6px 0 13px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:11.5px;letter-spacing:.14em;color:var(--mut);margin:0 0 5px}
+h1{font-size:26px;margin:0 0 5px;letter-spacing:.3px;line-height:1.3}
+.sub{margin:0 0 10px;color:var(--mut);font-size:13px;line-height:1.7}
+.sub b{color:var(--acc);font-variant-numeric:tabular-nums}
+.exam{display:flex;gap:8px;flex-wrap:wrap}
+.exam>div{background:var(--soft);border:1px solid var(--line);border-radius:9px;
+          padding:5px 11px;font-size:11.5px;color:#5a5148;line-height:1.55}
+.exam b{display:block;font-size:13px;color:var(--acc);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin:9px 0 0}
+.legend span{white-space:nowrap}
+.legend b{color:#8c4a2f;font-weight:600}
+.legend .st{color:#b8860b}
+.legend em{font-style:normal;background:#f5e9dc;color:#8c4a2f;border-radius:4px;padding:0 3px;
+           font-size:10px;font-variant-numeric:tabular-nums}
+
+/* ---------- 工具条 ---------- */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 2px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{padding:4px 11px;border:1px solid #d8cfc2;border-radius:8px;background:#fff;color:#6d3a24;
+      font-size:12px;cursor:pointer;white-space:nowrap}
+.fbtn i{font-style:normal;font-size:10.5px;opacity:.72;margin-left:3px;font-variant-numeric:tabular-nums}
+.fbtn:hover{border-color:var(--acc)}
+.fbtn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.prog{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:11.5px;color:var(--mut);
+      white-space:nowrap;font-variant-numeric:tabular-nums}
+.pl{width:120px;height:5px;background:#ece6dc;border-radius:3px;overflow:hidden}
+.pl i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a85a38,#8c4a2f);
+      transition:width .2s}
+
+/* ---------- 章节导航 ---------- */
+.toc{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.toc a{font-size:11.5px;padding:3px 9px;border-radius:11px;background:#fff;border:1px solid #e8e0d4;
+       color:#5a4a3c;text-decoration:none;white-space:nowrap;line-height:1.7}
+.toc a b{color:var(--acc);font-weight:700;margin-right:3px;font-variant-numeric:tabular-nums}
+.toc a:hover,.toc a.on{border-color:var(--acc);color:var(--acc);background:#fdf7f1}
+
+/* ---------- 卡片网格 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:12px;
+      align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden;
+      min-width:0;scroll-margin-top:62px;break-inside:avoid;page-break-inside:avoid}
+.card.hide{display:none}
+.chd{display:flex;align-items:center;gap:9px;padding:9px 12px 8px;
+     background:linear-gradient(90deg,#f6efe6,rgba(255,255,255,0));border-bottom:1px solid #f0e9dd}
+.chnum{font-size:17px;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;
+       letter-spacing:.5px;line-height:1}
+.chtx{flex:1 1 auto;min-width:0}
+.chtx h2{margin:0;font-size:14.5px;line-height:1.35;color:#6d3a24;font-weight:700}
+.chtx p{margin:1px 0 0;font-size:10.5px;color:var(--mut);line-height:1.4}
+.chcnt{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chcnt.all{color:var(--ok);font-weight:600}
+.how{margin:0;padding:6px 12px;font-size:11.5px;line-height:1.58;color:#7a6d5e;
+     background:#fffdf9;border-bottom:1px solid #f3eee6}
+
+/* ---------- 考点行 ---------- */
+.pts{list-style:none;margin:0;padding:0}
+.pt{display:flex;align-items:flex-start;gap:6px;padding:5px 10px 5px 8px;min-width:0;
+    border-top:1px dashed #f1ece3}
+.pt:first-child{border-top:0}
+.pt:hover{background:#fdfaf5}
+.hit{position:relative;flex:0 0 auto;width:14px;height:14px;margin-top:3px;cursor:pointer}
+.hit input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.hbox{display:block;width:14px;height:14px;border:1.3px solid #cfc3b2;border-radius:50%;
+      background:#fff;color:transparent;font-size:9px;line-height:12px;text-align:center;font-style:normal}
+.hit input:checked + .hbox{background:var(--ok);border-color:var(--ok);color:#fff}
+.hit input:focus-visible + .hbox{outline:2px solid rgba(140,74,47,.4);outline-offset:1px}
+.qi{flex:0 0 auto;font-size:10.5px;color:#b3a795;font-variant-numeric:tabular-nums;
+    margin-top:2px;min-width:15px;text-align:right}
+.pb{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;
+    column-gap:5px;row-gap:1px}
+.qt{flex:0 0 auto;font-weight:600;font-size:12.5px;color:#2b2b2b;white-space:nowrap}
+.qt::after{content:" →";color:#cdbfab;font-weight:400}
+.pt.k .qt::before{content:"★";color:#b8860b;font-size:9.5px;margin-right:2px;vertical-align:1px}
+.a{flex:1 1 150px;min-width:0;font-size:12.5px;line-height:1.62;color:#4a4137;
+   word-break:break-word;overflow-wrap:anywhere}
+.yrs{flex:0 0 auto;display:flex;gap:2px;margin-top:3px}
+.yrs i{font-style:normal;font-size:9.5px;line-height:1.35;background:#f5e9dc;color:#8c4a2f;
+       border-radius:4px;padding:1px 3px;font-variant-numeric:tabular-nums}
+
+/* 已会 */
+.pt.ok{box-shadow:inset 2px 0 0 #a9c3ab}
+.pt.ok .qt{color:#7f8f7c}
+.pt.ok .a{opacity:.6}
+.pt.ok .hbox{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* ---------- 检测模式：挖空 ---------- */
+body.detect .pt{cursor:pointer}
+body.detect .pt:not(.show) .a{position:relative;color:transparent!important;background:#f2ede4;
+   border-radius:5px;box-shadow:inset 0 -1px 0 #ded4c3;min-height:1.62em;
+   -webkit-user-select:none;user-select:none}
+body.detect .pt:not(.show) .a *{color:transparent!important;border-color:transparent!important}
+body.detect .pt:not(.show) .a::after{content:"点一下对答案";position:absolute;left:6px;top:0;
+   color:#a3927d;font-size:10.5px;line-height:1.95;letter-spacing:.02em;white-space:nowrap}
+body.detect .pt.show .a{background:#fff6cf;border-radius:5px;box-shadow:inset 0 0 0 1px #f0dca2}
+
+/* ---------- 过滤 ---------- */
+body.only-new .pt:not(.y3){display:none}
+body.only-un .pt.ok{display:none}
+
+/* ---------- 抽查闪烁 ---------- */
+@keyframes pflash{0%{background:#fff3c4}100%{background:transparent}}
+.pt.flash{animation:pflash 1.5s ease}
+
+/* ---------- 提示条 ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);background:#2b241c;
+   color:#f6efe4;font-size:12.5px;padding:8px 14px;border-radius:10px;z-index:80;max-width:88vw;
+   line-height:1.6;box-shadow:0 8px 26px rgba(40,25,12,.32);opacity:0;pointer-events:none;
+   transition:opacity .18s,transform .18s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:12px;
+      color:var(--mut);line-height:1.85}
+.foot b{color:#5a5148}
+.foot p{margin:0 0 6px}
+.foot a{color:var(--acc)}
+
+/* ---------- 暗色 ---------- */
+html[data-theme="dark"]{--bg:#16150f;--ink:#e8e2d6;--mut:#a49a8b;--line:#332f26;
+   --card:#1d1b15;--soft:#232019;--acc:#d9b48d;--ok:#7fa886}
+html[data-theme="dark"] body{background:#16150f;color:#e8e2d6}
+html[data-theme="dark"] .sticky{background:rgba(22,21,15,.96);border-bottom-color:#332f26}
+html[data-theme="dark"] .nbtn,html[data-theme="dark"] .seg{background:#1d1b15;
+   border-color:#3a3427;color:#d9b48d}
+html[data-theme="dark"] .nbtn:hover{background:#232019;border-color:#8c4a2f;color:#e8c9a8}
+html[data-theme="dark"] .seg button{color:#d9b48d}
+html[data-theme="dark"] .seg button.on{background:#8c4a2f;color:#fff}
+html[data-theme="dark"] .exam>div{background:#232019;border-color:#332f26;color:#c9bda9}
+html[data-theme="dark"] .card{background:#1d1b15}
+html[data-theme="dark"] .chd{background:linear-gradient(90deg,#2a2419,rgba(29,27,21,0));
+   border-bottom-color:#332f26}
+html[data-theme="dark"] .chtx h2{color:#e3c9ae}
+html[data-theme="dark"] .how{background:#201d16;border-bottom-color:#332f26;color:#a49a8b}
+html[data-theme="dark"] .pt{border-top-color:#2a261e}
+html[data-theme="dark"] .pt:hover{background:#232019}
+html[data-theme="dark"] .qt{color:#e6dfd2}
+html[data-theme="dark"] .a{color:#cfc6b6}
+html[data-theme="dark"] .yrs i{background:#2a2419;color:#d9b48d}
+html[data-theme="dark"] .fbtn,html[data-theme="dark"] .toc a{background:#1d1b15;
+   border-color:#332f26;color:#cfc3ae}
+html[data-theme="dark"] .fbtn.on{background:#8c4a2f;border-color:#8c4a2f;color:#fff}
+html[data-theme="dark"] .toc a:hover,html[data-theme="dark"] .toc a.on{background:#232019}
+html[data-theme="dark"] .pl{background:#2a251c}
+html[data-theme="dark"] .hbox{background:#1d1b15;border-color:#4a4437}
+html[data-theme="dark"] body.detect .pt:not(.show) .a{background:#26221a;
+   box-shadow:inset 0 -1px 0 #3a3427}
+html[data-theme="dark"] body.detect .pt:not(.show) .a::after{color:#8f816d}
+html[data-theme="dark"] body.detect .pt.show .a{background:#3a3016;
+   box-shadow:inset 0 0 0 1px #5a4a1f}
+html[data-theme="dark"] .foot b{color:#c9bda9}
+
+/* ---------- 窄屏 ---------- */
+@media(max-width:720px){
+  .stickin{padding:6px 10px;gap:5px}
+  .wrap{padding:12px 12px 60px}
+  h1{font-size:21px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .navhint{display:none}
+  .nbtn{padding:4px 8px;font-size:11.5px}
+  .seg button{padding:4px 10px;font-size:11.5px}
+  .prog{margin-left:0;width:100%}
+  .pl{flex:1 1 auto;width:auto}
+  .exam{gap:6px}
+  .exam>div{flex:1 1 46%;min-width:0}
+  .legend{gap:6px 12px;font-size:11px}
+  .foot{font-size:11.5px}
+}
+
+/* ---------- 打印：A4 横向一页 ---------- */
+@page{size:A4 landscape;margin:6mm}
+@media print{
+  html,html[data-theme="dark"]{--bg:#fff;--ink:#111;--mut:#444;--line:#bbb;--card:#fff;
+    --soft:#f6f6f3;--acc:#7a3f26;--ok:#3f7a48}
+  body{background:#fff!important;color:#111!important;font-size:6.6pt;line-height:1.32}
+  .sticky,.bar,.toc,.legend,.toast,.noprint{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .top{border-bottom:.8pt solid #111;padding:0 0 1.2mm}
+  .kicker{font-size:5.4pt;margin:0 0 .4mm}
+  .top h1{font-size:12.5pt;margin:0 0 .4mm}
+  .sub{font-size:5.6pt;margin:0 0 .8mm}
+  .exam{display:flex;gap:1.6mm;flex-wrap:nowrap}
+  .exam>div{padding:.5mm 1mm;font-size:5pt;border:.3pt solid #bbb;border-radius:.8mm;
+     background:#f6f6f3!important;color:#333!important}
+  .exam b{font-size:5.6pt;color:#7a3f26!important}
+  .grid{display:block;columns:4;column-gap:2.2mm}
+  .card{border:.35pt solid #aaa;border-radius:.8mm;margin:0 0 1.3mm;break-inside:avoid;
+     page-break-inside:avoid}
+  .chd{padding:.5mm .9mm;border-bottom:.3pt solid #ccc;background:#f3f0e9!important}
+  .chnum{font-size:7.4pt}
+  .chtx h2{font-size:6.4pt}
+  .chtx p,.chcnt{font-size:4.6pt}
+  .how{padding:.35mm .9mm;font-size:4.9pt;border-bottom:.25pt dotted #ccc;
+     background:#fff!important;color:#444!important}
+  .pt{padding:.28mm .7mm;border-top:.25pt dotted #ddd;gap:.5mm}
+  .hit,.qi{display:none!important}
+  .qt{font-size:5.7pt}
+  .a{font-size:5.5pt;color:#111!important;opacity:1!important;
+     -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .yrs i{font-size:4.3pt;background:#eee!important;color:#333!important;padding:0 1px}
+  body.detect .pt:not(.show) .a,body.detect .pt:not(.show) .a *{
+     color:#111!important;-webkit-text-fill-color:#111!important;
+     background:transparent!important;box-shadow:none!important;text-shadow:none!important;
+     border-color:currentColor!important;min-height:0}
+  body.detect .pt:not(.show) .a::after{content:none!important}
+  .pt.ok .a{opacity:1!important}
+  .foot{font-size:4.6pt;margin-top:1mm;padding-top:.8mm;border-top:.3pt solid #bbb;
+     line-height:1.5}
+  .foot p{margin:0 0 .4mm}
+}
+</style>
+</head>
+<body>
+<div class="sticky">
+<div class="stickin">
+<button type="button" class="nbtn" id="bBack" title="有历史就返回，没有就回总目录">← 上一页</button>
+<a class="nbtn" href="index.html">⌂ 总目录</a>
+<a class="nbtn" href="851-知识库.html">▤ 知识库</a>
+<span class="grow"></span>
+<div class="seg" role="group" aria-label="模式"><button type="button" id="bSkim" class="on" title="显示全部答案">速览</button><button type="button" id="bDetect" title="遮住答案，点一行翻面">检测</button></div>
+<button type="button" class="nbtn" id="bPick" title="随机抽一条没打勾的">🎲 抽查</button>
+<button type="button" class="nbtn" id="bPrint" title="打印（A4 横向；先点「近三年」正好一页）">🖨 打印</button>
+<button type="button" class="nbtn" id="bTheme" title="浅色 / 深色">☾</button>
+<span class="navhint">打勾只存本机</span>
+</div>
+</div>
+<div class="wrap">
+<header class="top">
+<div class="kicker">西安电子科技大学 · 851 物理光学与应用光学 · 2027 考研</div>
+<h1>考点一页纸 <span style="font-size:13px;font-weight:400;color:var(--mut)">速览 · 挖空检测</span></h1>
+<p class="sub">10 章 <b>123</b> 条考点一屏速览：先「速览」过一遍，再切「检测」把答案遮住，点一行翻面核对；带 <b>24 / 25 / 26</b> 的是近三年真题出现过的 <b>62</b> 条。</p>
+<div class="exam">
+<div><b>150 分 · 180 分钟</b><span>闭卷</span></div>
+<div><b>物理光学 90</b><span>简答 5×6＝30 · 计算 6 题 60</span></div>
+<div><b>应用光学 60</b><span>简答 4×5＝20 · 计算 4×10＝40</span></div>
+<div><b>考纲分值</b><span>一~五 15 分 · 六 5 分 · 七~十 15 分</span></div>
+</div>
+<div class="legend">
+<span class="st">★</span><span><b>必背</b>（知识库高频标记）</span>
+<span><em>26</em> <em>25</em> <em>24</em> 真题年份</span>
+<span>○ 打勾＝已会（存本机，可重置）</span>
+<span>点「检测」遮答案 · 点「抽查」随机考一条</span>
+</div>
+</header>
+<div class="bar">
+<div class="filters" role="group" aria-label="筛选"><button type="button" class="fbtn on" data-only="all">全部<i>123</i></button><button type="button" class="fbtn" data-only="new">近三年<i>62</i></button><button type="button" class="fbtn" data-only="un">未会<i id="unN">123</i></button></div>
+<div class="prog"><div class="pl"><i id="pbar"></i></div><span id="ptx">已会 0 / 123</span></div>
+</div>
+<nav class="toc" id="toc" aria-label="章节跳转">
+<a href="#ch1"><b>01</b>电磁理论基础</a>
+<a href="#ch2"><b>02</b>光的干涉</a>
+<a href="#ch3"><b>03</b>光的衍射</a>
+<a href="#ch4"><b>04</b>各向异性晶体</a>
+<a href="#ch5"><b>05</b>感应双折射</a>
+<a href="#ch6"><b>06</b>吸收·色散·散射</a>
+<a href="#ch7"><b>07</b>几何光学</a>
+<a href="#ch8"><b>08</b>理想光学系统</a>
+<a href="#ch9"><b>09</b>像差与光路</a>
+<a href="#ch10"><b>10</b>光学仪器</a>
+</nav>
+<main class="grid">
+<section class="card" id="ch1" data-ch="ch1">
+  <div class="chd"><span class="chnum">01</span><div class="chtx"><h2>光的电磁理论基础</h2><p>物理光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch1">0/14</span></div>
+  <p class="how">简答：衰逝波、影响反射率的因素；计算：<i>r</i><sub><i>s</i></sub>/<i>r</i><sub><i>p</i></sub>、偏振态、全反射</p>
+  <ul class="pts">
+<li class="pt k" id="c1-1" data-id="c1-1" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">麦克斯韦组</span><span class="a">∇×<b>E</b>=−<span class="frac"><span class="num">∂<b>B</b></span><span class="den">∂ <i>t</i></span></span>，∇×<b>H</b>=<b>J</b>+<span class="frac"><span class="num">∂<b>D</b></span><span class="den">∂ <i>t</i></span></span>，∇·<b>D</b>=<i>ρ</i>，∇·<b>B</b>=0</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c1-2" data-id="c1-2" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">光强</span><span class="a"><i>I</i>=<span class="frac"><span class="num">1</span><span class="den">2</span></span><i>ε</i><sub>0</sub><i>c</i><i>n</i><i>E</i><sub>0</sub><sup>2</sup>；跨介质比较别漏 <i>n</i></span></div><span class="yrs"></span></li>
+<li class="pt k" id="c1-3" data-id="c1-3" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">平面波</span><span class="a"><b>E</b>=<b>E</b><sub>0</sub><i>e</i><sup><i>i</i>(<b>k</b>·<b>r</b>−<i>ω</i> <i>t</i>)</sup>；<b>E</b>⊥<b>B</b>⊥<b>k</b> 且同相</span></div><span class="yrs"></span></li>
+<li class="pt" id="c1-4" data-id="c1-4" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">相速/群速</span><span class="a"><i>v</i>=<span class="frac"><span class="num"><i>c</i></span><span class="den"><i>n</i></span></span>，<i>v</i><sub><i>g</i></sub>=<span class="frac"><span class="num"><i>d</i><i>ω</i></span><span class="den"><i>d</i><i>k</i></span></span>；正常色散 <i>v</i><sub><i>g</i></sub>&lt;<i>v</i></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c1-5" data-id="c1-5" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">菲涅耳系数</span><span class="a"><i>r</i><sub><i>s</i></sub>=<span class="frac"><span class="num"><i>n</i><sub>1</sub><span class="fn">cos</span><i>θ</i><sub>1</sub>−<i>n</i><sub>2</sub><span class="fn">cos</span><i>θ</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub><span class="fn">cos</span><i>θ</i><sub>1</sub>+<i>n</i><sub>2</sub><span class="fn">cos</span><i>θ</i><sub>2</sub></span></span>，<i>r</i><sub><i>p</i></sub>=<span class="frac"><span class="num"><i>n</i><sub>2</sub><span class="fn">cos</span><i>θ</i><sub>1</sub>−<i>n</i><sub>1</sub><span class="fn">cos</span><i>θ</i><sub>2</sub></span><span class="den"><i>n</i><sub>2</sub><span class="fn">cos</span><i>θ</i><sub>1</sub>+<i>n</i><sub>1</sub><span class="fn">cos</span><i>θ</i><sub>2</sub></span></span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c1-6" data-id="c1-6" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">反射率/透射率</span><span class="a"><i>R</i>=|<i>r</i>|<sup>2</sup>，<i>T</i>=<span class="frac"><span class="num"><i>n</i><sub>2</sub><span class="fn">cos</span><i>θ</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub><span class="fn">cos</span><i>θ</i><sub>1</sub></span></span>|<i>t</i>|<sup>2</sup>，<i>R</i>+<i>T</i>=1</span></div><span class="yrs"><i>25</i><i>26</i></span></li>
+<li class="pt k" id="c1-7" data-id="c1-7" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">布儒斯特角</span><span class="a"><span class="fn">tan</span><i>θ</i><sub><i>B</i></sub>=<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>；反射光只含 <i>s</i> 分量（全偏振），透射光部分偏振</span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k y3" id="c1-8" data-id="c1-8" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">全反射</span><span class="a"><span class="fn">sin</span><i>θ</i><sub><i>c</i></sub>=<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>（<i>n</i><sub>1</sub>&gt;<i>n</i><sub>2</sub>）；<i>θ</i><sub>1</sub>&gt;<i>θ</i><sub><i>c</i></sub> 时 <i>R</i>=1</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c1-9" data-id="c1-9" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">衰逝波</span><span class="a">穿透深度 <i>d</i>=<span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>π</i><span class="sqrt">√<span class="rad"><i>n</i><sub>1</sub><sup>2</sup><span class="fn">sin</span><sup>2</sup><i>θ</i><sub>1</sub>−<i>n</i><sub>2</sub><sup>2</sup></span></span></span></span>；沿法向平均能流为零</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c1-10" data-id="c1-10" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">半波损失</span><span class="a"><i>n</i><sub>1</sub>&lt;<i>n</i><sub>2</sub> 反射有 <i>π</i> 突变，<i>n</i><sub>1</sub>&gt;<i>n</i><sub>2</sub> 没有；透射永不突变</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k" id="c1-11" data-id="c1-11" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">马吕斯定律</span><span class="a"><i>I</i>=<i>I</i><sub>0</sub><span class="fn">cos</span><sup>2</sup><i>α</i>；自然光过第一片 <i>I</i>=<span class="frac"><span class="num">1</span><span class="den">2</span></span><i>I</i><sub>0</sub></span></div><span class="yrs"></span></li>
+<li class="pt" id="c1-12" data-id="c1-12" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">偏振度</span><span class="a"><i>P</i>=<span class="frac"><span class="num"><i>I</i><sub><span class="fn">max</span></sub>−<i>I</i><sub><span class="fn">min</span></sub></span><span class="den"><i>I</i><sub><span class="fn">max</span></sub>+<i>I</i><sub><span class="fn">min</span></sub></span></span>；自然光 <i>P</i>=0，线偏振 <i>P</i>=1</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c1-13" data-id="c1-13" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-13" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">13</span><div class="pb"><span class="qt">反射后偏振态</span><span class="a">分解 <i>s</i>/<i>p</i> → 算 <i>r</i><sub><i>s</i></sub>,<i>r</i><sub><i>p</i></sub> → 比模与相位 → 定椭圆与旋向（<i>r</i><sub><i>s</i></sub><i>r</i><sub><i>p</i></sub>&lt;0 反转，迎光看）</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt" id="c1-14" data-id="c1-14" data-ch="ch1"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c1-14" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">14</span><div class="pb"><span class="qt">全反射相移</span><span class="a"><span class="fn">tan</span><span class="frac"><span class="num"><i>δ</i><sub><i>s</i></sub></span><span class="den">2</span></span>=−<span class="frac"><span class="num"><span class="sqrt">√<span class="rad"><span class="fn">sin</span><sup>2</sup><i>θ</i><sub>1</sub>−(<i>n</i><sub>2</sub>/<i>n</i><sub>1</sub>)<sup>2</sup></span></span></span><span class="den"><span class="fn">cos</span><i>θ</i><sub>1</sub></span></span>；<i>δ</i><sub><i>p</i></sub>−<i>δ</i><sub><i>s</i></sub>≠0 使线偏变椭圆</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+<section class="card" id="ch2" data-ch="ch2">
+  <div class="chd"><span class="chnum">02</span><div class="chtx"><h2>光的干涉</h2><p>物理光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch2">0/14</span></div>
+  <p class="how">双缝、薄膜、F-P 三件套；24–26 连考条纹平移、可见度、F-P 与光栅对比</p>
+  <ul class="pts">
+<li class="pt k y3" id="c2-1" data-id="c2-1" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">相干条件</span><span class="a">频率相同、振动不垂直、相位差恒定；工程上 <i>Γ</i>≤ <i>L</i><sub><i>c</i></sub>、<i>a</i><i>d</i>≤<i>λ</i> <i>R</i></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c2-2" data-id="c2-2" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">双光束光强</span><span class="a"><i>I</i>=<i>I</i><sub>1</sub>+<i>I</i><sub>2</sub>+2<span class="sqrt">√<span class="rad"><i>I</i><sub>1</sub><i>I</i><sub>2</sub></span></span><span class="fn">cos</span><i>δ</i>，<i>K</i>=<span class="frac"><span class="num">2<span class="sqrt">√<span class="rad"><i>I</i><sub>1</sub><i>I</i><sub>2</sub></span></span></span><span class="den"><i>I</i><sub>1</sub>+<i>I</i><sub>2</sub></span></span></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c2-3" data-id="c2-3" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">对比度三因子</span><span class="a"><i>K</i>=<i>K</i><sub>0</sub>|<span class="fn">cos</span><i>θ</i>|<span class="sp1"></span>|<i>γ</i><sub>12</sub>|；谱宽、源宽都按 |<span class="frac"><span class="num"><span class="fn">sin</span> <i>u</i></span><span class="den"><i>u</i></span></span>| 降</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c2-4" data-id="c2-4" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">时间相干</span><span class="a"><i>L</i><sub><i>c</i></sub>=<span class="frac"><span class="num"><i>λ</i><sup>2</sup></span><span class="den"><i>Δ</i><i>λ</i></span></span>，<i>u</i>=<span class="frac"><span class="num"><i>π</i><i>Δ</i><i>λ</i><i>Γ</i></span><span class="den"><i>λ</i><sup>2</sup></span></span></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c2-5" data-id="c2-5" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">空间相干</span><span class="a">临界宽度 <i>b</i><sub><i>c</i></sub>=<span class="frac"><span class="num"><i>λ</i> <i>R</i></span><span class="den"><i>d</i></span></span>（圆源 1.22<span class="frac"><span class="num"><i>λ</i> <i>R</i></span><span class="den"><i>d</i></span></span>）；相干孔径 <i>d</i><sub><i>c</i></sub>=<span class="frac"><span class="num"><i>λ</i> <i>R</i></span><span class="den"><i>a</i></span></span></span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k" id="c2-6" data-id="c2-6" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">杨氏双缝</span><span class="a"><i>Γ</i>=<span class="frac"><span class="num"><i>d</i><i>x</i></span><span class="den"><i>D</i></span></span>，<i>Δ</i> <i>x</i>=<span class="frac"><span class="num"><i>λ</i> <i>D</i></span><span class="den"><i>d</i></span></span>，<i>x</i><sub><i>m</i></sub>=<i>m</i><span class="frac"><span class="num"><i>λ</i> <i>D</i></span><span class="den"><i>d</i></span></span></span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt y3" id="c2-7" data-id="c2-7" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">插片/点源平移</span><span class="a">插片 <i>Δ</i> <i>N</i>=<span class="frac"><span class="num">(<i>n</i>−1)<i>t</i></span><span class="den"><i>λ</i></span></span>；源横移 <i>y</i><sub>0</sub>，条纹反向移 <span class="frac"><span class="num"><i>y</i><sub>0</sub><i>D</i></span><span class="den"><i>l</i></span></span></span></div><span class="yrs"><i>24</i><i>25</i></span></li>
+<li class="pt k y3" id="c2-8" data-id="c2-8" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">等倾干涉</span><span class="a"><i>Γ</i>=2<i>n</i><i>h</i><span class="fn">cos</span><i>θ</i><sub>2</sub>+<span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span>（按两侧折射率判半波）；中心级次最高</span></div><span class="yrs"><i>26</i><i>25</i></span></li>
+<li class="pt k" id="c2-9" data-id="c2-9" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">劈尖等厚</span><span class="a"><i>e</i>=<span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>n</i><i>α</i></span></span>，<i>h</i><sub><i>N</i></sub>=<span class="frac"><span class="num"><i>N</i><i>λ</i></span><span class="den">2<i>n</i></span></span>；棱边为暗纹</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c2-10" data-id="c2-10" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">牛顿环</span><span class="a"><i>r</i><sub><i>k</i></sub>=<span class="sqrt">√<span class="rad"><span class="frac"><span class="num"><i>k</i><i>λ</i> <i>R</i></span><span class="den"><i>n</i></span></span></span></span>（暗环，中心暗）；<i>R</i>=<span class="frac"><span class="num"><i>D</i><sub><i>m</i></sub><sup>2</sup>−<i>D</i><sub><i>k</i></sub><sup>2</sup></span><span class="den">4(<i>m</i>−<i>k</i>)<i>λ</i></span></span></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c2-11" data-id="c2-11" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">增透/增反膜</span><span class="a">增透 <i>n</i><i>h</i>=<span class="frac"><span class="num"><i>λ</i></span><span class="den">4</span></span>、<i>n</i>=<span class="sqrt">√<span class="rad"><i>n</i><sub>0</sub><i>n</i><sub><i>s</i></sub></span></span>；增反用 <span class="frac"><span class="num"><i>λ</i></span><span class="den">4</span></span> 高 <i>n</i> 膜</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c2-12" data-id="c2-12" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">迈克尔逊</span><span class="a"><i>Δ</i> <i>d</i>=<i>Δ</i> <i>N</i><span class="frac"><span class="num"><i>λ</i></span><span class="den">2</span></span>；插片 <i>Δ</i> <i>N</i>=<span class="frac"><span class="num">2(<i>n</i>−1)<i>t</i></span><span class="den"><i>λ</i></span></span></span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c2-13" data-id="c2-13" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-13" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">13</span><div class="pb"><span class="qt">F-P 透射</span><span class="a"><i>I</i><sub><i>T</i></sub>=<span class="frac"><span class="num"><i>I</i><sub>0</sub></span><span class="den">1+<i>F</i><span class="fn">sin</span><sup>2</sup>(<i>δ</i>/2)</span></span>，<i>F</i>=<span class="frac"><span class="num">4<i>R</i></span><span class="den">(1−<i>R</i>)<sup>2</sup></span></span>，精细度 <i>N</i>=<span class="frac"><span class="num"><i>π</i><span class="sqrt">√<span class="rad"> </span></span><i>R</i></span><span class="den">1−<i>R</i></span></span></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c2-14" data-id="c2-14" data-ch="ch2"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c2-14" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">14</span><div class="pb"><span class="qt">F-P 分辨</span><span class="a"><i>Δ</i><i>λ</i><sub><i>F</i></sub>=<span class="frac"><span class="num"><i>λ</i><sup>2</sup></span><span class="den">2<i>n</i><i>h</i></span></span>，<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>δ</i><i>λ</i></span></span>=<i>m</i><i>N</i>；F-P 小范围高分辨，光栅大范围</span></div><span class="yrs"><i>25</i></span></li>
+  </ul>
+</section>
+<section class="card" id="ch3" data-ch="ch3">
+  <div class="chd"><span class="chnum">03</span><div class="chtx"><h2>光的衍射</h2><p>物理光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch3">0/13</span></div>
+  <p class="how">光栅设计、分辨本领年年考；波带片、圆屏、巴俾涅是简答常客</p>
+  <ul class="pts">
+<li class="pt k" id="c3-1" data-id="c3-1" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">惠更斯-菲涅耳</span><span class="a"><i>E</i>(<i>P</i>)=<span class="op"><span class="osym">∬</span><span class="lims"><sub><i>Σ</i></sub></span></span><span class="frac"><span class="num"><i>K</i>(<i>θ</i>)</span><span class="den"><i>r</i></span></span><i>a</i>(<i>Q</i>)<i>e</i><sup>−<i>i</i><i>k</i><i>r</i></sup><i>d</i><i>S</i>：子波相干叠加，1/<i>r</i> 与相位因子都要写</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c3-2" data-id="c3-2" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">两类衍射</span><span class="a"><i>N</i><sub><i>F</i></sub>=<span class="frac"><span class="num"><i>a</i><sup>2</sup></span><span class="den"><i>λ</i> <i>z</i></span></span>；<i>z</i>≫<span class="frac"><span class="num"><i>a</i><sup>2</sup></span><span class="den"><i>λ</i></span></span> 夫琅禾费，<i>z</i>≪ 菲涅耳</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c3-3" data-id="c3-3" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">半波带法</span><span class="a">圆孔露奇数带→轴上亮、偶数带→暗；圆屏轴上恒为亮点（泊松斑）</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c3-4" data-id="c3-4" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">波带片</span><span class="a"><i>r</i><sub><i>k</i></sub><sup>2</sup>=<i>k</i><i>λ</i> <i>f</i>；多焦点、衍射聚焦、色差大——与折射透镜的本质区别</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c3-5" data-id="c3-5" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">单缝衍射</span><span class="a">暗纹 <i>a</i><span class="fn">sin</span><i>θ</i>=<i>k</i><i>λ</i>；中央明纹宽 <i>Δ</i> <i>x</i><sub>0</sub>=<span class="frac"><span class="num">2<i>λ</i> <i>f</i></span><span class="den"><i>a</i></span></span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c3-6" data-id="c3-6" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">艾里斑</span><span class="a"><i>θ</i><sub>1</sub>=1.22<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>D</i></span></span>，<i>r</i><sub>1</sub>=1.22<span class="frac"><span class="num"><i>λ</i> <i>f</i></span><span class="den"><i>D</i></span></span>；约 84% 能量</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c3-7" data-id="c3-7" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">瑞利判据</span><span class="a"><i>θ</i><sub><span class="fn">min</span></sub>=1.22<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>D</i></span></span>；显微镜 <i>δ</i>=<span class="frac"><span class="num">0.61<i>λ</i></span><span class="den"><i>N</i><i>A</i></span></span>，<i>N</i><i>A</i>=<i>n</i><span class="fn">sin</span> <i>u</i></span></div><span class="yrs"><i>26</i><i>25</i><i>24</i></span></li>
+<li class="pt k" id="c3-8" data-id="c3-8" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">光栅方程</span><span class="a"><i>d</i><span class="fn">sin</span><i>θ</i>=<i>m</i><i>λ</i>；斜入射 <i>d</i>(<span class="fn">sin</span><i>θ</i>±<span class="fn">sin</span><i>θ</i><sub>0</sub>)=<i>m</i><i>λ</i>（同侧取 +）</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c3-9" data-id="c3-9" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">缺级</span><span class="a"><span class="frac"><span class="num"><i>d</i></span><span class="den"><i>a</i></span></span>=<span class="frac"><span class="num"><i>m</i></span><span class="den"><i>k</i><span class="pr">′</span></span></span>⇒ <i>m</i>=<span class="frac"><span class="num"><i>d</i></span><span class="den"><i>a</i></span></span><i>k</i><span class="pr">′</span>；<i>d</i>=4<i>a</i> 缺 ±4,±8⋯</span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k y3" id="c3-10" data-id="c3-10" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">色散/分辨</span><span class="a"><i>D</i>=<span class="frac"><span class="num"><i>d</i><i>θ</i></span><span class="den"><i>d</i><i>λ</i></span></span>=<span class="frac"><span class="num"><i>m</i></span><span class="den"><i>d</i><span class="fn">cos</span><i>θ</i></span></span>，<i>R</i>=<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>Δ</i><i>λ</i></span></span>=<i>m</i><i>N</i></span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt" id="c3-11" data-id="c3-11" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">光栅自由光谱</span><span class="a"><i>Δ</i><i>λ</i><sub><i>F</i></sub>=<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>m</i></span></span>；重叠判据 <i>m</i><i>λ</i><sub><span class="fn">max</span></sub>=(<i>m</i>+1)<i>λ</i><sub><span class="fn">min</span></sub></span></div><span class="yrs"></span></li>
+<li class="pt" id="c3-12" data-id="c3-12" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">巴俾涅原理</span><span class="a">互补屏的衍射光强相同（除零级）；可用于测细丝、小孔直径</span></div><span class="yrs"></span></li>
+<li class="pt" id="c3-13" data-id="c3-13" data-ch="ch3"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c3-13" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">13</span><div class="pb"><span class="qt">多缝主极大</span><span class="a">主极大半角宽 <i>Δ</i><i>θ</i>=<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>N</i><i>d</i><span class="fn">cos</span><i>θ</i></span></span>；<i>N</i> 越大越锐</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+<section class="card" id="ch4" data-ch="ch4">
+  <div class="chd"><span class="chnum">04</span><div class="chtx"><h2>光在各向异性介质中的传播特性</h2><p>物理光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch4">0/12</span></div>
+  <p class="how">波片判偏振态、棱镜光路、<i>n</i><sub><i>e</i></sub>(<i>θ</i>)；2026 考偏振棱镜夹角</p>
+  <ul class="pts">
+<li class="pt k y3" id="c4-1" data-id="c4-1" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">双折射 o/e</span><span class="a">o 光 <span class="frac"><span class="num"><i>c</i></span><span class="den"><i>v</i><sub><i>o</i></sub></span></span> 恒定、e 光 <i>v</i><sub><i>e</i></sub> 随方向变；沿光轴传播不分开</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c4-2" data-id="c4-2" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">正负晶体</span><span class="a"><i>n</i><sub><i>o</i></sub>&gt;<i>n</i><sub><i>e</i></sub> 负晶体（方解石），<i>n</i><sub><i>o</i></sub>&lt;<i>n</i><sub><i>e</i></sub> 正晶体（石英）；<i>n</i><sub><i>e</i></sub> 是垂直光轴的主值</span></div><span class="yrs"><i>23</i><i>26</i></span></li>
+<li class="pt k y3" id="c4-3" data-id="c4-3" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt"><i>n</i><sub><i>e</i></sub>(<i>θ</i>)</span><span class="a"><span class="frac"><span class="num">1</span><span class="den"><i>n</i><sub><i>e</i></sub><sup>2</sup>(<i>θ</i>)</span></span>=<span class="frac"><span class="num"><span class="fn">cos</span><sup>2</sup><i>θ</i></span><span class="den"><i>n</i><sub><i>o</i></sub><sup>2</sup></span></span>+<span class="frac"><span class="num"><span class="fn">sin</span><sup>2</sup><i>θ</i></span><span class="den"><i>n</i><sub><i>e</i></sub><sup>2</sup></span></span>；<i>θ</i> 是波法线与光轴夹角</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c4-4" data-id="c4-4" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">沿光轴入射</span><span class="a">沿光轴：两支折射率同为 <i>n</i><sub><i>o</i></sub>，无双折射；垂直光轴：分开最大</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt y3" id="c4-5" data-id="c4-5" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">惠更斯作图</span><span class="a">o 光子波球面、e 光旋转椭球；切点连线是光线，切面法线是波法线</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c4-6" data-id="c4-6" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">偏振棱镜</span><span class="a">尼科尔：o 光全反射；沃拉斯顿：两半光轴正交，小角 <i>δ</i>≈2|<i>n</i><sub><i>o</i></sub>−<i>n</i><sub><i>e</i></sub>|<span class="fn">tan</span><i>α</i></span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k" id="c4-7" data-id="c4-7" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">波片</span><span class="a"><i>Γ</i>=|<i>n</i><sub><i>o</i></sub>−<i>n</i><sub><i>e</i></sub>|<i>d</i>，<i>δ</i>=<span class="frac"><span class="num">2<i>π</i></span><span class="den"><i>λ</i></span></span><i>Γ</i>；<i>λ</i>/4：<i>d</i>=<span class="frac"><span class="num">(2<i>m</i>+1)<i>λ</i></span><span class="den">4|<i>n</i><sub><i>o</i></sub>−<i>n</i><sub><i>e</i></sub>|</span></span></span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k" id="c4-8" data-id="c4-8" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">波片作用</span><span class="a">全波片不变；半波片转 2<i>α</i>（仍线偏）；<i>λ</i>/4 且 <i>α</i>=45° 出圆偏振</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c4-9" data-id="c4-9" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">偏光干涉</span><span class="a"><i>I</i><sub>⊥</sub>=<i>I</i><sub>1</sub><span class="fn">sin</span><sup>2</sup> 2<i>α</i><span class="fn">sin</span><sup>2</sup><span class="frac"><span class="num"><i>δ</i></span><span class="den">2</span></span>，<i>I</i><sub>∥</sub>+<i>I</i><sub>⊥</sub>=<i>I</i><sub>1</sub>；正交消光 <i>δ</i>=2<i>m</i><i>π</i></span></div><span class="yrs"></span></li>
+<li class="pt" id="c4-10" data-id="c4-10" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">旋光</span><span class="a"><i>θ</i>=<i>ρ</i> <i>d</i>=[<i>α</i>]<i>c</i><i>l</i>；本质圆双折射 <i>n</i><sub><i>L</i></sub>≠ <i>n</i><sub><i>R</i></sub></span></div><span class="yrs"></span></li>
+<li class="pt k" id="c4-11" data-id="c4-11" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">旋光 vs 法拉第</span><span class="a">自然旋光往返抵消，法拉第往返加倍 <i>θ</i>=<i>V</i><i>B</i><i>L</i>；45° 旋转器＋两偏振片＝光隔离器</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c4-12" data-id="c4-12" data-ch="ch4"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c4-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">偏振态检验</span><span class="a">转检偏器：全消光＝线偏；不变＝圆/自然；不全消光＝椭圆/部分；加 <i>λ</i>/4 再判</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+<section class="card" id="ch5" data-ch="ch5">
+  <div class="chd"><span class="chnum">05</span><div class="chtx"><h2>晶体的感应双折射</h2><p>物理光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch5">0/12</span></div>
+  <p class="how">KDP 半波电压、电光调制、声光判据；2026 电光器件清单</p>
+  <ul class="pts">
+<li class="pt k" id="c5-1" data-id="c5-1" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">四类感应双折射</span><span class="a">电场→电光；声场→声光；磁场→法拉第/科顿-穆顿；应力→光弹</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c5-2" data-id="c5-2" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">泡克耳斯/克尔</span><span class="a">泡克耳斯 <i>Δ</i> <i>n</i>∝ <i>E</i>（线性 <i>γ</i>）；克尔 <i>Δ</i> <i>n</i>∝ <i>E</i><sup>2</sup>（二次 <i>B</i>）</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c5-3" data-id="c5-3" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">KDP 纵向</span><span class="a"><i>δ</i>=<span class="frac"><span class="num">2<i>π</i></span><span class="den"><i>λ</i></span></span><i>n</i><sub><i>o</i></sub><sup>3</sup><i>γ</i><sub>63</sub><i>U</i>，<i>U</i><sub><i>λ</i>/2</sub>=<span class="frac"><span class="num"><i>λ</i></span><span class="den">2<i>n</i><sub><i>o</i></sub><sup>3</sup><i>γ</i><sub>63</sub></span></span>（与尺寸无关）</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c5-4" data-id="c5-4" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">横向运用</span><span class="a"><i>δ</i>=<span class="frac"><span class="num">2<i>π</i> <i>n</i><sub><i>o</i></sub><sup>3</sup><i>γ</i><sub>63</sub><i>U</i><i>l</i></span><span class="den"><i>λ</i> <i>d</i></span></span>，<i>U</i><sub><i>λ</i>/2</sub>=<span class="frac"><span class="num"><i>λ</i> <i>d</i></span><span class="den">2<i>n</i><sub><i>o</i></sub><sup>3</sup><i>γ</i><sub>63</sub><i>l</i></span></span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k" id="c5-5" data-id="c5-5" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">电光调制</span><span class="a">正交偏振片 <i>I</i>=<i>I</i><sub>0</sub><span class="fn">sin</span><sup>2</sup><span class="frac"><span class="num"><i>δ</i></span><span class="den">2</span></span>；偏置 <i>δ</i><sub>0</sub>=<span class="frac"><span class="num"><i>π</i></span><span class="den">2</span></span> 后小信号线性</span></div><span class="yrs"></span></li>
+<li class="pt" id="c5-6" data-id="c5-6" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">电光开关/调 Q</span><span class="a"><i>δ</i>=0 关、<i>δ</i>=<i>π</i> 开（半波电压切换）；电光调 Q 得巨脉冲</span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt" id="c5-7" data-id="c5-7" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">电光偏转</span><span class="a">双楔形：<i>θ</i>=<span class="frac"><span class="num"><i>l</i></span><span class="den"><i>D</i></span></span><i>n</i><sub><i>o</i></sub><sup>3</sup><i>γ</i><sub>63</sub><span class="frac"><span class="num"><i>U</i></span><span class="den"><i>h</i></span></span>；电光快（ns）但点数少</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c5-8" data-id="c5-8" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">声光判据</span><span class="a"><i>Q</i>=<span class="frac"><span class="num">2<i>π</i><i>λ</i> <i>L</i></span><span class="den"><i>n</i><i>Λ</i><sup>2</sup></span></span>；<i>Q</i>≪1 喇曼-奈斯（多级），<i>Q</i>≫1 布拉格（单级）</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c5-9" data-id="c5-9" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">布拉格衍射</span><span class="a">2<i>n</i><i>Λ</i><span class="fn">sin</span><i>θ</i><sub><i>B</i></sub>=<i>λ</i>；只出 0 级和一级，效率可近 100%</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c5-10" data-id="c5-10" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">法拉第效应</span><span class="a"><i>θ</i>=<i>V</i><i>B</i><i>L</i>；非互易、往返加倍，是光隔离器/环形器的基础</span></div><span class="yrs"></span></li>
+<li class="pt" id="c5-11" data-id="c5-11" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">光弹效应</span><span class="a"><i>Δ</i> <i>n</i>=<i>C</i>(<i>σ</i><sub>1</sub>−<i>σ</i><sub>2</sub>)；等色线即主应力差等值线</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c5-12" data-id="c5-12" data-ch="ch5"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c5-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">电光器件清单</span><span class="a">强度/相位调制器、开关/调 Q、偏转器、可调滤波器、偏振控制器（答 4 种以上）</span></div><span class="yrs"><i>26</i></span></li>
+  </ul>
+</section>
+<section class="card" id="ch6" data-ch="ch6">
+  <div class="chd"><span class="chnum">06</span><div class="chtx"><h2>光的吸收、色散和散射</h2><p>物理光学 · 考纲 5 分</p></div><span class="chcnt" id="cnt-ch6">0/10</span></div>
+  <p class="how">只出简答：一般/选择吸收、散射光强比、雾天加红滤光片</p>
+  <ul class="pts">
+<li class="pt k" id="c6-1" data-id="c6-1" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">朗伯定律</span><span class="a"><i>I</i>=<i>I</i><sub>0</sub><i>e</i><sup>−<i>α</i>(<i>λ</i>)<i>l</i></sup>；<i>α</i> 吸收系数，<i>l</i> 厚度</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c6-2" data-id="c6-2" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">一般/选择吸收</span><span class="a"><i>α</i> 在波段内平坦＝一般吸收（中性滤光片）；有吸收峰＝选择吸收（红玻璃）</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k" id="c6-3" data-id="c6-3" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">色散率</span><span class="a"><i>D</i>=<span class="frac"><span class="num"><i>d</i><i>n</i></span><span class="den"><i>d</i><i>λ</i></span></span>；<i>D</i>&lt;0 正常色散，<i>D</i>&gt;0 反常（只在吸收带附近）</span></div><span class="yrs"></span></li>
+<li class="pt" id="c6-4" data-id="c6-4" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">柯西公式</span><span class="a"><i>n</i>=<i>A</i>+<span class="frac"><span class="num"><i>B</i></span><span class="den"><i>λ</i><sup>2</sup></span></span>+<span class="frac"><span class="num"><i>C</i></span><span class="den"><i>λ</i><sup>4</sup></span></span>，透明区正常色散适用</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c6-5" data-id="c6-5" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">瑞利散射</span><span class="a"><i>I</i>∝<span class="frac"><span class="num">1</span><span class="den"><i>λ</i><sup>4</sup></span></span>，<i>σ</i><sub><i>s</i></sub>∝<span class="frac"><span class="num"><i>a</i><sup>6</sup></span><span class="den"><i>λ</i><sup>4</sup></span></span>；条件 <i>a</i>&lt;0.1<i>λ</i></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c6-6" data-id="c6-6" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">角度分布</span><span class="a"><i>I</i>(<i>θ</i>)=<i>I</i><sub><i>z</i></sub>(1+<span class="fn">cos</span><sup>2</sup><i>θ</i>)；45°/90°/180°＝3:2:4；90° 线偏振</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c6-7" data-id="c6-7" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">天空蓝/夕阳红</span><span class="a">短波散射强→天空蓝；斜穿大气层厚→短波散尽→旭日夕阳红</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k" id="c6-8" data-id="c6-8" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">米氏散射</span><span class="a"><i>a</i>∼<i>λ</i> 或更大，<i>I</i>∝<i>λ</i><sup>−<i>n</i></sup>（<i>n</i> 小）；雾天加红滤光片提高反差</span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt" id="c6-9" data-id="c6-9" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">散射分类</span><span class="a">瑞利（<i>a</i>≪<i>λ</i>）、米氏（<i>a</i>∼<i>λ</i>）、拉曼/布里渊（非弹性、有频移）</span></div><span class="yrs"></span></li>
+<li class="pt" id="c6-10" data-id="c6-10" data-ch="ch6"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c6-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">消光系数</span><span class="a"><i>α</i><sub><i>e</i></sub>=<i>α</i>+<i>α</i><sub><i>s</i></sub>，<i>I</i>=<i>I</i><sub>0</sub><i>e</i><sup>−<i>α</i><sub><i>e</i></sub> <i>l</i></sup>；吸收与散射共同致衰减</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+<section class="card" id="ch7" data-ch="ch7">
+  <div class="chd"><span class="chnum">07</span><div class="chtx"><h2>几何光学基础</h2><p>应用光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch7">0/12</span></div>
+  <p class="how">费马原理、符号规则、球面/薄透镜、棱镜坐标系；几乎年年考</p>
+  <ul class="pts">
+<li class="pt k" id="c7-1" data-id="c7-1" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">费马原理</span><span class="a"><i>δ</i><span class="op"><span class="osym">∫</span><span class="lims"><sup><i>B</i></sup><sub><i>A</i></sub></span></span> <i>n</i><span class="sp1"></span><i>d</i><i>l</i>=0；光程取平稳值（极小、极大、恒定），并非“最短”</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c7-2" data-id="c7-2" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">符号规则</span><span class="a">光线向右为正：<i>l</i>&lt;0 实物、<i>l</i><span class="pr">′</span>&gt;0 实像；<i>r</i>&gt;0 凸面；<i>h</i> 上正下负</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c7-3" data-id="c7-3" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">单球面折射</span><span class="a"><span class="frac"><span class="num"><i>n</i><span class="pr">′</span></span><span class="den"><i>l</i><span class="pr">′</span></span></span>−<span class="frac"><span class="num"><i>n</i></span><span class="den"><i>l</i></span></span>=<span class="frac"><span class="num"><i>n</i><span class="pr">′</span>−<i>n</i></span><span class="den"><i>r</i></span></span>，<i>φ</i>=<span class="frac"><span class="num"><i>n</i><span class="pr">′</span>−<i>n</i></span><span class="den"><i>r</i></span></span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt" id="c7-4" data-id="c7-4" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">焦距</span><span class="a"><i>f</i><span class="pr">′</span>=<span class="frac"><span class="num"><i>n</i><span class="pr">′</span><i>r</i></span><span class="den"><i>n</i><span class="pr">′</span>−<i>n</i></span></span>，<i>f</i>=−<span class="frac"><span class="num"><i>n</i><i>r</i></span><span class="den"><i>n</i><span class="pr">′</span>−<i>n</i></span></span>，<span class="frac"><span class="num"><i>f</i><span class="pr">′</span></span><span class="den"><i>f</i></span></span>=−<span class="frac"><span class="num"><i>n</i><span class="pr">′</span></span><span class="den"><i>n</i></span></span></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c7-5" data-id="c7-5" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">薄透镜/球面镜</span><span class="a"><span class="frac"><span class="num">1</span><span class="den"><i>l</i><span class="pr">′</span></span></span>−<span class="frac"><span class="num">1</span><span class="den"><i>l</i></span></span>=<span class="frac"><span class="num">1</span><span class="den"><i>f</i><span class="pr">′</span></span></span>，<i>β</i>=<span class="frac"><span class="num"><i>l</i><span class="pr">′</span></span><span class="den"><i>l</i></span></span>；球面镜 <i>f</i><span class="pr">′</span>=<span class="frac"><span class="num"><i>r</i></span><span class="den">2</span></span></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k y3" id="c7-6" data-id="c7-6" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">共轭距</span><span class="a"><i>L</i>=|<i>l</i><span class="pr">′</span>−<i>l</i>|=−<i>f</i><span class="pr">′</span><span class="frac"><span class="num">(1−<i>β</i>)<sup>2</sup></span><span class="den"><i>β</i></span></span>；已知 <i>L</i>,<i>β</i> 反求 <i>f</i><span class="pr">′</span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c7-7" data-id="c7-7" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">光纤数值孔径</span><span class="a"><span class="fn">sin</span><i>θ</i><sub><i>c</i></sub>=<span class="frac"><span class="num"><i>n</i><sub>2</sub></span><span class="den"><i>n</i><sub>1</sub></span></span>，<i>N</i><i>A</i>=<span class="sqrt">√<span class="rad"><i>n</i><sub>1</sub><sup>2</sup>−<i>n</i><sub>2</sub><sup>2</sup></span></span>=<i>n</i><sub>0</sub><span class="fn">sin</span><i>θ</i><sub><span class="fn">max</span></sub></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt" id="c7-8" data-id="c7-8" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">平行平板</span><span class="a">轴向位移 <i>Δ</i> <i>l</i><span class="pr">′</span>=<i>d</i>(1−<span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span>)；侧向位移 <i>d</i><span class="frac"><span class="num"><span class="fn">sin</span>(<i>i</i>−<i>r</i>)</span><span class="den"><span class="fn">cos</span> <i>r</i></span></span></span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k" id="c7-9" data-id="c7-9" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">折射棱镜</span><span class="a"><i>δ</i>=<i>i</i><sub>1</sub>+<i>i</i><sub>2</sub>−<i>A</i>；最小偏向角 <i>n</i>=<span class="frac"><span class="num"><span class="fn">sin</span><span class="frac"><span class="num"><i>A</i>+<i>δ</i><sub><span class="fn">min</span></sub></span><span class="den">2</span></span></span><span class="den"><span class="fn">sin</span><span class="frac"><span class="num"><i>A</i></span><span class="den">2</span></span></span></span></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c7-10" data-id="c7-10" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">反射棱镜</span><span class="a">奇数次反射成镜像、偶数次成一致像；屋脊面等效两次反射，镜像→一致像</span></div><span class="yrs"><i>24</i><i>25</i></span></li>
+<li class="pt k y3" id="c7-11" data-id="c7-11" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">像方坐标系</span><span class="a">先定 <i>z</i><span class="pr">′</span> 沿出射光轴，再按反射/屋脊定 <i>x</i><span class="pr">′</span>,<i>y</i><span class="pr">′</span>；三轴仍为右手系</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c7-12" data-id="c7-12" data-ch="ch7"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c7-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">完善成像</span><span class="a">物像间所有光程相等；单个球面不能完善成像（仅齐明点例外）</span></div><span class="yrs"><i>24</i><i>25</i></span></li>
+  </ul>
+</section>
+<section class="card" id="ch8" data-ch="ch8">
+  <div class="chd"><span class="chnum">08</span><div class="chtx"><h2>理想光学系统</h2><p>应用光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch8">0/12</span></div>
+  <p class="how">双光组、光阑、景深、远心；作图与计算各一题</p>
+  <ul class="pts">
+<li class="pt k" id="c8-1" data-id="c8-1" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">基点基面</span><span class="a"><i>F</i>,<i>F</i><span class="pr">′</span>,<i>H</i>,<i>H</i><span class="pr">′</span>,<i>J</i>,<i>J</i><span class="pr">′</span>；焦距自 <i>H</i>,<i>H</i><span class="pr">′</span> 量起，同介质 <i>f</i><span class="pr">′</span>=−<i>f</i></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c8-2" data-id="c8-2" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">三条特殊光线</span><span class="a">平行光轴→过 <i>F</i><span class="pr">′</span>；过 <i>F</i>→平行出；过 <i>J</i>→过 <i>J</i><span class="pr">′</span> 方向不变</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k" id="c8-3" data-id="c8-3" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">高斯公式</span><span class="a"><span class="frac"><span class="num"><i>f</i><span class="pr">′</span></span><span class="den"><i>l</i><span class="pr">′</span></span></span>+<span class="frac"><span class="num"><i>f</i></span><span class="den"><i>l</i></span></span>=1；同介质 <span class="frac"><span class="num">1</span><span class="den"><i>l</i><span class="pr">′</span></span></span>−<span class="frac"><span class="num">1</span><span class="den"><i>l</i></span></span>=<span class="frac"><span class="num">1</span><span class="den"><i>f</i><span class="pr">′</span></span></span></span></div><span class="yrs"></span></li>
+<li class="pt" id="c8-4" data-id="c8-4" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">牛顿公式</span><span class="a"><i>x</i><i>x</i><span class="pr">′</span>=<i>f</i><i>f</i><span class="pr">′</span>，<i>β</i>=−<span class="frac"><span class="num"><i>f</i></span><span class="den"><i>x</i></span></span>=−<span class="frac"><span class="num"><i>x</i><span class="pr">′</span></span><span class="den"><i>f</i><span class="pr">′</span></span></span></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c8-5" data-id="c8-5" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">三种放大率</span><span class="a"><i>β</i>=<span class="frac"><span class="num"><i>l</i><span class="pr">′</span></span><span class="den"><i>l</i></span></span>，<i>γ</i>=<span class="frac"><span class="num">1</span><span class="den"><i>β</i></span></span>，<i>α</i>=<i>β</i><sup>2</sup>（同介质）；<i>α</i><i>γ</i>=<i>β</i></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c8-6" data-id="c8-6" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">双光组组合</span><span class="a"><i>f</i><span class="pr">′</span>=−<span class="frac"><span class="num"><i>f</i><sub>1</sub><span class="pr">′</span><i>f</i><sub>2</sub><span class="pr">′</span></span><span class="den"><i>Δ</i></span></span>，<i>Δ</i>=<i>d</i>−<i>f</i><sub>1</sub><span class="pr">′</span>−<i>f</i><sub>2</sub><span class="pr">′</span>；<i>l</i><sub><i>F</i></sub><span class="pr">′</span>=<i>f</i><span class="pr">′</span>(1−<span class="frac"><span class="num"><i>d</i></span><span class="den"><i>f</i><sub>1</sub><span class="pr">′</span></span></span>)</span></div><span class="yrs"><i>25</i><i>26</i></span></li>
+<li class="pt k" id="c8-7" data-id="c8-7" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">光焦度</span><span class="a"><i>Φ</i>=<span class="frac"><span class="num">1</span><span class="den"><i>f</i><span class="pr">′</span></span></span>；密接 <i>Φ</i>=<i>Φ</i><sub>1</sub>+<i>Φ</i><sub>2</sub>，间隔 <i>Φ</i>=<i>Φ</i><sub>1</sub>+<i>Φ</i><sub>2</sub>−<i>d</i><i>Φ</i><sub>1</sub><i>Φ</i><sub>2</sub></span></div><span class="yrs"></span></li>
+<li class="pt k" id="c8-8" data-id="c8-8" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">孔径光阑</span><span class="a"><span class="fn">tan</span> <i>U</i><sub><i>k</i></sub>=<span class="frac"><span class="num"><i>D</i><sub><i>k</i></sub></span><span class="den">2|<i>l</i><sub><i>k</i></sub>|</span></span> 最小者；经前组成入瞳、经后组成出瞳</span></div><span class="yrs"></span></li>
+<li class="pt" id="c8-9" data-id="c8-9" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">视场光阑</span><span class="a">对入瞳中心张角最小者；入窗/出窗；与孔径光阑判据顶点不同</span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c8-10" data-id="c8-10" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">远心光路</span><span class="a">物方远心：光阑在像方焦面，入瞳无穷远；像方远心：光阑在物方焦面，投影消渐晕</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c8-11" data-id="c8-11" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">景深/超焦距</span><span class="a"><i>H</i>=<span class="frac"><span class="num"><i>f</i><span class="pr">′</span><sup>2</sup></span><span class="den"><i>F</i><i>c</i></span></span>+<i>f</i><span class="pr">′</span>；<i>p</i>=<i>H</i> 时近景 <i>H</i>/2、远景 ∞；<i>F</i> 大、<i>f</i><span class="pr">′</span> 小、<i>p</i> 大景深大</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt y3" id="c8-12" data-id="c8-12" data-ch="ch8"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c8-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">渐晕/F 数</span><span class="a"><i>F</i>=<span class="frac"><span class="num"><i>f</i><span class="pr">′</span></span><span class="den"><i>D</i></span></span>；像面照度 ∝<span class="frac"><span class="num">1</span><span class="den"><i>F</i><sup>2</sup></span></span>；渐晕系数＝实际光束/全孔径</span></div><span class="yrs"><i>26</i></span></li>
+  </ul>
+</section>
+<section class="card" id="ch9" data-ch="ch9">
+  <div class="chd"><span class="chnum">09</span><div class="chtx"><h2>光学系统像差基础与光路计算</h2><p>应用光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch9">0/12</span></div>
+  <p class="how">五种单色像差＋两种色差；彗差图样、畸变、像散与场曲</p>
+  <ul class="pts">
+<li class="pt k y3" id="c9-1" data-id="c9-1" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">像差分类</span><span class="a">单色五种：球差、彗差、像散、场曲、畸变；色差两种：位置、倍率</span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k" id="c9-2" data-id="c9-2" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">幂次判据</span><span class="a"><i>δ</i> <i>L</i><span class="pr">′</span>∝ <i>h</i><sup>2</sup>，<i>K</i><sub><i>S</i></sub><span class="pr">′</span>∝ <i>h</i><sup>2</sup><i>y</i>，<i>δ</i> <i>x</i><sub><i>t</i><i>s</i></sub><span class="pr">′</span>∝ <i>y</i><sup>2</sup>，<i>δ</i> <i>y</i><span class="pr">′</span>∝ <i>y</i><sup>3</sup></span></div><span class="yrs"></span></li>
+<li class="pt k y3" id="c9-3" data-id="c9-3" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">球差</span><span class="a">轴上点宽光束，<i>δ</i> <i>L</i><span class="pr">′</span>=<i>l</i><span class="pr">′</span>−<i>l</i><sub>0</sub><span class="pr">′</span>；正负透镜组合校正</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c9-4" data-id="c9-4" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">彗差</span><span class="a">轴外宽光束失对称，弥散斑呈彗星状；∝ <i>h</i><sup>2</sup><i>y</i>，光阑移透镜/对称结构</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c9-5" data-id="c9-5" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">像散</span><span class="a">子午、弧矢焦线不重合，<i>δ</i> <i>x</i><sub><i>t</i><i>s</i></sub><span class="pr">′</span>=<i>l</i><sub><i>t</i></sub><span class="pr">′</span>−<i>l</i><sub><i>s</i></sub><span class="pr">′</span>；与视场平方成正比</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c9-6" data-id="c9-6" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">场曲</span><span class="a">像面为曲面（匹兹伐面）；<span class="op"><span class="osym">∑</span></span><span class="frac"><span class="num"><i>Φ</i><sub><i>i</i></sub></span><span class="den"><i>n</i><sub><i>i</i></sub></span></span>=0 时场曲为零</span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c9-7" data-id="c9-7" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">畸变</span><span class="a"><i>q</i>=<span class="frac"><span class="num"><i>y</i><span class="pr">′</span>−<i>y</i><sub>0</sub><span class="pr">′</span></span><span class="den"><i>y</i><sub>0</sub><span class="pr">′</span></span></span>；<i>q</i>&gt;0 枕形、<i>q</i>&lt;0 桶形；只变形，不影响清晰度</span></div><span class="yrs"><i>25</i><i>23</i></span></li>
+<li class="pt k" id="c9-8" data-id="c9-8" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">色差</span><span class="a">位置色差 <i>Δ</i> <i>l</i><sub><i>F</i><i>C</i></sub><span class="pr">′</span>=<i>l</i><sub><i>F</i></sub><span class="pr">′</span>−<i>l</i><sub><i>C</i></sub><span class="pr">′</span>（轴上）；倍率色差（轴外，∝ <i>y</i>）</span></div><span class="yrs"></span></li>
+<li class="pt" id="c9-9" data-id="c9-9" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">正弦条件</span><span class="a"><i>n</i><span class="sp1"></span><i>y</i><span class="fn">sin</span> <i>u</i>=<i>n</i><span class="pr">′</span><span class="sp1"></span><i>y</i><span class="pr">′</span><span class="fn">sin</span> <i>u</i><span class="pr">′</span>；齐明点（不晕点）满足</span></div><span class="yrs"></span></li>
+<li class="pt" id="c9-10" data-id="c9-10" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">光线追迹</span><span class="a"><i>i</i>=<span class="frac"><span class="num"><i>l</i>−<i>r</i></span><span class="den"><i>r</i></span></span><i>u</i>，<i>i</i><span class="pr">′</span>=<span class="frac"><span class="num"><i>n</i></span><span class="den"><i>n</i><span class="pr">′</span></span></span><i>i</i>，<i>u</i><span class="pr">′</span>=<i>u</i>+<i>i</i>−<i>i</i><span class="pr">′</span>；转面 <i>l</i><sub><i>k</i>+1</sub>=<i>l</i><sub><i>k</i></sub><span class="pr">′</span>−<i>d</i><sub><i>k</i></sub></span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt" id="c9-11" data-id="c9-11" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">像差评价</span><span class="a"><i>Δ</i> <i>W</i>≤<span class="frac"><span class="num"><i>λ</i></span><span class="den">4</span></span> 对应 Strehl 比 ≥0.8；大像差看几何点列图</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c9-12" data-id="c9-12" data-ch="ch9"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c9-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">设计五步</span><span class="a">选型→初始结构→像差校正→像质评价→公差分析</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+<section class="card" id="ch10" data-ch="ch10">
+  <div class="chd"><span class="chnum">10</span><div class="chtx"><h2>光学仪器的基本原理</h2><p>应用光学 · 考纲 15 分</p></div><span class="chcnt" id="cnt-ch10">0/12</span></div>
+  <p class="how">人眼分辨角、显微镜 NA、望远镜外形尺寸；计算必考</p>
+  <ul class="pts">
+<li class="pt k y3" id="c10-1" data-id="c10-1" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-1" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">1</span><div class="pb"><span class="qt">人眼</span><span class="a">明视距离 250 mm；分辨角约 1<span class="pr">′</span>；近视用凹透镜、远视用凸透镜</span></div><span class="yrs"><i>26</i><i>25</i><i>24</i></span></li>
+<li class="pt k" id="c10-2" data-id="c10-2" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-2" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">2</span><div class="pb"><span class="qt">视放大率</span><span class="a"><i>Γ</i>=<span class="frac"><span class="num"><span class="fn">tan</span><i>ω</i><span class="pr">′</span></span><span class="den"><span class="fn">tan</span><i>ω</i></span></span>：仪器像角 / 明视距离处物角</span></div><span class="yrs"></span></li>
+<li class="pt k" id="c10-3" data-id="c10-3" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-3" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">3</span><div class="pb"><span class="qt">放大镜</span><span class="a"><i>Γ</i>=<span class="frac"><span class="num">250</span><span class="den"><i>f</i><span class="pr">′</span></span></span>（像在 ∞）；像在明视距离 <i>Γ</i>=1+<span class="frac"><span class="num">250</span><span class="den"><i>f</i><span class="pr">′</span></span></span></span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k y3" id="c10-4" data-id="c10-4" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-4" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">4</span><div class="pb"><span class="qt">显微镜</span><span class="a"><i>Γ</i>=<i>β</i><sub><i>o</i></sub><i>Γ</i><sub><i>e</i></sub>=−<span class="frac"><span class="num"><i>Δ</i></span><span class="den"><i>f</i><sub><i>o</i></sub><span class="pr">′</span></span></span>·<span class="frac"><span class="num">250</span><span class="den"><i>f</i><sub><i>e</i></sub><span class="pr">′</span></span></span></span></div><span class="yrs"><i>24</i></span></li>
+<li class="pt k y3" id="c10-5" data-id="c10-5" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-5" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">5</span><div class="pb"><span class="qt">显微镜分辨</span><span class="a"><i>δ</i>=<span class="frac"><span class="num">0.61<i>λ</i></span><span class="den"><i>N</i><i>A</i></span></span>，<i>N</i><i>A</i>=<i>n</i><span class="fn">sin</span> <i>u</i>；油浸增大 <i>n</i></span></div><span class="yrs"><i>25</i></span></li>
+<li class="pt k" id="c10-6" data-id="c10-6" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-6" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">6</span><div class="pb"><span class="qt">有效放大率</span><span class="a">500<i>N</i><i>A</i>∼1000<i>N</i><i>A</i>；低于下限看不清，高于上限为空放大</span></div><span class="yrs"><i>23</i></span></li>
+<li class="pt k y3" id="c10-7" data-id="c10-7" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-7" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">7</span><div class="pb"><span class="qt">望远镜</span><span class="a"><i>Γ</i>=−<span class="frac"><span class="num"><i>f</i><sub>1</sub><span class="pr">′</span></span><span class="den"><i>f</i><sub>2</sub><span class="pr">′</span></span></span>，<i>d</i>=<i>f</i><sub>1</sub><span class="pr">′</span>+<i>f</i><sub>2</sub><span class="pr">′</span>；开普勒倒像，伽利略正像</span></div><span class="yrs"><i>23</i><i>26</i></span></li>
+<li class="pt k" id="c10-8" data-id="c10-8" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-8" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">8</span><div class="pb"><span class="qt">望远镜分辨</span><span class="a"><i>θ</i><sub><span class="fn">min</span></sub>=1.22<span class="frac"><span class="num"><i>λ</i></span><span class="den"><i>D</i></span></span>；正常放大率 <i>Γ</i>=<span class="frac"><span class="num"><i>D</i></span><span class="den"><i>D</i><sub><span class="rm">眼</span></sub></span></span></span></div><span class="yrs"></span></li>
+<li class="pt y3" id="c10-9" data-id="c10-9" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-9" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">9</span><div class="pb"><span class="qt">望远镜视场光阑</span><span class="a">视场光阑在公共焦面，<i>D</i>=2<i>f</i><sub><span class="rm">物</span></sub><span class="pr">′</span><span class="fn">tan</span><i>ω</i>；镜框须留全孔径光束</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c10-10" data-id="c10-10" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-10" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">10</span><div class="pb"><span class="qt">照相机</span><span class="a"><i>F</i>=<span class="frac"><span class="num"><i>f</i><span class="pr">′</span></span><span class="den"><i>D</i></span></span>；<i>F</i> 越大光圈越小、照度 ∝1/<i>F</i><sup>2</sup>、景深越大</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt k y3" id="c10-11" data-id="c10-11" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-11" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">11</span><div class="pb"><span class="qt">投影照明</span><span class="a">柯勒照明均匀（光源成像在入瞳）；像方远心＋逐视场校通光口径＝无渐晕</span></div><span class="yrs"><i>26</i></span></li>
+<li class="pt" id="c10-12" data-id="c10-12" data-ch="ch10"><label class="hit" title="标记为已会"><input type="checkbox" data-id="c10-12" aria-label="已会"><span class="hbox">✓</span></label><span class="qi">12</span><div class="pb"><span class="qt">视度</span><span class="a">视度 <i>S</i><i>D</i>=<span class="frac"><span class="num">1</span><span class="den"><i>l</i></span></span>（m<sup>−1</sup>）；远点、近点与调节范围</span></div><span class="yrs"></span></li>
+  </ul>
+</section>
+</main>
+<footer class="foot">
+<p><b>怎么用</b>：速览模式下逐章扫；切到检测模式后答案变成灰条，点该行即可翻面；想只背重点就点「近三年」（此时打印正好 A4 横向一页），想清空打勾点页脚的「重置打勾」。打勾状态与模式记在本机 localStorage（<code>g851-op-v1</code>），不上传。</p>
+<p><b>来源</b>：西电 851 考试要点（《851 物理光学与应用光学复习提纲》，考纲重点整理）；2009–2026 年真题及答案；石顺祥《物理光学与应用光学》（第二版）教材原文型简答（页码见知识库第 11 章）。年份标签取自知识库的真题索引，只表示该考点在当年真题出现，并非官方统计。 生成日期 2026-12-17。</p>
+<p>配套：<a href="851-知识库.html">851 知识库（10 章 246 条）</a> · <a href="公式墙.html">公式墙</a> · <a href="考点.html">按考点</a> · <a href="index.html">总目录</a> · <a href="#" id="bReset">重置打勾</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.__OP_CFG__ = {"total": 123, "byCh": {"ch1": 14, "ch2": 14, "ch3": 13, "ch4": 12, "ch5": 12, "ch6": 10, "ch7": 12, "ch8": 12, "ch9": 12, "ch10": 12}, "y3": 62, "key": 98};</script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'g851-op-v1';
+  var body = document.body;
+  var CFG = window.__OP_CFG__ || { total: 0, byCh: {} };
+  var pts = Array.prototype.slice.call(document.querySelectorAll('.pt'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var state = { done: {}, mode: 'skim', only: 'all' };
+
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (raw && typeof raw === 'object') {
+      state.done = (raw.done && typeof raw.done === 'object') ? raw.done : {};
+      state.mode = raw.mode === 'detect' ? 'detect' : 'skim';
+      state.only = (raw.only === 'new' || raw.only === 'un') ? raw.only : 'all';
+    }
+  } catch (e) {}
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------- 模式 ---------- */
+  var bSkim = document.getElementById('bSkim');
+  var bDetect = document.getElementById('bDetect');
+
+  function applyMode() {
+    var det = state.mode === 'detect';
+    body.classList.toggle('detect', det);
+    if (bSkim) bSkim.classList.toggle('on', !det);
+    if (bDetect) bDetect.classList.toggle('on', det);
+    if (!det) {
+      pts.forEach(function (p) { p.classList.remove('show'); });
+    }
+  }
+
+  function setMode(m) {
+    state.mode = (m === 'detect') ? 'detect' : 'skim';
+    applyMode(); save();
+  }
+
+  /* ---------- 已会 ---------- */
+  function applyDone() {
+    var doneN = 0;
+    var byCh = {};
+    pts.forEach(function (p) {
+      var id = p.getAttribute('data-id');
+      var ch = p.getAttribute('data-ch');
+      var ok = !!state.done[id];
+      p.classList.toggle('ok', ok);
+      var cb = p.querySelector('input[type="checkbox"]');
+      if (cb) cb.checked = ok;
+      if (ok) doneN++;
+      if (!byCh[ch]) byCh[ch] = { total: 0, done: 0 };
+      byCh[ch].total++;
+      if (ok) byCh[ch].done++;
+    });
+    var total = pts.length;
+    var pbar = document.getElementById('pbar');
+    var ptx = document.getElementById('ptx');
+    if (pbar) pbar.style.width = (total ? (doneN / total * 100) : 0) + '%';
+    if (ptx) ptx.textContent = '已会 ' + doneN + ' / ' + total;
+    var unN = document.getElementById('unN');
+    if (unN) unN.textContent = String(total - doneN);
+    Object.keys(byCh).forEach(function (ch) {
+      var el = document.getElementById('cnt-' + ch);
+      if (!el) return;
+      var d = byCh[ch];
+      el.textContent = d.done + '/' + d.total;
+      el.classList.toggle('all', d.done === d.total && d.total > 0);
+    });
+    CFG.doneNow = doneN;
+  }
+
+  /* ---------- 过滤 ---------- */
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+
+  function applyFilter() {
+    body.classList.toggle('only-new', state.only === 'new');
+    body.classList.toggle('only-un', state.only === 'un');
+    fbtns.forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-only') === state.only);
+    });
+    cards.forEach(function (c) {
+      var shown = false;
+      var list = c.querySelectorAll('.pt');
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].offsetParent !== null) { shown = true; break; }
+      }
+      c.classList.toggle('hide', !shown);
+    });
+  }
+
+  /* ---------- 交互 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var fbtn = t.closest('.fbtn');
+    if (fbtn) {
+      state.only = fbtn.getAttribute('data-only') || 'all';
+      applyFilter(); save();
+      return;
+    }
+
+    var hit = t.closest('.hit');
+    if (hit) return;                       /* 勾选由 change 处理 */
+
+    var pt = t.closest('.pt');
+    if (pt && body.classList.contains('detect')) {
+      pt.classList.toggle('show');
+    }
+  });
+
+  document.addEventListener('change', function (e) {
+    var cb = e.target;
+    if (!cb || cb.type !== 'checkbox') return;
+    var id = cb.getAttribute('data-id');
+    if (!id) return;
+    if (cb.checked) state.done[id] = 1;
+    else delete state.done[id];
+    save();
+    applyDone();
+    if (state.only === 'un') applyFilter();
+  });
+
+  if (bSkim) bSkim.addEventListener('click', function () { setMode('skim'); });
+  if (bDetect) bDetect.addEventListener('click', function () { setMode('detect'); });
+
+  /* ---------- 章节跳转（不往历史里压记录） ---------- */
+  var toc = document.getElementById('toc');
+  if (toc) {
+    toc.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      catch (err) { try { el.scrollIntoView(); } catch (e2) {} }
+    });
+  }
+
+  /* 滚动高亮当前章 */
+  var tocLinks = toc ? Array.prototype.slice.call(toc.querySelectorAll('a')) : [];
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var y = window.pageYOffset + 110;
+    var cur = null;
+    cards.forEach(function (c) {
+      if (!c.classList.contains('hide') && c.offsetTop <= y) cur = c.id;
+    });
+    tocLinks.forEach(function (a) {
+      a.classList.toggle('on', cur && a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+  }, { passive: true });
+
+  /* ---------- 提示 ---------- */
+  var toast = document.getElementById('toast');
+  var tTimer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 抽查 ---------- */
+  var bPick = document.getElementById('bPick');
+  if (bPick) {
+    bPick.addEventListener('click', function () {
+      var pool = pts.filter(function (p) { return !p.classList.contains('ok'); });
+      if (!pool.length) pool = pts.slice();
+      /* 当前过滤下若一条都看不到，先回到「全部」 */
+      var visible = pool.filter(function (p) { return p.offsetParent !== null; });
+      if (!visible.length) {
+        state.only = 'all';
+        applyFilter(); save();
+        visible = pool;
+      }
+      var p = visible[Math.floor(Math.random() * visible.length)];
+      if (!p) return;
+      if (state.mode === 'detect') p.classList.remove('show');
+      p.classList.remove('flash');
+      void p.offsetWidth;
+      p.classList.add('flash');
+      try { p.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (err) { try { p.scrollIntoView(); } catch (e2) {} }
+      var card = p.closest('.card');
+      var num = card ? card.querySelector('.chnum').textContent : '';
+      var q = p.querySelector('.qt') ? p.querySelector('.qt').textContent.replace('★', '').replace(/\s*→\s*$/, '') : '';
+      showToast('抽查 · 第' + num + '章 ' + q + (state.mode === 'detect' ? '（回忆完点答案）' : ''));
+    });
+  }
+
+  /* ---------- 重置 ---------- */
+  var bReset = document.getElementById('bReset');
+  if (bReset) {
+    bReset.addEventListener('click', function () {
+      var n = Object.keys(state.done).length;
+      if (!n) { showToast('还没有打勾的记录'); return; }
+      if (!window.confirm('清空本机的「已会」打勾（' + n + ' 条）？\n只清打勾，不影响其它页面。')) return;
+      state.done = {};
+      save(); applyDone(); applyFilter();
+      showToast('已清空打勾');
+    });
+  }
+
+  /* ---------- 主题（与站内共用 g851-theme） ---------- */
+  var bTheme = document.getElementById('bTheme');
+  function themeIcon() {
+    if (bTheme) bTheme.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+  }
+  if (bTheme) {
+    bTheme.addEventListener('click', function () {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (dark) document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', 'dark');
+      try { localStorage.setItem('g851-theme', dark ? 'light' : 'dark'); } catch (e) {}
+      themeIcon();
+    });
+  }
+  themeIcon();
+
+  /* ---------- 打印 ---------- */
+  var bPrint = document.getElementById('bPrint');
+  if (bPrint) bPrint.addEventListener('click', function () { window.print(); });
+
+  /* ---------- 返回（有历史就退，没有就回总目录） ---------- */
+  var bBack = document.getElementById('bBack');
+  if (bBack) {
+    bBack.addEventListener('click', function (e) {
+      e.preventDefault();
+      var first = true;
+      try { first = !sessionStorage.getItem('g851-nav'); } catch (err) {}
+      try { sessionStorage.setItem('g851-nav', String(Date.now())); } catch (err) {}
+      var sameRef = false;
+      try {
+        sameRef = !!(document.referrer && new URL(document.referrer).origin === location.origin);
+      } catch (err) {}
+      if (window.history.length > 1 && (sameRef || !first)) {
+        var before = location.href;
+        try { history.back(); } catch (err) {}
+        setTimeout(function () {
+          if (location.href === before && document.visibilityState !== 'hidden') {
+            location.replace('index.html');
+          }
+        }, 900);
+      } else {
+        location.href = 'index.html';
+      }
+    });
+  }
+
+  /* ---------- 启动 ---------- */
+  applyMode();
+  applyDone();
+  applyFilter();
+  spy();
+})();
+</script>
+</body>
+</html>

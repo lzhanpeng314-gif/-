@@ -1,4 +1,4 @@
-const CACHE = 'g851-inline-20261213kb11';
+const CACHE = 'g851-inline-20261217op';
 const CORE = [
   "./",
   "index.html",
@@ -9,6 +9,7 @@ const CORE = [
   "收藏.html",
   "考点.html",
   "851-知识库.html",
+  "851-考点一页纸.html",
   "记录.html",
   "专项卷.html",
   "qindex.js",
